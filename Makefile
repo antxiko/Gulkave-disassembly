@@ -9,7 +9,7 @@
 
 JUEGO  = gulkave
 ROM    = $(JUEGO).rom
-SHA    = 5808675c4c8b592af3f7f832311327e4806a6af426df0987becbac7a06ddeacd
+SHA    = 2408610212bead330b3f5451b9924dfdc9c912bdf0e338b95eb1c4a9d7300c2c
 SRC    = src
 WORK   = work
 W      = $(WORK)

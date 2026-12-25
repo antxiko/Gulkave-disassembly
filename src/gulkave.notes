@@ -3450,11 +3450,8 @@ C 0x7FF1 aun no ha entrado
 C 0x7FF4 la fraccion de la altura
 C 0x7FF7 su altura
 C 0x7FFA apunta: ya preparado, y se puede chocar con el
-C 0x7FFE aqui el cartucho original lleva DD CB 07 DE, set 3,(ix+7): el volcado trae F0 donde va CB
-C 0x7FFF con el F0 se leen otras instrucciones: ret p no vuelve, porque el bit 7 de A esta a uno
-C 0x8001 estropea A, que ya no hacia falta
-C 0x8003 HL es 0x7FE5, la propia rutina: escribe en la ROM y no pasa nada
-C 0x8005 y se pierde ld (ix+2),90h: la boca sale con el dibujo 0
+C 0x7FFE apunta: no se borra al salirse (otro volcado trae aqui un F0 y la boca sale con el dibujo 0)
+C 0x8002 dibujo 0x90
 C 0x8006 verde claro
 C 0x800A su cuenta: 10
 C 0x800E su segunda cuenta: 32

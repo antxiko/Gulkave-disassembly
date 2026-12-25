@@ -394,7 +394,7 @@ def fila_datos(data, org, i, fin, palabras, names):
 
 # Un DD delante de una instruccion que no usa HL: el Z80 lo salta y ejecuta la que sigue. z80dasm lo da por
 # imposible y se lleva por delante las de detras, asi que se emite suelto y se sigue en la siguiente.
-PREFIJOS_SUELTOS = (0x7FFE,)
+PREFIJOS_SUELTOS = ()
 
 
 def emit_code(data, org, a, b, names, notes):

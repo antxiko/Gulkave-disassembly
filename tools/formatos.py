@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Los formatos de Gulkave leidos de la ROM: graficos comprimidos, listas de carga, oleadas, fuertes y tablas. Aqui no se ejecuta nada.
 
-La ROM del taller trae un byte estropeado, el 0x7FFF (F0 donde el programa pide CB): ROM es la del taller y BUENA la misma con ese byte
-arreglado, que es como estan los otros volcados. Los dibujos salen iguales de las dos; cambia una de las bocas de los fuertes."""
+MALA es la ROM con el byte estropeado de otro volcado muy repartido, el 0x7FFF (F0 donde el programa pide CB). Los dibujos salen iguales
+de las dos; cambia una de las bocas de los fuertes."""
 import os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(RAIZ, "gulkave.rom"), "rb") as _f:
     ROM = _f.read()
-BUENA = ROM[:0x3FFF] + b"\xCB" + ROM[0x4000:]
+MALA = ROM[:0x3FFF] + b"\xF0" + ROM[0x4000:]
 
 
 def B(a):
-    return BUENA[a - 0x4000]
+    return ROM[a - 0x4000]
 
 
 def W(a):
@@ -20,7 +20,7 @@ def W(a):
 
 
 def trozo(a, n):
-    return BUENA[a - 0x4000:a - 0x4000 + n]
+    return ROM[a - 0x4000:a - 0x4000 + n]
 
 
 def sb(v):

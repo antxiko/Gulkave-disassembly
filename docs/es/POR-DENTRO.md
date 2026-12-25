@@ -2,7 +2,7 @@
 
 ## Rehacer la ROM
 
-La imagen no se distribuye. Con la tuya en la raíz como `gulkave.rom` (32.768 bytes, sha1 `ca5f14925a7d33d83dc581bbe2ff5258389bfba7`):
+La imagen no se distribuye. Con la tuya en la raíz como `gulkave.rom` (32.768 bytes, sha1 `e90b579ac64798343abb635fcbf929e83714312a`):
 
     make comprueba    # el sha256 del volcado
     make              # el listado, el reensamblado byte a byte y las comprobaciones
@@ -14,11 +14,11 @@ La imagen no se distribuye. Con la tuya en la raíz como `gulkave.rom` (32.768 b
 | | |
 |---|---|
 | bytes | 32.768 |
-| de ellos, código | 16.284 |
-| y datos, con nombre | 16.484 |
+| de ellos, código | 16.285 |
+| y datos, con nombre | 16.483 |
 | bytes sin identificar | 0 |
-| instrucciones | 6.960 |
-| instrucciones comentadas | 3.787 (54,4 %) |
+| instrucciones | 6.956 |
+| instrucciones comentadas | 3.784 (54,4 %) |
 | rutinas y etiquetas | 802 |
 
 Cerca de la mitad de los comentarios los pone un programa nuestro, que dice qué variable toca cada instrucción; los demás están escritos a mano.
@@ -29,9 +29,9 @@ Cerca de la mitad de los comentarios los pone un programa nuestro, que dice qué
 
 ![bien, y con el byte estropeado](../imagenes/byte_7fff_bien_y_mal.png)
 
-El volcado que hemos desensamblado, el más extendido, **trae un byte cambiado**: en 0x7FFF hay un F0 donde va un CB. Está en medio de una instrucción. Las otras cuatro bocas de los fuertes llevan esa misma instrucción, y en ellas está bien.
+El volcado más extendido **trae un byte cambiado**: en 0x7FFF hay un F0 donde va un CB. Está en medio de una instrucción. Las otras cuatro bocas de los fuertes llevan esa misma instrucción, y en ellas está bien. **Hemos desensamblado otro, que lo trae bien.**
 
-No se cuelga, pero la boca verde sale con **el dibujo de la punta de tu nave**. A la izquierda, como debe ser; a la derecha, con ese volcado. Pasa en los fuertes 3 a 8. El listado reproduce el volcado tal cual; las imágenes y las partidas están hechas con el byte bueno.
+No se cuelga, pero la boca verde sale con **el dibujo de la punta de tu nave**. A la izquierda, como debe ser; a la derecha, con ese volcado. Pasa en los fuertes 3 a 8. Si el tuyo es ese (sha1 `ca5f1492...`), basta con cambiar ese byte.
 
 ## Cómo se mueve el fondo
 
@@ -47,7 +47,7 @@ Un byte por turno dice qué enemigo sale (`saca_oleada`, 0xAE4B). Las listas de 
 
 | | |
 |---|---|
-| El que lleva el byte bueno | igual en todo lo demás |
+| El más extendido | el byte de 0x7FFF estropeado; igual en todo lo demás |
 | Prosoft, Sammi, Crack Fm, Drake | copias que cambian la línea de Sega por su nombre |
 | Dos cintas italianas | lo rebautizan **Guardic** y lo traducen. Les quitan la bronca, los créditos y la clave |
 

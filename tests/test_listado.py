@@ -27,7 +27,7 @@ DATOS = [(int(a, 16), int(b, 16)) for a, b in re.findall(r"^D 0x([0-9A-F]{4}) 0x
 
 class Listado(unittest.TestCase):
     def test_la_rom(self):
-        self.assertEqual(hashlib.sha256(F.ROM).hexdigest(), "5808675c4c8b592af3f7f832311327e4806a6af426df0987becbac7a06ddeacd")
+        self.assertEqual(hashlib.sha256(F.ROM).hexdigest(), "2408610212bead330b3f5451b9924dfdc9c912bdf0e338b95eb1c4a9d7300c2c")
         self.assertEqual((F.ROM[:2], F.W(0x4002)), (b"AB", 0x4105))
 
     def test_mitad_comentada(self):
@@ -107,14 +107,14 @@ class Codigo(unittest.TestCase):
         self.assertEqual({n for n, s in sonidos.SONIDOS.items() if s[2] is None}, {3, 9, 20})
 
     def test_la_multiplicacion_suelta(self):
-        m = Msx(F.BUENA, 0x4000)
+        m = Msx(F.ROM, 0x4000)
         m.a, m.e = 37, 91
         m.llama(0x4567)
         self.assertEqual(m.hl, 37 * 91)
 
     def test_vidas_extra(self):
         """0x48D2: a los 30.000, a los 80.000 y cada 80.000."""
-        m, o = Msx(F.BUENA, 0x4000), []
+        m, o = Msx(F.ROM, 0x4000), []
         m.mem[0xE2CB], m.mem[0xE2C5] = 0x30, 3
         for p in range(0, 40000, 500):
             antes = m.mem[0xE2C5]
@@ -126,10 +126,10 @@ class Codigo(unittest.TestCase):
         self.assertEqual(o, [30000, 80000, 160000, 240000, 320000])
 
     def test_el_byte_estropeado(self):
-        """0x7FFF: con CB, set 3,(ix+7) y despues el dibujo 0x90, como en las otras cuatro bocas; con F0 se pierden las dos cosas."""
-        self.assertEqual((F.ROM[0x3FFF], F.BUENA[0x3FFF]), (0xF0, 0xCB))
-        self.assertEqual(F.BUENA[0x3FFE:0x4006].hex(), "ddcb07dedd360290")
-        for rom, q in ((F.BUENA, (0x90, 0x88)), (F.ROM, (0, 0x80))):
+        """0x7FFF en el otro volcado, que trae F0: con CB, set 3,(ix+7) y despues el dibujo 0x90, como en las otras cuatro bocas; con F0 se pierden las dos cosas."""
+        self.assertEqual((F.MALA[0x3FFF], F.ROM[0x3FFF]), (0xF0, 0xCB))
+        self.assertEqual(F.ROM[0x3FFE:0x4006].hex(), "ddcb07dedd360290")
+        for rom, q in ((F.ROM, (0x90, 0x88)), (F.MALA, (0, 0x80))):
             m = Msx(rom, 0x4000)
             m.mem[0xE071], m.ix = 200, 0xE200
             m.mem[0xE205], m.mem[0xE206] = 71, 8

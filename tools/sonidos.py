@@ -24,7 +24,7 @@ CALLA = [(8, 0), (9, 0), (10, 0)]
 
 class Motor(Msx):
     def __init__(self):
-        super().__init__(F.BUENA, 0x4000)
+        super().__init__(F.ROM, 0x4000)
         self.escr = []
         self.llama(0xB642)
 

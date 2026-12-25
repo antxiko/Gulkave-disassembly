@@ -5,13 +5,13 @@ NOMBRE = 'Gulkave'
 EDITOR = 'Sega'
 ANIO = 1986
 REPOSITORIO = 'https://github.com/antxiko/Gulkave-disassembly'
-SHA1 = 'ca5f14925a7d33d83dc581bbe2ff5258389bfba7'
+SHA1 = 'e90b579ac64798343abb635fcbf929e83714312a'
 TAM = 32768
-CODIGO = 16284
-DATOS = 16484
+CODIGO = 16285
+DATOS = 16483
 RUTINAS = 802
-INSTRUCCIONES = 6960
-COMENTARIOS = 3787
+INSTRUCCIONES = 6956
+COMENTARIOS = 3784
 
 
 def densidad(idioma):
@@ -36,7 +36,7 @@ PORTADA = {'es': {'titulo': 'Gulkave - desensamblado comentado',
                   'programa de <b>Pac</b>',
                   'publicado por <b>Pony Canyon</b>',
                   '<b>32 KB</b>',
-                  'Volcado <b>ca5f1492...</b>'],
+                  'Volcado <b>e90b579a...</b>'],
         'aviso': '<b>Aqu&iacute; no hay capturas de otro emulador.</b> Cada imagen sale de <b>los datos de la ROM</b> o de '
                  '<b>ejecutarla</b> en un emulador nuestro. Donde hemos tocado algo para ense&ntilde;arlo, est&aacute; dicho.'},
  'en': {'titulo': 'Gulkave - commented disassembly',
@@ -48,7 +48,7 @@ PORTADA = {'es': {'titulo': 'Gulkave - desensamblado comentado',
                   'program by <b>Pac</b>',
                   'published by <b>Pony Canyon</b>',
                   '<b>32 KB</b>',
-                  'Dump <b>ca5f1492...</b>'],
+                  'Dump <b>e90b579a...</b>'],
         'aviso': "<b>There are no screenshots from another emulator here.</b> Every picture comes from <b>the ROM's own data</b> "
                  'or from <b>running it</b> on an emulator of ours. Where we changed something to show it, it says so.'}}
 

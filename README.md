@@ -4,7 +4,7 @@
 
 The commented disassembly of **Gulkave** (Sega / Compile / Pony Canyon, 1986) for the MSX, a 32 KB cartridge.
 
-- **100 %** of the binary explained: 16,284 bytes of code and 16,484 of named data; not one byte unassigned.
+- **100 %** of the binary explained: 16,285 bytes of code and 16,483 of named data; not one byte unassigned.
 - **54.4 %** of the instructions commented, 802 routines and labels.
 - The listing reassembles into the dump **byte for byte** (`make verify`).
 - The 46 enemies, with their paths: [THE ENEMIES](docs/THE-ENEMIES.md). The 32 acts and the eight fortresses: [THE ACTS](docs/THE-ACTS.md).
@@ -16,7 +16,7 @@ The site: <https://antxiko.github.io/Gulkave-disassembly/>
 
 ## Rebuilding it
 
-The image of the original is not distributed. Put yours in the root as `gulkave.rom` (sha1 `ca5f1492...`) and run `make`. The details are in [UNDER THE HOOD](docs/UNDER-THE-HOOD.md).
+The image of the original is not distributed. Put yours in the root as `gulkave.rom` (sha1 `e90b579a...`) and run `make`. The details are in [UNDER THE HOOD](docs/UNDER-THE-HOOD.md).
 
 ## Legal
 

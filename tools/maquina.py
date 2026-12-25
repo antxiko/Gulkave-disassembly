@@ -3,7 +3,7 @@
 que no se distribuyen (variable MSX_BIOS, o la de la carpeta de abajo).
 
     m = Maquina(); m.enciende()      hasta el emblema de SEGA; m.al_menu(), al titulo; m.empieza(), a la primera vuelta de la fase 1
-    Maquina(F.ROM) usa el volcado del taller tal cual; sin nada, el del byte arreglado (formatos.py)
+    Maquina(F.MALA) usa el volcado con el byte 0x7FFF estropeado (formatos.py)
 """
 import ctypes as ct
 import hashlib
@@ -72,7 +72,7 @@ class Maquina:
         assert b, "hace falta la ROM de una BIOS japonesa de MSX1 (variable MSX_BIOS)"
         ct.memmove(v("bios", ct.c_uint8 * 0x8000), b, 0x8000)
         self.cartucho = v("cartucho", ct.c_uint8 * 0x8000)
-        ct.memmove(self.cartucho, (rom or F.BUENA)[:0x8000], 0x8000)
+        ct.memmove(self.cartucho, (rom or F.ROM)[:0x8000], 0x8000)
         d.prepara()
         self.palanca.value = 0x3F
 

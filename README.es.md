@@ -4,7 +4,7 @@
 
 El desensamblado comentado de **Gulkave** (Sega / Compile / Pony Canyon, 1986) para MSX, un cartucho de 32 KB.
 
-- **100 %** del binario explicado: 16.284 bytes de código y 16.484 de datos con nombre; ni un byte sin asignar.
+- **100 %** del binario explicado: 16.285 bytes de código y 16.483 de datos con nombre; ni un byte sin asignar.
 - **54,4 %** de las instrucciones comentadas, 802 rutinas y etiquetas.
 - El listado reensambla en el volcado **byte a byte** (`make verify`).
 - Los 46 enemigos, con su ruta: [LOS ENEMIGOS](docs/es/LOS-ENEMIGOS.md). Las 32 fases y los ocho fuertes: [LAS FASES](docs/es/LAS-FASES.md).
@@ -16,7 +16,7 @@ La web: <https://antxiko.github.io/Gulkave-disassembly/es/>
 
 ## Rehacerlo
 
-La imagen del original no se distribuye. Pon la tuya en la raíz como `gulkave.rom` (sha1 `ca5f1492...`) y ejecuta `make`. Los detalles están en [POR DENTRO](docs/es/POR-DENTRO.md).
+La imagen del original no se distribuye. Pon la tuya en la raíz como `gulkave.rom` (sha1 `e90b579a...`) y ejecuta `make`. Los detalles están en [POR DENTRO](docs/es/POR-DENTRO.md).
 
 ## Legal
 

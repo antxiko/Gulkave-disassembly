@@ -6734,7 +6734,7 @@ DATA_ficha_6b:
 	defb 010h	; 7cea
 
 ; ======================================================================
-; CODIGO 0x7ceb..0x7ffe  (787 bytes)
+; CODIGO 0x7ceb..0x8197  (1196 bytes)
 ; ======================================================================
 
 
@@ -7063,7 +7063,7 @@ va_74:
 	ret			;7fe4
 tipo_75_boca:		; Boca de la clase 2: tres balas en abanico hacia la nave cada 32 cuadros; aguanta 10
 	bit 7,(ix+007h)		;7fe5   ; ¿ya preparado, y se puede chocar con el?
-	jr nz,$+41		;7fe9
+	jr nz,va_75		;7fe9
 	ld a,(0e071h)		;7feb   ; la columna del fuerte
 	add a,(ix+006h)		;7fee   ; la fraccion de la columna
 	bit 7,a		;7ff1   ; aun no ha entrado
@@ -7071,14 +7071,8 @@ tipo_75_boca:		; Boca de la clase 2: tres balas en abanico hacia la nave cada 32
 	ld a,(ix+005h)		;7ff4   ; la fraccion de la altura
 	ld (ix+000h),a		;7ff7   ; su altura
 	set 7,(ix+007h)		;7ffa   ; apunta: ya preparado, y se puede chocar con el
-	defb 0ddh		;7ffe   ; aqui el cartucho original lleva DD CB 07 DE, set 3,(ix+7): el volcado trae F0 donde va CB
-
-
-	ret p			;7fff   ; con el F0 se leen otras instrucciones: ret p no vuelve, porque el bit 7 de A esta a uno
-	rlca			;8000
-	sbc a,0ddh		;8001   ; estropea A, que ya no hacia falta
-	ld (hl),002h		;8003   ; HL es 0x7FE5, la propia rutina: escribe en la ROM y no pasa nada
-	sub b			;8005   ; y se pierde ld (ix+2),90h: la boca sale con el dibujo 0
+	set 3,(ix+007h)		;7ffe   ; apunta: no se borra al salirse (otro volcado trae aqui un F0 y la boca sale con el dibujo 0)
+	ld (ix+002h),090h		;8002   ; dibujo 0x90
 	ld (ix+003h),003h		;8006   ; verde claro
 	ld (ix+019h),00ah		;800a   ; su cuenta: 10
 	ld (ix+01ah),020h		;800e   ; su segunda cuenta: 32
