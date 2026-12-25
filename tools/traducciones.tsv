@@ -1,0 +1,65 @@
+# direccion	original	espanol	ingles
+4004	GULKAVE KONOMAE ROM O COPY SHITA YATSUGADENWA SHITE KITA KEDOCOPY SHITA YATSUO YOROKOBUSOFT MAKER GA DOKONIARUTOIUNDA BAKATARE.SOUIU YATSUO MIRUTO NAGURITAKU NARUZE.KOREMITA YATSUMO COPY WA SURUNAYO.NANIKANGAETE IKITEYANDA.COPY SURUYATSUWA.BY PAC FIREE.G.K.	GULKAVE. El otro día llamó por teléfono uno que había copiado la ROM, pero ¿dónde va a haber una casa de programas que se alegre de que la copien, imbécil? A esos, en cuanto los veo, me dan ganas de darles un puñetazo. Tú, que estás viendo esto, no copies tampoco. Pero ¿en qué estarán pensando, los que copian? BY PAC FIREE.G.K.	GULKAVE. The other day somebody who had copied the ROM phoned us, but where on earth is there a software maker who is pleased with people who copy, you idiot? When I see that sort I feel like punching them. You who are looking at this, don't you copy either. What the hell are they thinking, the ones who copy? BY PAC FIREE.G.K.
+4826	1UP	jugador 1	player 1
+482A	2UP	jugador 2	player 2
+482E	HI=SCORE BARRIER	récord / barrera (el = se ve como un guion)	high score / barrier (the = shows as a dash)
+4856	act               act	fase / fase	stage / stage
+486C	 FIRE	arma	weapon
+42C0	player=1	jugador 1	player 1
+42C9	player=2	jugador 2	player 2
+83E7	DESTROY THE 8 FORTRESSES	destruye las 8 fortalezas	destroy the 8 fortresses
+54F5	BARRIER BONUS	premio por la barrera	barrier bonus
+5503	PERFECT> 10000 PTS	¡perfecto! 10.000 puntos (el > es una exclamación)	perfect! 10,000 points (the > is an exclamation mark)
+5516	00 PTS	cientos de puntos	hundreds of points
+551D	SORRY NO BONUS>>	lo siento, no hay premio	sorry, no bonus!!
+4B55	LEFT FIGHTER AS 10000pts	cada caza que queda vale 10.000 puntos	each fighter left is worth 10,000 points
+92D6	ZAP TO START OF ACT32>>	¡de vuelta al principio de la fase 32!	back to the start of act 32!!
+8C75	GAME START	empezar	game start
+8C80	CONTINUE	seguir	continue
+8C8A	ORIGINAL GAME @ SEGA 1986	juego original (C) SEGA 1986	original game (C) SEGA 1986
+8D10	   1play  push 1 key	1 jugador, tecla 1	1 player, press the 1 key
+8D25	   2play  push 2 key	2 jugadores, tecla 2	2 players, press the 2 key
+8D3A	or	o	or
+8DC0	game over	fin de la partida	game over
+58C3	TEST MODE	modo de prueba	test mode
+58CD	GAME LEVEL	nivel del juego	game level
+58D8	SOUND TEST	prueba de sonido	sound test
+58E3	easy	fácil	easy
+58EA	hard  	difícil	hard
+58F1	EXIT	salir	exit
+58F6	crazy>	¡una locura!	crazy!
+94C9	the best players of	los mejores jugadores de	the best players of
+94DD	GULKAVE	GULKAVE	GULKAVE
+94E5	rank   score name act	puesto, puntos, nombre, fase	rank, score, name, stage
+4B72	CONGRATULATIONS>>	¡enhorabuena!	congratulations!!
+4BA3	you have destroyed	has destruido	you have destroyed
+4BB7	the 8 fortresses therefore	las 8 fortalezas; por lo tanto	the 8 fortresses, therefore
+4C49	the GULBAS is destroyed{{{	GULBAS queda destruido... (los { son puntos)	GULBAS is destroyed... (the { are dots)
+4BE2	STAFF	equipo	staff
+4BE9	GAME DESIGN	diseño del juego	game design
+4BF6	PROGRAM	programa	program
+4BFF	CHARCTER DESIGN	diseño de personajes (sic, sin la segunda A)	character design (sic)
+4C10	SOUND COMPOSE	composición de la música	music composition
+4C1F	SOUND PROGRAM	programa de sonido	sound program
+4C2E	ENEMY CHARCTERS	personajes enemigos (sic)	enemy characters (sic)
+4C3F	DIRECTOR	director	director
+4C65	SPECIAL PRESENTS FOR YOU>	regalos especiales para ti	special presents for you!
+4C80	WHILE DISPLAYING DEMO	mientras se ve la demostración	while the demo is showing
+4C97	PUSH KEY OR TURN JOY=STICK	pulsa las teclas o mueve la palanca	press the keys or move the joystick
+4CC8	THEN YOU CAN USE TEST MODE	y podrás usar el modo de prueba	then you can use the test mode
+4CE4	THANK YOU AND SEE YOU AGAIN	gracias y hasta la vista	thank you and see you again
+4D01	HARD MODE DE 32MEN CLEAR	que hubiera alguien capaz de pasar	that there would be somebody able
+4D1B	DEKIRUYATSUGA IRUTOWA	las 32 fases en el modo difícil	to clear the 32 stages in hard mode
+4D32	YUMENIMO OMOIMASENDESHITA	no me lo imaginé ni en sueños	I never imagined, not even in my dreams
+4D4D	ANTA HONTONI NINGEN NANO?	¿tú eres humano de verdad?	are you really human?
+4D68	YOU ARE PERFECT PLAYER>	eres un jugador perfecto	you are a perfect player!
+4D81	CZ QSPHSBNNFS QBD GVKJTIJNB	cada letra, la siguiente a la buena: BY PROGRAMMER PAC FUJISHIMA, "por el programador Pac Fujishima"	every letter is one after the right one: BY PROGRAMMER PAC FUJISHIMA
+4D9E	from game designer	de parte del diseñador del juego	from the game designer
+4B85	pac	pac	pac
+4B8A	janus	janus	janus
+4B91	jemini	jemini	jemini
+4B99	nui	nui	nui
+4B9E	moo	moo	moo
+4BD3	ang	ang	ang
+4BD8	hel	hel	hel
+4BDD	guy	guy	guy

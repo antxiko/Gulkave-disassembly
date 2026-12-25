@@ -1,0 +1,4794 @@
+# Notas de Gulkave. L nombre, C comentario, B cabecera, D datos, F anchura. Las monta work/notas/gen.py
+D 0x4000 0x4004 cabecera "AB" e INIT, 0x4105
+F 0x4000 2,w1
+D 0x4004 0x4105 mensaje Mensaje para quien mire dentro del cartucho, en japones con letras latinas. Va donde la cabecera lleva STATEMENT, DEVICE y TEXT: como INIT no vuelve, la BIOS no llega a mirarlos. No lo lee nadie. El "1" que parece cerrarlo no es suyo: es el 0x31 de ld sp, la primera instruccion del programa
+F 0x4004 32
+B 0x4105 ===== ARRANQUE Y BUCLE DEL JUEGO =====
+B 0x4105 Gulkave, cartucho de 32 KB de Pony Canyon (1986). La portada pone ORIGINAL GAME (C) SEGA 1986 y la ROM va firmada BY PAC FIREE.G.K.1 (0x40F5).
+B 0x4105 Todo lo que se mueve son fichas de 28 bytes desde 0xE000: +0 altura, +1 columna, +2 dibujo, +3 color (esos cuatro van tal cual al VDP), +4 tipo, +5/+6 fracciones, +7 y +8 avisos, +A a +D velocidades, +E a +14 animacion, +19 a +1B cuentas propias y con quien ha chocado.
+B 0x4105 La pantalla se apaga mientras corre el programa y se enciende para esperar al cuadro (0x43E0).
+L 0x4105 arranque INIT: la BIOS salta aqui
+C 0x4105 la pila, debajo de las variables
+C 0x4108 nada de interrupciones hasta estar listo
+C 0x410B el codigo de jp
+C 0x410D H.KEYI, el gancho de cada interrupcion
+C 0x4110 a 0x8FD8
+C 0x4113 la direccion, detras del jp
+C 0x4116 que ranura hay en cada pagina
+C 0x4119 fuera los bits de la pagina 2
+C 0x411B guarda las otras tres
+C 0x411C los de la pagina 1, dos sitios a la izquierda
+C 0x411E solo los de la pagina 2
+C 0x4120 con las demas como estaban
+C 0x4121 las dos mitades del cartucho, a la vista
+C 0x4124 la pantalla, apagada
+C 0x4127 sonido, registros del VDP, letras y sprites
+C 0x412A memoria a cero y clasificacion de fabrica
+C 0x412D fuera todos los objetos
+C 0x4130 y sus sprites
+C 0x4133 en silencio
+C 0x4136 lee el estado del VDP para olvidar la interrupcion pendiente
+C 0x4139 el emblema de SEGA
+L 0x413C otra_partida
+C 0x413C bit 0, juega el segundo; bit 1, son dos jugadores
+C 0x413F si jugaba el segundo
+C 0x4141 cambia los datos de uno por los del otro
+L 0x4144 al_menu
+C 0x4144 la copia que hay en la VRAM de la fase del otro jugador
+C 0x4147 un byte de VRAM
+C 0x414A la fase del otro jugador
+C 0x414D bit 0, demostracion; bit 7, hay que hacer la entrada
+C 0x4150 demostracion: no se suman puntos
+C 0x4152 menu, clasificacion y demostracion; vuelve al empezar una partida
+C 0x4155 apaga la interrupcion mientras prepara
+C 0x4158 borra el campo
+C 0x415B datos nuevos para el primer jugador
+C 0x415E bit 0, juega el segundo; bit 1, son dos jugadores
+C 0x4161 dos jugadores
+C 0x4163 con uno solo no hay mas que preparar
+C 0x4165 los del segundo se guardan en la VRAM, en 0x3D30
+C 0x4168 los 24 bytes de un jugador
+L 0x4171 mira_entrada
+C 0x4171 bit 0, demostracion; bit 7, hay que hacer la entrada
+C 0x4174 la fase, desde cero
+C 0x4177 solo desde la fase 1 hay entrada con el aviso
+C 0x417A la del DESTROY THE 8 FORTRESSES
+L 0x417C prepara_segundo
+C 0x417C bit 0, juega el segundo; bit 1, son dos jugadores
+C 0x4181 un jugador: a jugar
+C 0x4183 trae los datos del segundo
+C 0x4186 la fase del otro jugador
+C 0x4189 si se sigue, desde su fase
+C 0x418D empezado en otra fase, sin entrada
+C 0x418F bit 0, demostracion; bit 7, hay que hacer la entrada
+C 0x4192 tambien el segundo hace la entrada
+L 0x4194 segundo_listo
+C 0x4194 la lista de su fase
+L 0x4197 empieza_turno
+L 0x419A nueva_vida Se entra aqui en cada vida: cambia de jugador si toca
+C 0x419D los sprites, fuera
+C 0x41A0 borra el campo
+C 0x41A3 bit 0, juega el segundo; bit 1, son dos jugadores
+C 0x41A6 dos jugadores
+C 0x41A8 si no, sin letrero
+C 0x41AA las vidas del otro, guardadas en la VRAM
+C 0x41B1 al otro no le quedan: sigue el mismo
+C 0x41B3 bit 0, juega el segundo; bit 1, son dos jugadores
+C 0x41B6 cambia el turno
+C 0x41B8 bit 0, juega el segundo; bit 1, son dos jugadores
+C 0x41BB trae sus datos
+L 0x41BE anuncia_jugador
+C 0x41BE el juego de dibujos de los enemigos
+C 0x41C1 las dos rutinas que cargan dibujos de enemigos
+C 0x41C4 la que toque
+C 0x41C7 los marcadores
+C 0x41CA bit 0, juega el segundo; bit 1, son dos jugadores
+C 0x41CD quien juega
+C 0x41D1 "player=1"
+L 0x41D6 letrero_segundo
+C 0x41D6 "player=2"
+L 0x41D9 pone_letrero
+C 0x41D9 en el centro de la pantalla
+C 0x41DF 50 cuadros
+L 0x41E1 espera_letrero
+C 0x41E2 un cuadro
+C 0x41E5 mira la tecla STOP
+C 0x41EB y fuera el letrero
+L 0x41EE entra_en_fase
+C 0x41EE la nave llena de barrera y con el arma 0
+L 0x41F3 fase_siguiente Fase hecha: a la siguiente
+C 0x41F3 calla la musica
+C 0x41F6 fuera todos los objetos
+C 0x41F9 100 cuadros
+L 0x41FB espera_fase
+C 0x4205 borra el campo
+C 0x4208 la fase, desde cero
+C 0x420B la fase siguiente
+C 0x420C sin tocar la barrera ni el arma
+C 0x4210 lo que ha pasado: 0, muerto; 1, fin; 2, acabada la lista; 3, fuera la musica; 4, fase hecha; 5, contada la barrera
+C 0x4213 vuelve a correr el fondo
+C 0x4216 su lista de oleadas
+C 0x421C sus dibujos de enemigos
+L 0x421F bucle Una vuelta por cuadro
+C 0x421F espera al cuadro y pinta los sprites
+C 0x4222 con otra cosa que cero, ni fondo ni oleadas
+C 0x4226 el fondo se mueve
+C 0x4229 con otra cosa que cero no hay choques
+C 0x422D los choques
+C 0x4230 sale la oleada que toque
+C 0x4233 el mando
+C 0x4236 cada objeto, su rutina
+C 0x4239 la tecla STOP
+C 0x423C si la nave ha muerto
+C 0x423F si se ha acabado la lista: fuerte o premio
+C 0x4242 el parpadeo de las estrellas
+C 0x4245 y el aviso de barrera a cero
+C 0x4248 lo que ha pasado: 0, muerto; 1, fin; 2, acabada la lista; 3, fuera la musica; 4, fase hecha; 5, contada la barrera
+C 0x424B fase hecha
+C 0x424D a la siguiente
+C 0x4250 muerto, y quedan vidas
+C 0x4252 otra vida
+C 0x4255 se acabo
+C 0x4257 si no, otra vuelta
+C 0x425A bit 0, juega el segundo; bit 1, son dos jugadores
+C 0x425D dos jugadores
+C 0x4262 las vidas del otro
+C 0x4269 ninguno de los dos sigue: al menu
+C 0x426C le toca al otro
+D 0x426F 0x427D tabla_preparar Las siete rutinas que preparan un escenario, por numero
+F 0x426F w7
+D 0x427D 0x428B tabla_dibujos_fondo Las listas de carga de dibujos de los siete escenarios
+F 0x427D w7
+D 0x428B 0x428F tabla_dibujos_enemigos Las rutinas que cargan los dos juegos de dibujos de enemigos
+F 0x428B w2
+D 0x428F 0x429D tabla_avanzar Las siete rutinas que mueven el fondo un cuadro
+F 0x428F w7
+D 0x429D 0x42BE escenario_de_fase El escenario de cada una de las 32 fases; el 33, el del final
+F 0x429D 16
+L 0x42BE escenario_quieto El escenario 4 no se mueve: es el espacio vacio
+D 0x42BF 0x42C0 sin_dibujos La lista de carga del escenario 4: un 0, nada que cargar
+D 0x42C0 0x42D2 textos_jugador "player=1" y "player=2": longitud y letras; el = sale como un guion
+F 0x42C0 9
+B 0x42D2 ===== PANTALLA =====
+L 0x42D2 prepara_pantalla Registros del VDP, letras, colores y sprites
+C 0x42D2 el sonido, a cero
+C 0x42D5 olvida la interrupcion pendiente
+C 0x42D8 los ocho valores
+C 0x42DB desde el registro 0
+C 0x42DD ocho registros
+L 0x42DF pon_registros
+C 0x42E0 el valor
+C 0x42E1 al registro
+C 0x42E9 los dibujos de las 256 losetas, comprimidos
+C 0x42EC al principio de la VRAM
+C 0x42EF los descomprime
+C 0x42F2 y sus colores
+C 0x42FB las letras mayusculas
+C 0x42FE se copian donde las minusculas
+C 0x4301 32 letras
+C 0x4304 las mismas letras, para darles otros colores
+C 0x4307 los colores de las cifras
+C 0x430D de 0x30 a 0x3F
+C 0x4312 los de las mayusculas
+C 0x4318 de 0x40 a 0x5F
+C 0x431D el primer tercio de la pantalla
+C 0x4320 al segundo y al tercero
+C 0x4326 dibujos
+C 0x432C y los colores
+C 0x4335 los 64 dibujos de sprite
+C 0x4338 la tabla de sprites
+C 0x433B 2 KB
+C 0x4341 los atributos de los sprites
+C 0x4349 a cero
+L 0x434C borra_pantalla
+C 0x434C la tabla de nombres
+C 0x434F las 24 filas
+L 0x4352 rellena_blanco
+C 0x4352 un blanco
+L 0x4358 borra_campo El campo de juego: de la fila 2 a la 22
+C 0x4358 la fila 2
+C 0x435B 21 filas
+L 0x4360 borra_todo_menos_marcador
+C 0x4363 22 filas
+D 0x4368 0x4370 colores_cifras Los colores de las ocho lineas de cada cifra
+F 0x4368 8
+D 0x4370 0x4378 colores_letras Los colores de las ocho lineas de cada letra
+F 0x4370 8
+L 0x4378 descomprime De HL a la VRAM en DE. Va a tandas: bytes sueltos y parejas (valor, veces); un 0xFA pasa de una a otra y dos seguidos acaban
+C 0x4378 se empieza por los sueltos
+C 0x4379 con que se empieza a desempaquetar: sueltos
+C 0x437C con que se empieza a desempaquetar: sueltos
+L 0x4380 otra_tanda
+C 0x4381 C a cero, sueltos
+L 0x4384 tanda_sueltos
+C 0x4386 fin de la tanda
+C 0x438A tal cual
+L 0x438F tanda_repetidos
+C 0x4391 fin de la tanda
+C 0x4395 las veces
+L 0x4397 repite_byte
+L 0x439E cambia_tanda
+C 0x439F sueltos por repetidos, o al reves
+C 0x43A3 otro 0xFA seguido: se acabo
+L 0x43A8 byte_a_vram A, en la VRAM de DE, y avanza
+C 0x43AB la direccion, donde la quiere la BIOS
+L 0x43B4 pon_texto El texto de HL (longitud y letras) en la VRAM de DE
+C 0x43B4 la longitud, delante
+L 0x43BB quita_objetos Las 23 fichas en blanco, y los cinco sprites sueltos
+C 0x43BB la altura de la nave
+C 0x43BE 23 fichas
+L 0x43C0 una_ficha
+C 0x43C0 los 27 bytes que siguen a la altura
+C 0x43C2 altura 224: fuera de la pantalla
+L 0x43C4 limpia_ficha
+C 0x43CD de ficha en ficha
+C 0x43D0 las cinco de solo sprite, metidas entre variables
+L 0x43D2 esconde_suelto
+C 0x43D2 solo la altura: lo demas son variables del juego
+D 0x43D8 0x43E0 registros_vdp SCREEN 2, sprites de 16 x 16, nombres en 0x3800, colores en 0x2000, dibujos en 0, atributos en 0x3B00, sprites en 0x1800, fondo negro
+F 0x43D8 8
+L 0x43E0 cuadro Enciende la pantalla, espera al cuadro, la apaga de interrupciones y pinta los sprites
+C 0x43E0 registro 1: pantalla e interrupciones
+C 0x43E6 hasta la interrupcion
+C 0x43EA y los sprites, mientras dura el borrado
+L 0x43ED cuadro_sin_sprites
+C 0x43F3 hasta la interrupcion
+L 0x43FA sin_interrupcion
+C 0x43FA registro 1: pantalla si, interrupciones no
+L 0x4400 enciende_suelta Enciende la pantalla; nadie la llama
+C 0x4400 registro 1, con las interrupciones
+L 0x4406 apaga_pantalla
+C 0x4406 registro 1: ni pantalla ni interrupciones
+L 0x440C espera_a_oscuras
+C 0x440C registro 1: interrupciones con la pantalla apagada
+C 0x4412 hasta la interrupcion
+L 0x4416 espera_e E vueltas de 20.000 pasos
+C 0x4418 20.000
+L 0x441B vacio
+B 0x4428 ===== MANDO =====
+L 0x4428 lee_mando Los botones del que juega, y su direccion
+C 0x4428 bit 0, juega el segundo; bit 1, son dos jugadores
+C 0x442B quien juega
+C 0x442D el segundo
+C 0x442F el primero
+L 0x4435 mando_segundo
+L 0x443B lee_los_dos Los botones de los dos a la vez, para los menus
+C 0x443B los del primero
+C 0x443E los botones: a cero, apretado
+C 0x4441 su disparo
+C 0x4445 bit 6 a cero: ha sido el primero
+L 0x4447 guarda_primero
+C 0x4447 guarda los suyos
+C 0x4448 los del segundo
+C 0x444C los botones: a cero, apretado
+C 0x444F una direccion vale la de con cualquiera de los dos
+L 0x4454 mando_uno Cursores y mando 1; dispara la barra, GRAPH o cualquiera de los dos botones
+C 0x4454 el registro 15 del PSG
+C 0x4456 escoge el mando 1
+C 0x445B el registro 14
+C 0x445D los seis contactos
+C 0x4460 el segundo boton
+C 0x4464 vale por el primero
+L 0x4466 guarda_mando1
+C 0x4466 los botones: a cero, apretado
+C 0x4469 nada apretado
+C 0x446B la fila 8 del teclado
+C 0x4470 la barra
+C 0x4474 la fila 6
+C 0x4479 GRAPH
+L 0x447D tecla_disparo1
+C 0x447D disparo
+L 0x447F direccion1
+C 0x447F otra vez la fila 8
+C 0x4484 cursor arriba
+C 0x4488 bit 0, arriba
+L 0x448A mira_abajo1
+C 0x448A cursor abajo
+C 0x448E bit 1, abajo
+L 0x4490 mira_izquierda1
+C 0x4490 cursor izquierda
+C 0x4494 bit 2, izquierda
+L 0x4496 mira_derecha1
+C 0x4496 cursor derecha
+C 0x449A bit 3, derecha
+L 0x449C junta_mando
+C 0x449C lo del teclado
+C 0x449D los botones: a cero, apretado
+C 0x44A0 mas lo del mando
+C 0x44A1 los tres bits altos, sin apretar
+L 0x44A5 mando_dos Teclas E, S, F y X y mando 2; disparan TAB, CTRL o cualquiera de los dos botones
+C 0x44A5 el registro 15 del PSG
+C 0x44A7 escoge el mando 2
+C 0x44AC el registro 14
+C 0x44B1 el segundo boton
+C 0x44B5 vale por el primero
+L 0x44B7 guarda_mando2
+C 0x44B7 los botones: a cero, apretado
+C 0x44BA nada apretado
+C 0x44BC la fila 7
+C 0x44C1 TAB
+C 0x44C5 la fila 6
+C 0x44CA CTRL
+L 0x44CE tecla_disparo2
+C 0x44CE disparo
+L 0x44D0 direccion2
+C 0x44D0 la fila 3
+C 0x44D5 la E
+C 0x44D9 arriba
+L 0x44DB mira_derecha2
+C 0x44DB la F
+C 0x44DF derecha
+L 0x44E1 mira_izquierda2
+C 0x44E1 la fila 5
+C 0x44E6 la S
+C 0x44EA izquierda
+L 0x44EC mira_abajo2
+C 0x44EC la X
+C 0x44F0 abajo
+L 0x44F4 direccion_a_numero De los cuatro contactos a un numero de 0 a 8: 4 es quieto, +1 arriba, -1 abajo, -3 izquierda, +3 derecha
+C 0x44F4 los botones: a cero, apretado
+C 0x44F8 el centro
+C 0x44FA arriba
+C 0x44FE hacia arriba
+L 0x4500 resta_abajo
+C 0x4500 abajo
+C 0x4504 hacia abajo
+L 0x4506 resta_izquierda
+C 0x4506 izquierda
+C 0x450A hacia la izquierda
+L 0x450C suma_derecha
+C 0x450C derecha
+C 0x4510 hacia la derecha
+L 0x4512 guarda_direccion
+C 0x4512 la direccion apretada: 4, ninguna
+B 0x4516 ===== UTILES =====
+L 0x4516 salta_por_tabla Salta a la rutina A de la tabla HL
+C 0x4516 dos bytes por rutina
+C 0x451B su direccion
+C 0x451F a ella
+L 0x4520 dos_cifras Escribe A con dos cifras en la VRAM de HL; con 0xFF escribe FINISH, que son tres letras dobles
+C 0x4520 despues del final la fase es 0xFF
+C 0x4524 las decenas, una de menos
+L 0x4528 cuenta_decenas
+C 0x452A hasta pasarse
+C 0x452C devuelve la ultima
+C 0x452F sin decenas
+C 0x4530 un blanco en su sitio
+C 0x4533 el codigo del 0
+C 0x4538 a la derecha, las unidades
+L 0x453F decena_en_blanco
+C 0x453F 0xF0 + 0x30 = 0x20, el blanco
+L 0x4542 fase_ninguna
+C 0x4542 donde escribir
+C 0x4545 el puerto del VDP, de la BIOS
+C 0x4549 "FINISH": las letras 0x3A, 0x3B y 0x3C
+C 0x454E tiempo para el VDP
+C 0x4553 tiempo para el VDP
+L 0x4558 blancos B blancos desde HL
+C 0x4558 donde escribir
+C 0x455B el puerto del VDP, de la BIOS
+L 0x455F un_blanco
+C 0x4561 tiempo para el VDP
+L 0x4567 multiplica_suelta HL = A por E; nadie la llama
+C 0x4567 DE, el multiplicando
+C 0x456A el multiplicador, arriba
+C 0x456B un bit cada vez
+C 0x456E suma si salia un uno
+L 0x456F mult_2
+L 0x4573 mult_3
+L 0x4577 mult_4
+L 0x457B mult_5
+L 0x457F mult_6
+L 0x4583 mult_7
+L 0x4587 mult_8
+L 0x458B mult_fin
+L 0x458C divide L = HL entre E, ocho vueltas escritas una detras de otra
+C 0x458C el resto, en A
+C 0x458D un bit del dividendo
+C 0x458F al resto
+C 0x4591 cabe, de entrada
+C 0x4592 resta el divisor
+C 0x4593 cabia
+C 0x4595 no cabia: lo devuelve
+C 0x4596 y quita el uno
+L 0x4597 div_2
+L 0x45A1 div_3
+L 0x45AB div_4
+L 0x45B5 div_5
+L 0x45BF div_6
+L 0x45C9 div_7
+L 0x45D3 div_8
+L 0x45DD div_fin
+L 0x45DE sortea_menos_de A = numero al azar menor que A
+C 0x45DF el tope
+C 0x45E0 dos bytes al azar
+L 0x45E4 recorta
+C 0x45E4 ya es menor
+L 0x45E9 resta_tope
+L 0x45EC azar Dos bytes al azar en HL, revueltos con el registro R
+C 0x45EC R cambia con cada instruccion
+C 0x45EE la semilla del sorteo
+C 0x45F1 mezcla el alto
+C 0x45F3 y el bajo
+C 0x45F6 da un giro a cada uno
+C 0x45FA la semilla del sorteo
+L 0x45FE memoria_a_cero
+C 0x45FE los atributos de los cuatro primeros sprites
+C 0x4601 ocho parejas
+L 0x4603 tapa_marcador Cuatro sprites transparentes en la linea 0: gastan los cuatro por linea y nada pisa el marcador
+C 0x4604 altura -1, y dibujo
+C 0x460A columna 0, y color transparente
+C 0x4612 mira los botones
+C 0x4615 los botones: a cero, apretado
+C 0x4618 el disparo apretado al encender...
+C 0x461A ...salta a la instruccion siguiente: no hace nada
+L 0x461C sigue_memoria
+C 0x461C el boton tiene que soltarse antes de valer
+C 0x461E para que un boton apretado valga una vez
+C 0x4621 las variables
+C 0x4624 la columna de la nave
+C 0x4627 945 bytes
+C 0x462C a cero
+C 0x462E la firma "PACGK", en 0xE3B0; nadie la lee
+C 0x4639 la clasificacion de fabrica
+C 0x463C a su sitio
+C 0x463F cinco puestos de ocho bytes
+C 0x4644 nivel easy: una oleada cada 36 cuadros
+C 0x4646 el nivel: 36, easy; 20, hard
+C 0x4649 desde la fase 1
+C 0x464A la fase, desde cero
+C 0x464D la fase del otro jugador
+C 0x4650 la clasificacion se guarda en la VRAM, en 0x3D00
+C 0x4653 desde la fase del primero: los puntos del primero se quedan en 0xE2E8
+C 0x4656 37 bytes
+C 0x465C el record, los puntos del primero
+C 0x465F el record
+C 0x4667 y los datos del segundo jugador
+C 0x466A los puntos
+C 0x466D 24 bytes
+D 0x4673 0x4678 firma "PACGK": se copia a 0xE3B0 y no la lee nadie
+F 0x4673 5
+D 0x4678 0x46A0 clasificacion_de_fabrica Cinco puestos: puntos (tres bytes BCD, el bajo primero, sin el ultimo cero), fase, longitud y tres letras. TAF, HIR, OSH, IMA y PAC
+F 0x4678 8
+B 0x46A0 ===== PUNTOS, VIDAS Y MARCADORES =====
+L 0x46A0 pinta_puntos
+C 0x46A0 los puntos, cifras altas
+C 0x46A3 debajo de 1UP
+L 0x46A6 pinta_bcd Tres bytes BCD de HL hacia atras, en la VRAM de DE, con blancos delante
+C 0x46A7 donde escribir
+C 0x46AB tres bytes, seis cifras
+C 0x46AD el puerto del VDP, de la BIOS
+C 0x46B1 todavia ninguna cifra
+C 0x46B2 si ya ha salido una cifra que no es cero
+L 0x46B5 dos_cifras_bcd
+C 0x46B6 la cifra alta
+C 0x46C1 del alto al bajo
+L 0x46C5 una_cifra
+C 0x46C7 no es cero: se escribe
+C 0x46C9 si ya ha salido una cifra que no es cero
+C 0x46CD ya ha salido alguna
+C 0x46CF si no, un blanco
+L 0x46D3 cero_dentro
+C 0x46D3 un cero de verdad
+L 0x46D4 cifra_normal
+C 0x46D4 el codigo del 0
+C 0x46D6 desde ahora los ceros se escriben
+L 0x46D9 saca_cifra
+L 0x46DC puntos_menos_record Acarreo si los puntos no llegan al record
+C 0x46DC los puntos
+C 0x46DF el record
+C 0x46E2 tres bytes
+L 0x46E5 compara_record
+L 0x46EC record_al_marcador Si se ha pasado el record, lo escribe con los puntos
+C 0x46EF no llegan
+C 0x46F0 los puntos, cifras altas
+C 0x46F3 debajo de HI-SCORE
+L 0x46F9 pinta_record
+C 0x46FC el record, sus dos cifras altas
+L 0x4702 suma_puntos Los puntos de la clase C (tabla 0x473C)
+C 0x4702 bit 0, demostracion; bit 7, hay que hacer la entrada
+C 0x4705 en la demostracion no se suman
+C 0x4708 tres bytes por clase
+C 0x470E la tabla
+C 0x4712 los puntos
+C 0x4716 cifra a cifra, en BCD
+L 0x4725 puntos_al_marcador
+C 0x4725 si se pasa, se queda en 9.999.990
+C 0x4728 los puntos
+C 0x472B mira si hay vida
+L 0x4731 puntos_al_tope
+C 0x4731 los puntos
+C 0x4734 lleno de nueves
+D 0x473C 0x4772 tabla_puntos Lo que vale cada clase, sin el ultimo cero, en BCD y el bajo primero
+F 0x473C 3
+L 0x4772 pinta_1up Que jugador es
+C 0x4772 bit 0, juega el segundo; bit 1, son dos jugadores
+C 0x4775 quien juega
+C 0x4779 "1UP"
+L 0x477E es_2up
+C 0x477E "2UP"
+L 0x4781 pinta_quien
+L 0x4787 marcador Las dos lineas de arriba y la de abajo
+C 0x4787 la primera linea
+C 0x478A "HI-SCORE BARRIER"
+C 0x4793 el cero que llevan detras los puntos
+C 0x4796 la linea de abajo
+C 0x4799 "FIRE", las 16 casillas y "act"
+C 0x479F la casilla encendida de la barra FIRE
+C 0x47A5 la primera casilla
+C 0x47A9 encendida
+C 0x47AE la fase
+C 0x47B1 se cuenta desde uno
+C 0x47B2 la 0xFF no se escribe
+C 0x47B6 detras de "act"
+L 0x47C4 resto_marcador
+C 0x47C4 las vidas
+C 0x47C7 los puntos
+C 0x47CA el record
+L 0x47D0 ceros_finales Los puntos llevan un cero pintado detras
+C 0x47D0 el de los puntos
+C 0x47D8 el del record
+L 0x47E0 marcador_menu Los puntos de los dos
+C 0x47E0 "1UP HI-SCORE 2UP"
+C 0x47EC "act act"
+C 0x47FB la fase, desde cero
+C 0x47FF la fase del primero
+C 0x4805 trae los datos del segundo
+C 0x4808 su cero
+C 0x4810 sus puntos
+C 0x4819 la fase, desde cero
+C 0x481D su fase
+C 0x4823 y los devuelve
+D 0x4826 0x4886 textos_marcador "1UP", "2UP", "HI-SCORE BARRIER", " 1UP  HI-SCORE     2UP", "act  act" y " FIRE" con sus casillas: longitud y letras
+F 0x4826 4,4,17,23,22,26
+L 0x4886 pinta_barrera Cuatro letras de ocho rayas
+C 0x4886 la barrera, de 0 a 32
+C 0x4889 cuatro letras
+C 0x488C la ultima empieza a contar en 24
+C 0x488E por la derecha
+L 0x4891 una_letra_barrera
+C 0x4892 lo que le toca a esta
+C 0x4895 nada
+L 0x4896 tope_barrera
+C 0x4896 como mucho, ocho
+L 0x489C saca_barrera
+C 0x489C las letras 0xF7 a 0xFF: de llena a vacia
+C 0x48A2 la de su izquierda
+L 0x48A8 pinta_vidas Las naves de reserva, seis como mucho
+C 0x48A8 borra las que hubiera
+C 0x48B0 las vidas
+C 0x48B5 siete vidas caben
+L 0x48BB naves_reserva
+L 0x48BE una_nave
+C 0x48BE la que se juega no se pinta
+C 0x48C2 una nave son dos letras: 0xF5
+C 0x48C8 y 0xF6
+L 0x48D2 mira_vida_extra A los 30.000 puntos, a los 80.000 y cada 80.000
+C 0x48D2 los puntos
+C 0x48D5 los puntos de la proxima vida
+C 0x48D9 tres bytes
+L 0x48DB compara_extra
+C 0x48E1 aun no llega
+C 0x48E2 los puntos de la proxima vida, cifras altas
+C 0x48E6 la primera tiene las cifras altas a cero
+C 0x48EB y las del medio a 30
+C 0x48EF la segunda, a los 80.000
+C 0x48F1 una vida mas
+L 0x48F4 extra_siguiente
+C 0x48F4 80.000 mas
+C 0x48FA con su acarreo
+L 0x4901 datos_nuevos Una partida nueva para el que juega
+C 0x4901 tres vidas
+C 0x4903 las vidas
+C 0x4906 la primera vida extra, a los 30.000 puntos
+C 0x4908 los puntos de la proxima vida, cifras del medio
+C 0x490C a cero lo de la fase
+C 0x490F y los puntos
+C 0x4912 los puntos, cifras del medio
+C 0x4915 los puntos, cifras altas
+C 0x4918 los puntos de la proxima vida, cifras altas
+C 0x491B los puntos de la proxima vida
+C 0x491E por donde va la lista de premios
+C 0x4921 con otra cosa que cero, ni fondo ni oleadas
+C 0x4924 el arma que da la vida escondida
+C 0x4927 lo que ha pasado: 0, muerto; 1, fin; 2, acabada la lista; 3, fuera la musica; 4, fase hecha; 5, contada la barrera
+C 0x492A las dos cifras de los puntos al acabar la fase anterior
+C 0x492D y a uno lo que cuenta hacia atras
+C 0x492E las veces que le quedan al grupo
+C 0x4931 los que le quedan al grupo
+C 0x4934 las veces que se repite cada grupo
+C 0x4937 cuantos lleva cada grupo
+C 0x493D el record, el primero de la clasificacion
+C 0x4940 el record
+C 0x4948 bit 0, demostracion; bit 7, hay que hacer la entrada
+C 0x494B CONTINUE
+C 0x494F sigue en la fase en la que se quedo
+C 0x4952 GAME START: la fase 1
+C 0x4955 la fase del otro jugador
+L 0x4958 sigue_datos
+C 0x4958 ya no es demostracion
+C 0x495A la lista de la fase
+L 0x4966 nave_nueva Barrera llena y arma 0
+C 0x4969 32
+C 0x496B la barrera, de 0 a 32
+C 0x4974 ningun 1 cogido
+C 0x4975 los 1 cogidos seguidos
+C 0x4978 los derribos desde el ultimo premio
+C 0x497B el arma 0
+C 0x497E la primera casilla
+C 0x4981 cuantos objetos hay (en el modo de prueba, el sonido elegido)
+L 0x4984 prepara_fase Escenario, entrada y musica
+C 0x4984 la primera oleada, en el primer cuadro
+C 0x4986 los cuadros que faltan para la proxima oleada
+C 0x4989 la fase, desde cero
+C 0x498F el escenario de cada fase
+C 0x4994 el escenario
+C 0x4997 lo que ha pasado: 0, muerto; 1, fin; 2, acabada la lista; 3, fuera la musica; 4, fase hecha; 5, contada la barrera
+C 0x499A de lo pasado solo queda si se habia acabado la lista
+C 0x499C lo que ha pasado: 0, muerto; 1, fin; 2, acabada la lista; 3, fuera la musica; 4, fase hecha; 5, contada la barrera
+C 0x499F ningun disparo en el aire
+C 0x49A0 los huecos de disparo ocupados, un bit cada uno
+C 0x49A3 con choques
+C 0x49A6 sin bocas de fuerte
+C 0x49A7 las bocas del fuerte que quedan
+C 0x49AA bit 0, demostracion; bit 7, hay que hacer la entrada
+C 0x49AD hay que hacer la entrada
+C 0x49B1 la nave, tipo 1
+L 0x49B5 con_entrada
+C 0x49B5 solo una vez
+C 0x49B7 bit 0, demostracion; bit 7, hay que hacer la entrada
+C 0x49BB y siempre en la fase 1
+C 0x49BE tipo 0x85, la nave que entra
+L 0x49C0 pone_nave
+C 0x49C0 el tipo de la nave
+C 0x49C3 la fase, desde cero
+C 0x49C6 pasada la 32, el final
+C 0x49CA los marcadores
+C 0x49CD el escenario
+C 0x49D0 los dibujos del fondo
+C 0x49D3 el escenario
+C 0x49D9 sus filas, y la musica
+C 0x49DC un aviso que nadie mira
+C 0x49DF un aviso que nadie mira
+B 0x49E2 ===== EL FINAL =====
+L 0x49E2 el_final Se llega al pasar de la fase 32
+C 0x49E2 no vuelve al que llamo
+C 0x49E3 calla la musica
+C 0x49E6 fase 0xFE: al empezar otra, desde la primera
+C 0x49E8 la fase, desde cero
+C 0x49EE "LEFT FIGHTER AS 10000pts"
+L 0x49F7 paga_vidas 10.000 puntos por cada vida que queda
+C 0x49F7 las vidas
+C 0x49FA una menos
+C 0x49FB clase 14: 10.000
+C 0x4A00 las vidas
+C 0x4A04 ya no quedan
+C 0x4A09 50 cuadros
+C 0x4A0C o hasta que se dispare
+L 0x4A11 empieza_final
+C 0x4A11 200 cuadros
+C 0x4A17 los dibujos del titulo
+C 0x4A1A el nivel: 36, easy; 20, hard
+C 0x4A1D nivel hard
+C 0x4A21 el texto que solo se ve en hard
+L 0x4A26 final_easy
+C 0x4A26 el de los creditos
+L 0x4A29 linea_final Una linea del final cada 16 cuadros
+C 0x4A2D 0xFF: se acabo
+C 0x4A33 delante, la columna
+C 0x4A34 la ultima fila
+C 0x4A3D la escribe
+C 0x4A40 16 cuadros
+L 0x4A42 espera_linea
+C 0x4A4C y sube todo una fila
+L 0x4A52 espera_boton_final
+C 0x4A52 hasta que se toque algo
+C 0x4A55 los botones: a cero, apretado
+C 0x4A58 apretado es cero
+C 0x4A59 las cuatro direcciones y el disparo
+C 0x4A60 fin de la partida y clasificacion
+C 0x4A64 la fase, desde cero
+C 0x4A67 bit 0, juega el segundo; bit 1, son dos jugadores
+C 0x4A6A dos jugadores
+C 0x4A6C no: al menu
+C 0x4A6F las vidas del otro
+C 0x4A76 no le quedan
+C 0x4A79 le toca a el
+L 0x4A7C sube_pantalla El campo, una fila hacia arriba, byte a byte por la VRAM
+C 0x4A7C a la fila 2
+C 0x4A7F de la 3
+C 0x4A82 20 filas
+L 0x4A85 sube_letra
+C 0x4A94 la ultima
+C 0x4A95 32 letras
+C 0x4A98 en blanco
+D 0x4A9D 0x4B2F lineas_final Las lineas del final en easy, una direccion por linea; 0xFFFF acaba
+F 0x4A9D w8
+D 0x4B2F 0x4B55 lineas_final_hard Las del final en hard
+F 0x4B2F w8
+D 0x4B55 0x4B6E texto_ultimas_vidas "LEFT FIGHTER AS 10000pts": longitud y letras
+F 0x4B55 25
+D 0x4B6E 0x4DB1 textos_final Los textos del final: columna, longitud y letras. Entre ellos, los de los creditos, la clave del modo de prueba y el cifrado de una letra de mas
+L 0x4DB1 busca_hueco La primera ficha libre de las 19 de los enemigos: HL en su tipo; acarreo si no hay
+C 0x4DB1 cuantos objetos hay (en el modo de prueba, el sonido elegido)
+C 0x4DB4 cuentan todos: con 19 no cabe otro
+C 0x4DB8 el tipo de la primera
+C 0x4DBB de ficha en ficha
+C 0x4DBE 19
+L 0x4DC0 un_hueco
+C 0x4DC1 tipo 0: libre
+L 0x4DC8 no_hay_hueco
+C 0x4DC8 acarreo: no hay
+L 0x4DCA hay_hueco
+C 0x4DCA sin acarreo
+L 0x4DCC dispara_enemigo Una bala desde IX en la direccion C (0 a 15; con el bit 7, tambien la 0)
+C 0x4DCF sin hueco, no hay bala
+C 0x4DD0 del tipo al principio de la ficha
+C 0x4DD7 una bala con direccion
+C 0x4DDB hacia donde
+C 0x4DDE desde donde esta el
+C 0x4DE1 su altura
+C 0x4DE4 su columna
+C 0x4DE7 su columna
+L 0x4DEB suelta_bola Un tipo 0x2C desde IX, en la direccion C
+C 0x4DEE sin hueco, nada
+C 0x4DF2 el tipo
+C 0x4DF6 hacia donde
+C 0x4DF9 desde donde esta el
+C 0x4DFF su columna
+L 0x4E06 dibujos_nave_grande La nave grande L, en los dibujos 0x60 a 0x6F
+C 0x4E08 128 bytes cada una
+L 0x4E0A por_128
+C 0x4E0D las cuatro seguidas
+C 0x4E11 los dibujos 0x60 a 0x6F
+C 0x4E14 cuatro sprites
+L 0x4E1A orden_repetir Orden 3 de las listas de carga: ocho bytes, B veces
+C 0x4E1A los parametros, a la vista
+L 0x4E1B repite_ocho Ocho bytes de HL, B veces seguidas en la VRAM de DE
+L 0x4E2F a_los_tercios Las 80 losetas del fondo, a los otros dos tercios
+C 0x4E2F las losetas 0x80 a 0xCF
+C 0x4E32 al segundo tercio
+C 0x4E35 y del segundo
+C 0x4E38 al tercero
+C 0x4E3B lo mismo con los colores
+L 0x4E44 al_tercio_siguiente
+C 0x4E44 2 KB mas alla
+C 0x4E49 80 losetas
+L 0x4E4C copia_vram BC bytes de VRAM, de HL a DE, uno a uno
+L 0x4E5C estrellas 50 estrellas al azar en las 16 primeras filas del campo
+C 0x4E5C 50
+L 0x4E5E una_estrella
+C 0x4E5E dos bytes al azar
+C 0x4E62 el alto, 0 o 1
+C 0x4E65 desde la fila 2
+C 0x4E6A cuatro dibujos
+C 0x4E6C uno al azar
+C 0x4E6F letras 0xF0 a 0xF3
+C 0x4E72 donde haya caido
+L 0x4E78 parpadea_estrellas En cinco de cada 16 cuadros, una linea de una letra 0xF0 a 0xF4 cambia de color: el parpadeo de las estrellas
+C 0x4E78 dos bytes al azar
+C 0x4E7C de 0 a 15
+C 0x4E7E solo de 0 a 4
+C 0x4E85 la linea de cada una
+C 0x4E8A los colores de las letras 0xF0 en adelante
+C 0x4E8E un color cualquiera sobre fondo transparente
+C 0x4E93 lo mismo en los otros dos tercios
+D 0x4E9E 0x4EA3 linea_estrella La linea de color de cada estrella, desde la letra 0xF0
+F 0x4E9E 5
+L 0x4EA3 vida_mas
+C 0x4EA3 las vidas
+C 0x4EA7 las vidas
+C 0x4EAA el sonido 22
+C 0x4EAF repinta las reservas
+L 0x4EB2 intermedios De cada pareja de losetas del fondo, las que hay entre una y otra al correr dos puntos cada vez
+C 0x4EB2 las tres losetas de base, 0x80 a 0x82
+C 0x4EB6 a partir de la 0x92
+C 0x4EB9 tres por la izquierda
+L 0x4EBB otra_izquierda
+C 0x4EBC tres por la derecha
+L 0x4EC3 otra_derecha
+C 0x4EC9 ocho lineas
+L 0x4ECB una_linea
+C 0x4ECE la de la izquierda
+C 0x4ED3 la que va entrando
+C 0x4ED4 y la de la derecha
+C 0x4EDA tres pasos: 2, 4 y 6 puntos
+L 0x4EDC dos_puntos
+C 0x4EDC un punto de la segunda
+C 0x4EDE entra en la primera
+C 0x4EDF y otro
+C 0x4EE2 el dibujo corrido
+C 0x4EE5 el siguiente paso, una loseta mas alla
+C 0x4F0F lo mismo con las 0x83 a 0x85, de cuatro en cuatro puntos
+C 0x4F13 desde la 0xAD
+C 0x4F16 tres por la izquierda
+L 0x4F18 otra_izquierda4
+C 0x4F19 tres por la derecha
+L 0x4F20 otra_derecha4
+C 0x4F25 ocho lineas
+L 0x4F27 una_linea4
+C 0x4F2A la de la izquierda
+C 0x4F31 y la de la derecha
+C 0x4F35 cuatro puntos
+L 0x4F37 cuatro_puntos
+C 0x4F3C un solo paso intermedio
+L 0x4F5E mira_pausa La tecla STOP para el juego hasta que se aprieta otra vez
+C 0x4F5E STOP
+C 0x4F61 no esta apretada
+C 0x4F67 sigue apretada de antes
+C 0x4F68 parado, y con la tecla aun abajo
+C 0x4F6D para la musica
+L 0x4F77 suelta_pausa
+L 0x4F7C parado
+C 0x4F7F hay que soltarla primero
+C 0x4F83 STOP otra vez
+C 0x4F86 aun no
+C 0x4F88 apretada: no vale hasta soltarla
+C 0x4F8D la musica sigue
+L 0x4F92 espera_soltar
+C 0x4F97 ya se ha soltado
+L 0x4F9C otro_cuadro_parado
+L 0x4FA1 tecla_stop
+C 0x4FA1 la fila 7 del teclado
+C 0x4FA6 STOP
+L 0x4FA9 espera_bc BC cuadros, o hasta que se dispare
+C 0x4FAA un cuadro, con los sprites quietos
+C 0x4FAD los botones
+C 0x4FB0 los botones: a cero, apretado
+C 0x4FB3 el disparo
+C 0x4FB8 un cuadro menos
+L 0x4FBE corta_espera
+C 0x4FBE y ese disparo ya no vale para otra cosa
+C 0x4FC0 para que un boton apretado valga una vez
+B 0x4FC4 ===== CARGA DE DIBUJOS =====
+L 0x4FC4 enemigos_0 El primer juego de dibujos de enemigos y sus cajas de choque
+C 0x4FC4 las cajas de choque del primero
+C 0x4FC7 la tabla de cajas de choque
+C 0x4FCA los dibujos 0x80 a 0xFF
+L 0x4FCD carga_enemigos
+C 0x4FCD los dibujos 0x80 a 0xFF
+C 0x4FD0 1 KB
+L 0x4FD6 enemigos_1 El segundo juego
+C 0x4FD6 las cajas del segundo
+C 0x4FD9 la tabla de cajas de choque
+C 0x4FDC sus dibujos
+L 0x4FE1 enemigos_fuerte El segundo juego con las cinco bocas de los fuertes delante
+C 0x4FE4 pero las cajas del primero
+C 0x4FE7 la tabla de cajas de choque
+C 0x4FEA los dibujos 0x80 a 0x93
+C 0x4FF0 cinco sprites
+L 0x4FF6 dibujos_del_fondo La lista de carga del escenario A
+C 0x4FF6 dos bytes por lista
+L 0x5002 lista_de_carga Ordenes de siete bytes: orden, BC, DE y HL
+C 0x5002 la orden
+C 0x5004 tres parametros
+L 0x5006 lee_parametro
+C 0x500D van al otro juego de registros
+C 0x5013 las cinco ordenes
+D 0x501C 0x5026 tabla_carga Las ordenes: 0, acabar haciendo los intermedios; 1, copiar; 2, rellenar; 3, repetir ocho bytes; 4, acabar
+F 0x501C w5
+L 0x5026 orden_rellenar
+C 0x5026 los parametros, a la vista
+C 0x5028 BC bytes de E desde HL
+L 0x502B orden_copiar
+C 0x502B los parametros, a la vista
+L 0x502F orden_acabar
+C 0x502F no vuelve al bucle de las ordenes
+C 0x5031 las losetas de en medio
+C 0x5034 y a los tres tercios
+L 0x5037 orden_acabar_sin_mas
+C 0x5037 no vuelve al bucle de las ordenes
+D 0x503A 0x5073 carga_escenario_2 Lo que se carga para el escenario 2
+F 0x503A 7
+D 0x5073 0x509E carga_escenario_3 El 3
+F 0x5073 7
+D 0x509E 0x5101 carga_escenario_0 El 0
+F 0x509E 7
+D 0x5101 0x5117 carga_escenario_1 El 1
+F 0x5101 7
+D 0x5117 0x513B carga_escenario_5 El 5
+F 0x5117 7
+D 0x513B 0x5197 carga_escenario_6 El 6
+F 0x513B 7
+D 0x5197 0x51BB carga_titulo Los colores del letrero GULKAVE
+F 0x5197 7
+L 0x51BB dibujos_titulo El letrero GULKAVE, en las losetas 0x80 a 0xFF del primer tercio
+C 0x51BB comprimido
+C 0x51BE desde la loseta 0x80
+C 0x51C4 trece losetas mas
+C 0x51C6 desde la 0x85
+L 0x51CC borde_titulo Seis lineas en blanco y dos de la tabla: el filo de arriba de las letras
+C 0x51CD seis lineas
+C 0x51D9 la septima
+C 0x51DF la octava
+C 0x51E7 los colores
+C 0x51ED y los retoques
+C 0x51F0 doce
+L 0x51F2 un_retoque
+D 0x5202 0x5226 retoques_titulo Direccion de la VRAM y color: doce lineas del letrero que no van como las demas
+F 0x5202 3
+L 0x5226 avisa_barrera Con la barrera a cero, el fondo del BARRIER parpadea
+C 0x5226 la barrera, de 0 a 32
+C 0x522A con barrera, quieto
+L 0x522C barrera_llena
+C 0x522C el color de la letra 0xFF, la primera linea
+C 0x522F blanco
+C 0x5234 y la ultima
+L 0x523D parpadeo_barrera
+C 0x523D el parpadeo: 0 o 0x20
+C 0x5241 la mitad del tiempo, blanco
+C 0x5243 y la otra mitad, transparente
+B 0x5252 ===== FUERTES =====
+L 0x5252 monta_fuerte El fuerte A, en la memoria: el casco y las bocas de su lista
+C 0x5252 las bocas del fuerte que quedan
+C 0x5255 sin bocas todavia
+C 0x5257 guarda que fuerte es
+C 0x5258 los dibujos de las bocas
+C 0x525C el tipo del primer hueco de los enemigos
+C 0x525F el casco, tipo 0x72
+C 0x5261 el casco vacio
+C 0x5264 a 0xE400
+C 0x5267 21 filas de 11 letras
+C 0x5270 las ocho listas
+L 0x5278 una_boca
+C 0x5279 una ficha para ella
+C 0x5280 sin hueco, se acabo
+C 0x5282 fin de la lista
+C 0x5286 las bocas del fuerte que quedan
+C 0x5289 una boca mas que destruir
+C 0x528C la clase 0 es el tipo 0x73
+C 0x528E su altura
+C 0x5291 su altura
+C 0x5293 su columna
+C 0x5297 su columna
+C 0x5298 su dibujo
+C 0x529D cuatro letras por clase
+C 0x52A0 dos filas antes del casco
+C 0x52A3 de puntos a letras
+C 0x52B0 once letras por fila
+L 0x52B3 baja_fila
+C 0x52BB las cuatro letras de la boca
+C 0x52BF la de debajo
+C 0x52C3 la de la derecha
+C 0x52C7 y la de debajo de esa
+D 0x52CC 0x52DC tabla_fuertes Las listas de los ocho fuertes
+F 0x52CC w8
+D 0x52DC 0x53B0 fuertes Las bocas de cada fuerte: clase, altura y columna; 0xFF acaba
+F 0x52DC 3
+D 0x53B0 0x5497 casco El casco de los fuertes: 21 filas de 11 letras
+F 0x53B0 11
+L 0x5497 premio_barrera El recuento de la barrera al acabar una fase
+C 0x5497 el titulo
+C 0x549A "BARRIER BONUS"
+C 0x54A0 la barrera, de 0 a 32
+C 0x54A4 queda algo
+C 0x54A6 "SORRY NO BONUS"
+L 0x54AF con_premio
+C 0x54AF entera
+C 0x54B3 "PERFECT 10000 PTS"
+C 0x54BC clase 14: 10.000
+L 0x54C1 premio_parcial
+C 0x54C5 lo que queda
+C 0x54CB "00 PTS": cien puntos por raya
+C 0x54D2 a BCD
+L 0x54D4 saca_decenas
+L 0x54DD suma_premio
+C 0x54DD los puntos
+C 0x54E0 las unidades, a la cifra de las centenas
+C 0x54E8 las decenas, a la de los millares
+C 0x54ED y el acarreo
+C 0x54F2 al marcador
+D 0x54F5 0x552E textos_premio "BARRIER BONUS", "PERFECT! 10000 PTS", "00 PTS" y "SORRY NO BONUS!!"
+F 0x54F5 14,19,7,17
+B 0x552E ===== EL EMBLEMA DE SEGA =====
+L 0x552E emblema El emblema de SEGA con su barrido de colores
+C 0x552E a oscuras
+C 0x5531 pantalla en blanco
+C 0x5535 cuantos objetos hay (en el modo de prueba, el sonido elegido)
+C 0x5538 el dibujo del emblema: longitud y 192 bytes
+C 0x553B en el segundo tercio, desde la loseta 0x80
+C 0x5541 sus tres filas
+C 0x555C espera un cuadro a oscuras
+C 0x555F 180 cuadros
+C 0x5562 la cuenta larga
+L 0x5565 cuadro_emblema
+C 0x5565 un cuadro
+C 0x5568 los botones
+C 0x556B la clave del modo de prueba
+C 0x556E un paso del barrido
+C 0x5571 mira si se empieza
+C 0x5574 si, con lo que se haya pulsado
+C 0x5575 la direccion apretada: 4, ninguna
+C 0x5578 nada apretado
+C 0x557A cualquier direccion lo corta
+C 0x557B la cuenta larga
+C 0x557F la cuenta larga
+D 0x5588 0x55A3 filas_emblema Las tres filas del emblema: longitud y ocho losetas
+F 0x5588 9
+L 0x55A3 barrido_emblema Los colores, una linea mas alla en cada cuadro
+C 0x55A6 cuantos objetos hay (en el modo de prueba, el sonido elegido)
+C 0x55AD los colores del emblema
+C 0x55B0 ocho losetas de ancho
+L 0x55B2 una_columna
+C 0x55B3 24 lineas
+C 0x55C5 cuantos objetos hay (en el modo de prueba, el sonido elegido)
+C 0x55C8 la siguiente
+C 0x55CA de 24
+C 0x55CD y vuelta a empezar
+L 0x55D0 cambia_jugador Los 24 bytes del que juega, por los del otro, que estan en la VRAM
+C 0x55D0 los guardados
+C 0x55D3 los puntos
+C 0x55D6 24
+L 0x55D8 cambia_byte
+C 0x55DA el del otro
+C 0x55DF y aqui el de este
+D 0x55E7 0x5617 colores_emblema Los colores del barrido: rojo oscuro, rojo, rojo claro y blanco, y vuelta
+F 0x55E7 8
+D 0x5617 0x56D8 dibujo_emblema El emblema de SEGA: longitud y 24 losetas, por columnas
+F 0x5617 1,8
+B 0x56D8 ===== MODO DE PRUEBA =====
+L 0x56D8 modo_de_prueba Se llega con la clave de 0x8D80
+C 0x56D9 cuantas direcciones de la clave van bien
+C 0x56DC el sonido 1
+C 0x56DF la palanca tiene que soltarse antes de valer
+C 0x56E1 las vidas
+C 0x56E4 no vuelve al que llamo
+C 0x56EE "TEST MODE"
+C 0x56F7 "SOUND TEST"
+C 0x5700 el numero de sonido
+C 0x570B "GAME LEVEL"
+C 0x5714 "EXIT"
+C 0x571D el nivel: 36, easy; 20, hard
+C 0x5720 el que hay
+C 0x5728 "hard"
+L 0x572D nivel_raro
+C 0x572D "crazy!": solo si el nivel no es ni easy ni hard, y no hay manera de ponerlo
+L 0x5732 nivel_easy
+C 0x5732 "easy"
+L 0x5735 pinta_nivel
+L 0x5738 prueba_sonido La flecha en SOUND TEST
+C 0x573B la flecha
+C 0x5741 borra la de debajo
+L 0x574F bucle_sonido
+C 0x5750 vacia el primer hueco de la cola
+C 0x5753 los botones
+C 0x5756 la direccion apretada: 4, ninguna
+C 0x5759 a la izquierda, el anterior
+C 0x575D a la derecha, el siguiente
+C 0x5761 abajo
+C 0x5765 las vidas
+C 0x5768 hay que soltar la palanca entre una y otra
+C 0x576C las vidas
+C 0x576F baja a GAME LEVEL
+L 0x5772 palanca_suelta
+C 0x5773 las vidas
+L 0x5776 repeticion_corta
+C 0x5776 el primer paso, sin esperar
+C 0x5778 el arma
+L 0x577B mira_disparo_sonido
+C 0x577B el disparo
+C 0x5782 para que un boton apretado valga una vez
+C 0x5785 ya estaba apretado
+C 0x5789 para que un boton apretado valga una vez
+C 0x578C calla lo que suene
+C 0x578F cuantos objetos hay (en el modo de prueba, el sonido elegido)
+C 0x5792 los sonidos van desde el 1
+C 0x5793 y toca el elegido
+L 0x5798 disparo_suelto
+C 0x5799 para que un boton apretado valga una vez
+L 0x579C cuadro_sonido
+L 0x57A1 sonido_anterior
+C 0x57A1 el arma
+C 0x57A5 el arma
+C 0x57AA a los pocos cuadros
+C 0x57AE y luego, cada cuatro
+L 0x57B2 espera_larga
+C 0x57B2 32 cuadros antes de repetir
+L 0x57B4 baja_sonido
+C 0x57B4 el arma
+C 0x57B7 cuantos objetos hay (en el modo de prueba, el sonido elegido)
+C 0x57BA del primero
+L 0x57C0 al_ultimo
+C 0x57C0 al 22
+L 0x57C2 pinta_sonido
+C 0x57C2 cuantos objetos hay (en el modo de prueba, el sonido elegido)
+C 0x57C8 su numero, desde el 1
+L 0x57CE sonido_siguiente
+C 0x57CE el arma
+C 0x57D2 el arma
+C 0x57D7 a los pocos cuadros
+C 0x57DB y luego, cada cuatro
+L 0x57DF espera_larga2
+C 0x57DF 32 cuadros antes de repetir
+L 0x57E1 sube_sonido
+C 0x57E1 el arma
+C 0x57E4 cuantos objetos hay (en el modo de prueba, el sonido elegido)
+C 0x57E7 el 22 es el ultimo
+L 0x57EE al_primero
+L 0x57F1 suelta_palanca
+C 0x57F2 las vidas
+L 0x57F6 prueba_nivel La flecha en GAME LEVEL
+C 0x57F9 la flecha
+C 0x57FF y borra las otras dos
+C 0x5812 para que un boton apretado valga una vez
+L 0x5815 bucle_nivel
+C 0x5816 la cola de sonidos
+C 0x5819 los botones
+C 0x581C la direccion apretada: 4, ninguna
+C 0x581F arriba
+C 0x5824 las vidas
+C 0x5828 hay que soltar la palanca
+C 0x582B las vidas
+C 0x582E a SOUND TEST
+L 0x5831 mira_abajo_nivel
+C 0x5831 abajo
+C 0x5836 las vidas
+C 0x583C a EXIT
+L 0x583F nada_nivel
+L 0x5844 mira_disparo_nivel
+C 0x5844 el disparo
+C 0x584B para que un boton apretado valga una vez
+C 0x584E ya estaba apretado
+C 0x5852 para que un boton apretado valga una vez
+C 0x5855 el nivel: 36, easy; 20, hard
+C 0x5858 el que hay
+C 0x585C de hard a easy: una oleada cada 36 cuadros
+C 0x585E el nivel: 36, easy; 20, hard
+L 0x5869 pone_hard
+C 0x5869 de easy a hard: una cada 20
+C 0x586B el nivel: 36, easy; 20, hard
+L 0x5874 cambia_nivel
+C 0x5874 lo escribe
+C 0x5877 y se vuelve a la fase 1
+C 0x5878 la fase, desde cero
+L 0x587D disparo_suelto_nivel
+C 0x587E para que un boton apretado valga una vez
+L 0x5881 cuadro_nivel
+L 0x5886 prueba_salir La flecha en EXIT
+C 0x5889 borra la anterior
+C 0x5892 la flecha
+L 0x5898 bucle_salir
+C 0x5899 la cola de sonidos
+C 0x589C los botones
+C 0x589F la direccion apretada: 4, ninguna
+C 0x58A2 arriba
+C 0x58A6 las vidas
+C 0x58A9 a GAME LEVEL
+L 0x58AC mira_disparo_salir
+C 0x58AC el disparo
+L 0x58B8 sale_de_prueba
+C 0x58BA para que un boton apretado valga una vez
+C 0x58BD al menu
+D 0x58C0 0x5900 textos_prueba La flecha y los textos del modo de prueba: "TEST MODE", "GAME LEVEL", "SOUND TEST", "easy", "hard", "EXIT", "crazy!" y dos blancos
+F 0x58C0 3,10,11,11,7,7,5,7,3
+L 0x5900 tecla_stop_suelta Igual que 0x4FA1; nadie la llama
+C 0x5900 la fila 7 del teclado
+C 0x5905 STOP
+B 0x5908 ===== LOS OBJETOS =====
+L 0x5908 mueve_objetos La rutina de cada ficha segun su tipo, y despues 0x5A64
+C 0x5909 se cuentan de nuevo
+C 0x590C 23 fichas
+C 0x590E la nave es la primera
+L 0x5912 un_objeto
+C 0x5915 su tipo
+C 0x5918 tipo 0: hueco libre
+C 0x591C quedan por mirar
+C 0x591D la nave y sus tres disparos no cuentan
+C 0x5921 un enemigo, una bala o un premio
+L 0x5925 rutina_del_tipo
+C 0x5925 su tipo
+L 0x5928 rutina_del_tipo_a Con el tipo en A: se entra aqui desde las rutinas que devuelven el objeto a lo que era
+C 0x592B dos bytes por tipo
+C 0x592C la tabla
+C 0x5934 al volver, a 0x5939
+C 0x5938 a su rutina
+L 0x5939 despues_de_la_rutina
+C 0x5939 moverlo, animarlo y lo que toque
+L 0x593C siguiente_objeto
+C 0x593E de ficha en ficha
+D 0x5947 0x5A63 tabla_tipos Las rutinas de los 142 tipos de objeto, de 0x00 a 0x8D
+F 0x5947 w8
+L 0x5A63 tipo_00 Hueco libre
+L 0x5A64 mueve_objeto Lo comun a todos, segun los avisos de +8
+C 0x5A64 ¿tira de el hacia una altura?
+C 0x5A68 +15, la altura a la que tira
+C 0x5A6B ¿tira de el hacia una columna?
+C 0x5A6F +16, la columna
+C 0x5A72 lo que se le mueve
+C 0x5A77 borrarlo
+C 0x5A7C lo mueve arriba o abajo
+C 0x5A81 y a los lados
+C 0x5A86 suelta lo de +12
+C 0x5A8B el dibujo siguiente
+C 0x5A90 o el primero
+L 0x5A94 borra_objeto
+C 0x5A94 su tipo
+C 0x5A98 los tipos 1 a 10...
+C 0x5A9A ...saltan a la instruccion siguiente: no hace nada
+L 0x5A9C limpia_objeto
+C 0x5A9F altura 224: fuera de la pantalla
+C 0x5AA1 los otros 27 bytes
+L 0x5AA4 un_cero
+C 0x5AA8 y ningun aviso para el resto de esta vuelta
+L 0x5AAB mueve_vertical
+C 0x5AAB su altura
+C 0x5AAE la fraccion de la altura
+C 0x5AB1 la velocidad vertical, fraccion
+C 0x5AB4 la velocidad vertical
+C 0x5AB7 altura y fraccion, mas la velocidad
+C 0x5AB8 su altura
+C 0x5ABB la fraccion de la altura
+C 0x5ABF 192: fuera por arriba o por abajo
+C 0x5AC2 ¿no se borra al salirse?
+C 0x5AC7 borrado
+L 0x5ACA ret_suelto Un ret al que nadie llega
+L 0x5ACB mueve_horizontal
+C 0x5ACB su columna
+C 0x5ACE la fraccion de la columna
+C 0x5AD1 la velocidad horizontal, fraccion
+C 0x5AD4 la velocidad horizontal
+C 0x5AD7 columna y fraccion, mas la velocidad
+C 0x5AD8 su columna
+C 0x5ADB la fraccion de la columna
+C 0x5ADF 241: fuera por un lado
+C 0x5AE2 ¿no se borra al salirse?
+C 0x5AE7 borrado
+L 0x5AEA anima
+C 0x5AEA los cuadros que le quedan al dibujo
+C 0x5AED aun le quedan cuadros a este dibujo
+C 0x5AEE los cuadros por dibujo
+C 0x5AF1 los cuadros que le quedan al dibujo
+C 0x5AF4 el paso de la animacion
+C 0x5AF7 dos bytes por paso: dibujo y color
+L 0x5AF9 pon_dibujo
+C 0x5AFB la lista de dibujos, byte bajo
+C 0x5AFE la lista de dibujos, byte alto
+C 0x5B03 su dibujo
+C 0x5B08 su color
+C 0x5B0B el paso de la animacion
+C 0x5B0E el paso siguiente
+C 0x5B0F el paso de la animacion
+C 0x5B12 los pasos de la animacion
+C 0x5B15 no era el ultimo
+C 0x5B16 vuelta al primero
+L 0x5B1B primer_dibujo
+C 0x5B1B el paso 0
+C 0x5B1D quita: volver al primer dibujo
+L 0x5B24 pon_ficha Copia los 17 bytes de DE desde +8: avisos, velocidades y animacion
+C 0x5B27 desde +8
+C 0x5B2C hasta +18
+C 0x5B31 y ya cuenta para los choques
+L 0x5B36 suelta_hijo
+L 0x5B3C suelta_hijo_2 Un objeto del tipo +12 en el primer hueco libre
+C 0x5B3C el tipo del primer hueco
+C 0x5B3F de ficha en ficha
+C 0x5B42 19
+L 0x5B44 busca_hueco_hijo
+C 0x5B45 tipo 0: libre
+L 0x5B4D pone_hijo
+C 0x5B4D que tipo
+C 0x5B54 desde la misma columna
+C 0x5B59 y la misma altura
+C 0x5B5D apunta: ya ha soltado
+C 0x5B61 ya esta suelto
+B 0x5B66 ===== CHOQUES =====
+L 0x5B66 choques La nave y sus tres disparos, contra las 19 fichas
+C 0x5B66 la nave
+C 0x5B6A contra los tipos 0x0E en adelante: balas, premios y enemigos
+C 0x5B70 el primer disparo
+C 0x5B74 si hay disparo
+C 0x5B7A contra los 0x14 en adelante: las balas y los premios no se rompen
+L 0x5B80 choca_disparo2
+C 0x5B80 el segundo
+C 0x5B84 ¿ya preparado, y se puede chocar con el?
+C 0x5B8A los mismos
+L 0x5B90 choca_disparo3
+C 0x5B90 el tercero
+C 0x5B94 ¿ya preparado, y se puede chocar con el?
+C 0x5B99 los mismos
+L 0x5B9C choca_con_todos
+C 0x5B9C el tipo mas bajo, menos uno
+C 0x5B9D hasta que tipo no se choca
+C 0x5BA0 la primera ficha de enemigo
+L 0x5BA4 choca_con_uno
+C 0x5BA9 se tocan
+C 0x5BAC el siguiente
+L 0x5BB4 se_tocan Cada uno apunta que era el otro y cambia de tipo segun la tabla 0x5E47
+C 0x5BB4 lo que era el enemigo
+C 0x5BB7 con quien ha chocado
+C 0x5BBA se guarda en su +1B
+C 0x5BBD y en el +1B del que lo ha tocado
+C 0x5BC0 el tipo del que ha tocado
+C 0x5BC5 en que se convierte
+C 0x5BCA su tipo
+C 0x5BCD y el tipo del enemigo
+C 0x5BD4 si no cambia...
+C 0x5BD8 pasa a ser otra cosa
+L 0x5BDC no_cambia
+C 0x5BDC ...se deja como estaba
+L 0x5BE0 hay_choque Acarreo si se tocan las cajas de IX y de IY
+C 0x5BE0 hasta que tipo no se choca
+C 0x5BE3 ese tipo no choca
+C 0x5BE8 IX no esta listo
+C 0x5BED IY no esta listo
+C 0x5BF2 las cajas, por dibujo: principio y largo, en vertical y en horizontal
+C 0x5BF5 el dibujo es multiplo de cuatro: cuatro bytes por dibujo
+C 0x5BFC donde empieza la caja, en alto
+C 0x5C01 y donde acaba
+C 0x5C03 la tabla de cajas de choque
+C 0x5C06 la del otro
+C 0x5C0D donde empieza
+C 0x5C12 y donde acaba
+C 0x5C15 cual empieza mas abajo
+C 0x5C18 el final del de arriba
+L 0x5C1A mira_alto
+C 0x5C1B no se cruzan
+C 0x5C1C lo mismo a los lados
+C 0x5C1F dos bytes mas alla
+C 0x5C22 su dibujo
+C 0x5C29 donde empieza la caja, a lo ancho
+C 0x5C2E y donde acaba
+C 0x5C31 su dibujo
+C 0x5C38 donde empieza la otra
+C 0x5C3D y donde acaba
+C 0x5C40 cual empieza mas a la derecha
+C 0x5C43 el final del de la izquierda
+L 0x5C45 mira_ancho
+C 0x5C45 acarreo: se cruzan
+D 0x5C47 0x5D47 cajas_0 Las cajas de choque de los 64 dibujos con el primer juego de enemigos: alto (principio y largo) y ancho (principio y largo)
+F 0x5C47 4
+D 0x5D47 0x5E47 cajas_1 Las cajas con el segundo juego
+F 0x5D47 4
+D 0x5E47 0x5ED7 tabla_al_chocar En que tipo se convierte cada tipo cuando lo tocan
+F 0x5E47 16
+B 0x5ED7 ===== LA NAVE =====
+L 0x5ED7 tipo_01_nave La nave del jugador
+C 0x5ED7 ¿ya preparado, y se puede chocar con el?
+C 0x5EDB ya preparada
+C 0x5EDD altura 96
+C 0x5EE1 columna 32
+C 0x5EE5 dibujo 0x04
+C 0x5EE9 blanco
+C 0x5EED 128 cuadros sin recibir danio
+C 0x5EEF los cuadros que le quedan a la nave de no recibir danio
+C 0x5EF2 su ficha
+C 0x5EF8 el segundo sprite, la punta
+D 0x5EFB 0x5F08 ficha_nave La ficha de la nave, desde +8: avisos, multiplicador, velocidades y animacion
+F 0x5EFB 1,1,w2,1,1,1,1,1,w1
+L 0x5F08 nave_en_marcha
+C 0x5F08 los cuadros que le quedan al destello del fondo
+C 0x5F0C no hay destello
+C 0x5F0F los cuadros que le quedan al destello del fondo
+C 0x5F12 aun le queda
+C 0x5F14 registro 7: fondo negro otra vez
+L 0x5F1A nave_protegida
+C 0x5F1A los cuadros que le quedan a la nave de no recibir danio
+C 0x5F1E no esta protegida
+C 0x5F21 los cuadros que le quedan a la nave de no recibir danio
+C 0x5F24 aun le queda
+C 0x5F26 quita: animarlo
+C 0x5F2A blanca otra vez
+L 0x5F2E mueve_nave
+C 0x5F2E la direccion apretada: 4, ninguna
+C 0x5F31 quieta
+C 0x5F33 a los disparos
+C 0x5F39 de las nueve direcciones a las dieciseis
+C 0x5F3E la velocidad, por dos
+C 0x5F41 la velocidad vertical, fraccion
+C 0x5F44 la velocidad vertical
+C 0x5F47 la fraccion de la altura
+C 0x5F4A su altura
+C 0x5F4D la altura nueva
+C 0x5F4F arriba, hasta 16
+L 0x5F59 tope_abajo
+C 0x5F59 abajo, hasta 168
+L 0x5F61 guarda_altura
+C 0x5F61 su altura
+C 0x5F64 la fraccion de la altura
+C 0x5F67 la velocidad horizontal, fraccion
+C 0x5F6A la velocidad horizontal
+C 0x5F6D la fraccion de la columna
+C 0x5F70 su columna
+C 0x5F73 la columna nueva
+C 0x5F75 a la izquierda, hasta 8
+L 0x5F7F tope_derecha
+C 0x5F7F a la derecha, hasta 208
+L 0x5F87 guarda_columna
+C 0x5F87 su columna
+C 0x5F8A la fraccion de la columna
+L 0x5F8D mira_arma El arma que toca, segun la casilla encendida de FIRE
+C 0x5F8D la casilla encendida de la barra FIRE
+C 0x5F90 diez 1 seguidos: el arma especial
+C 0x5F94 la ultima de la tabla
+L 0x5F96 arma_de_la_casilla
+C 0x5F99 de casillas a armas
+C 0x5F9D el arma
+C 0x5FA0 es la que ya lleva
+C 0x5FA3 los huecos de disparo ocupados, un bit cada uno
+C 0x5FA6 hasta que no quede ningun disparo en el aire no se cambia
+C 0x5FAA el arma
+L 0x5FAD mira_gatillo
+C 0x5FAD los botones: a cero, apretado
+C 0x5FB0 el disparo
+C 0x5FB4 los cuadros desde el ultimo disparo
+C 0x5FB9 con el boton apretado, un disparo cada diez cuadros
+C 0x5FBF el arma
+C 0x5FC2 el arma 6...
+C 0x5FC5 los huecos de disparo ocupados, un bit cada uno
+C 0x5FCA ...no sale mientras quede cualquier disparo
+L 0x5FCD busca_hueco_disparo
+C 0x5FCD el primer hueco
+C 0x5FD1 los tres ocupados
+L 0x5FD9 hueco_1
+C 0x5FD9 +19: los bits que quedan al soltar este hueco
+C 0x5FDD ocupado
+L 0x5FDF lanza
+C 0x5FDF el arma, en +1A
+C 0x5FE3 los huecos de disparo ocupados, un bit cada uno
+C 0x5FE6 desde la altura de la nave
+C 0x5FE9 su altura
+C 0x5FEC y desde su columna
+C 0x5FEF su columna
+C 0x5FF2 el arma
+C 0x5FF5 los tipos de los disparos van del 2 al 10, y el 0x89
+C 0x5FF7 su tipo
+L 0x5FFC mira_hueco_2
+C 0x6000 de ficha en ficha
+C 0x6005 el segundo esta ocupado
+C 0x6009 su cuenta: 5
+C 0x600D ocupado
+L 0x6011 hueco_3
+C 0x6013 su cuenta: 3
+C 0x6017 ocupado
+L 0x601B gatillo_suelto
+C 0x601B al volver a apretar, sale en el acto
+C 0x601D los cuadros desde el ultimo disparo
+L 0x6020 punta_nave El segundo sprite: la punta, cuatro columnas mas alla
+C 0x6020 el segundo sprite de la nave
+C 0x6023 la altura de la nave
+C 0x602B cuatro columnas a la derecha
+C 0x602F el dibujo 0
+C 0x6032 azul claro
+D 0x6035 0x603E direccion_de_16 De la direccion del mando (0 a 8) a las 16 de la tabla 0x90FC
+F 0x6035 9
+D 0x603E 0x6047 nueve_bytes Nueve bytes que no lee nadie: entre la tabla de nueve direcciones y los dibujos de la nave
+F 0x603E 9
+D 0x6047 0x6051 dibujos_nave Los cinco colores de la nave mientras esta protegida: dibujo y color
+F 0x6047 2
+L 0x6051 tipo_02_disparo Arma 0: el disparo sencillo, dos a la vez
+C 0x6051 ¿ya preparado, y se puede chocar con el?
+C 0x6058 su cuenta
+C 0x605C el tercer hueco no vale para esta arma
+C 0x605F el sonido 12
+C 0x6064 dibujo 0x20
+C 0x6068 magenta
+C 0x606C apunta: ya preparado, y se puede chocar con el
+L 0x6070 avanza_disparo Ocho puntos por cuadro
+C 0x6070 la fraccion de la columna
+C 0x6073 su columna
+C 0x6076 ocho puntos
+C 0x607A la fraccion de la columna
+C 0x607D su columna
+C 0x6081 hasta la columna 232
+C 0x6084 los huecos
+C 0x6087 libra el suyo
+C 0x608A los huecos de disparo ocupados, un bit cada uno
+C 0x608D a borrar
+L 0x6092 tipo_03_disparo Arma 1: igual, y tres a la vez
+C 0x6092 ¿ya preparado, y se puede chocar con el?
+C 0x6096 ya va
+C 0x6098 el sonido 12
+C 0x609D dibujo 0x20
+C 0x60A1 rojo oscuro
+C 0x60A5 apunta: ya preparado, y se puede chocar con el
+L 0x60AB tipo_04_disparo Arma 2: el corchete, dos a la vez
+C 0x60AB ¿ya preparado, y se puede chocar con el?
+C 0x60AF ya va
+C 0x60B1 su cuenta
+C 0x60B5 el tercer hueco no vale para esta arma
+C 0x60B8 el sonido 13
+C 0x60BD dibujo 0x24
+C 0x60C1 magenta
+C 0x60C5 apunta: ya preparado, y se puede chocar con el
+L 0x60CC tipo_05_disparo Arma 3: el corchete, tres a la vez
+C 0x60CC ¿ya preparado, y se puede chocar con el?
+C 0x60D0 ya va
+C 0x60D2 el sonido 13
+C 0x60D7 dibujo 0x24
+C 0x60DB rojo oscuro
+C 0x60DF apunta: ya preparado, y se puede chocar con el
+L 0x60E6 tipo_06_disparo Arma 4: la linea, a dieciseis puntos por cuadro y pegada a la altura de la nave
+C 0x60E6 ¿ya preparado, y se puede chocar con el?
+C 0x60ED el sonido 14
+C 0x60F2 dibujo 0x28
+C 0x60F6 un color al azar
+C 0x60FA de los ocho
+C 0x60FC de arriba
+C 0x60FE su color
+C 0x6101 apunta: ya preparado, y se puede chocar con el
+L 0x6105 sigue_linea
+C 0x6105 con el boton apretado, sale otra en cuanto hay hueco
+C 0x6107 los cuadros desde el ultimo disparo
+C 0x610A la altura de la nave
+C 0x610D su altura
+C 0x6110 la fraccion de la columna
+C 0x6113 su columna
+C 0x6116 dieciseis puntos
+C 0x611A la fraccion de la columna
+C 0x611D su columna
+C 0x6121 hasta la columna 232
+C 0x6124 los huecos
+C 0x6127 libra el suyo
+C 0x612A los huecos de disparo ocupados, un bit cada uno
+C 0x612D a borrar
+L 0x6132 tipo_07_disparo Arma 5: la bola, que sube y baja con la nave, dos a la vez
+C 0x6132 ¿ya preparado, y se puede chocar con el?
+C 0x6139 su dibujo, que comparte sitio con el del arma especial
+C 0x613C en el 0x44
+C 0x6145 su cuenta
+C 0x6149 el tercer hueco no vale para esta arma
+C 0x614C el sonido 15
+C 0x6151 dibujo 0x44
+C 0x6155 amarillo claro
+C 0x6159 apunta: ya preparado, y se puede chocar con el
+L 0x615D sigue_bola
+C 0x615D la fraccion de la columna
+C 0x6160 su columna
+C 0x6163 ocho puntos
+C 0x6167 la fraccion de la columna
+C 0x616A su columna
+C 0x616D la altura de la nave
+C 0x6170 su altura
+C 0x6174 hasta la columna 232
+C 0x6177 los huecos
+C 0x617A libra el suyo
+C 0x617D los huecos de disparo ocupados, un bit cada uno
+C 0x6180 a borrar
+L 0x6185 tipo_08_disparo Arma 6: el muro, siete sprites uno encima de otro, de uno en uno
+C 0x6185 cuatro de sus sprites van en huecos sueltos entre las variables
+C 0x6189 ¿ya preparado, y se puede chocar con el?
+C 0x6190 su cuenta
+C 0x6194 solo vale el primer hueco
+C 0x6197 el sonido 16
+C 0x619F su dibujo
+C 0x61A2 su color
+C 0x61A5 empieza 48 puntos por encima de la nave
+C 0x61AA si se sale por arriba
+C 0x61AE desde el borde
+L 0x61AF altura_muro
+C 0x61AF su altura
+C 0x61B2 dieciseis puntos mas abajo, el segundo
+C 0x61B4 y asi hasta siete
+C 0x61BD su dibujo
+C 0x61C0 su color
+C 0x61C3 el mismo dibujo y color para todos
+C 0x61CF los dos que faltan, en los huecos de los otros dos disparos
+C 0x61DD su altura
+C 0x61F4 apunta: ya preparado, y se puede chocar con el
+L 0x61F8 sigue_muro
+C 0x61F8 la fraccion de la columna
+C 0x61FB su columna
+C 0x61FE ocho puntos
+C 0x6202 la fraccion de la columna
+C 0x6205 su columna
+C 0x6209 hasta la columna 232
+C 0x620D los huecos
+C 0x6210 libra el suyo
+C 0x6213 los huecos de disparo ocupados, un bit cada uno
+C 0x6216 a borrar
+C 0x621A los otros seis, fuera de la pantalla
+C 0x6225 su altura
+L 0x622F junta_muro
+C 0x622F todos en la misma columna
+C 0x623B su columna
+L 0x6245 tipo_09_disparo Arma 7: la cuna, tres sprites, dos a la vez
+C 0x6249 los otros dos, en huecos sueltos
+C 0x624E ¿ya preparado, y se puede chocar con el?
+C 0x6255 su cuenta
+C 0x6259 el tercer hueco no vale para esta arma
+C 0x625C el sonido 17
+C 0x6261 dibujo 0x2C, gris
+C 0x6264 su dibujo
+C 0x6267 su color
+C 0x626A su dibujo
+C 0x626D su color
+C 0x6276 su altura
+C 0x6279 su altura
+C 0x627C uno, 16 puntos por encima
+C 0x627E su altura
+C 0x6281 y otro, 16 por debajo
+C 0x6286 apunta: ya preparado, y se puede chocar con el
+L 0x628A sigue_cuna
+C 0x628A la fraccion de la columna
+C 0x628D su columna
+C 0x6290 ocho puntos
+C 0x6294 la fraccion de la columna
+C 0x6297 su columna
+C 0x629B hasta la columna 232
+C 0x629F los huecos
+C 0x62A2 libra el suyo
+C 0x62A5 los huecos de disparo ocupados, un bit cada uno
+C 0x62A8 a borrar
+C 0x62AC los otros dos, fuera de la pantalla
+C 0x62AE su altura
+L 0x62B5 junta_cuna
+C 0x62B5 su columna
+C 0x62B8 su columna
+L 0x62BF tipo_0a_disparo Arma 8: el disparo grande, de 32 x 32, de uno en uno
+C 0x62BF el tercer hueco de solo sprite
+C 0x62C3 ¿ya preparado, y se puede chocar con el?
+C 0x62CA su cuenta
+C 0x62CE solo vale el primer hueco
+C 0x62D1 el sonido 18
+C 0x62D6 rojo oscuro
+C 0x62D8 dibujo 0x30
+C 0x62DC dibujo 0x38
+C 0x62E8 su color
+C 0x62EB su color
+C 0x62F4 su altura
+C 0x62F7 ocho puntos por encima
+C 0x62F9 su altura
+C 0x62FF y dieciseis mas abajo, la otra fila
+C 0x6301 su altura
+C 0x6307 su columna
+C 0x630A su columna
+C 0x630D y dieciseis mas alla, la otra mitad
+C 0x6315 apunta: ya preparado, y se puede chocar con el
+L 0x6319 sigue_grande
+C 0x6319 la fraccion de la columna
+C 0x631C su columna
+C 0x631F ocho puntos
+C 0x6323 la fraccion de la columna
+C 0x6326 su columna
+C 0x632A hasta la columna 232
+C 0x632E los huecos
+C 0x6331 libra el suyo
+C 0x6334 los huecos de disparo ocupados, un bit cada uno
+C 0x6337 a borrar
+C 0x633B los otros tres, fuera de la pantalla
+C 0x633D su altura
+L 0x6347 junta_grande
+C 0x6347 su columna
+C 0x634A su columna
+C 0x634D la mitad de la derecha
+L 0x6356 no_sale Un hueco que no vale para esa arma: lo suelta sin disparar
+C 0x6356 los huecos de disparo ocupados, un bit cada uno
+C 0x6359 libra el suyo
+C 0x635C los huecos de disparo ocupados, un bit cada uno
+C 0x635F a borrar
+L 0x6364 letrero_puntos Un letrero que se queda un rato en la pantalla
+C 0x6364 su cuenta
+C 0x6367 aun le queda
+C 0x6368 a borrar
+L 0x636D tipo_0b_tocada La nave, tocada: por un premio o por algo que hace danio
+C 0x636D los letreros de puntos usan el mismo tipo
+C 0x6373 con quien ha chocado
+C 0x6376 la vida escondida
+C 0x637B los tipos 0x10 a 0x13 son los premios
+C 0x6382 lo demas hace danio
+C 0x6385 pasa a ser del tipo 0x01
+C 0x6389 cuatro rayas mas de barrera
+C 0x638E llena
+C 0x6394 la barrera, de 0 a 32
+C 0x6397 y 255 cuadros de proteccion
+C 0x6399 los cuadros que le quedan a la nave de no recibir danio
+L 0x639E barrera_mas
+C 0x639E la barrera, de 0 a 32
+C 0x63A1 127 cuadros de proteccion
+C 0x63A3 los cuadros que le quedan a la nave de no recibir danio
+L 0x63A6 coge_premio
+C 0x63A6 apunta: animarlo
+C 0x63AA la barrera, al marcador
+C 0x63AD la casilla que estaba encendida
+C 0x63B7 se apaga
+C 0x63BC con quien ha chocado
+C 0x63BF el 1
+C 0x63C3 el 3
+C 0x63C7 la C
+C 0x63CB el 5
+C 0x63CC los 1 cogidos seguidos
+C 0x63CF la casilla encendida de la barra FIRE
+C 0x63D2 cinco casillas
+L 0x63D6 premio_c La C: acaba con todo lo que se puede romper
+C 0x63D7 los 1 cogidos seguidos
+C 0x63DA registro 7: el fondo, rojo oscuro
+C 0x63E0 cuatro cuadros
+C 0x63E2 los cuadros que le quedan al destello del fondo
+C 0x63E5 los 19 huecos
+L 0x63EB revienta_uno
+C 0x63EB su tipo
+C 0x63F0 la C no puede con todos
+C 0x63F8 revienta
+C 0x63FC y vale 1.000 puntos
+L 0x6400 siguiente_revienta
+C 0x6407 la C no mueve la casilla
+L 0x640C premio_1
+C 0x640C los 1 cogidos seguidos
+C 0x6411 diez 1 seguidos, sin ningun otro premio en medio
+C 0x6415 la casilla encendida de la barra FIRE
+C 0x6418 el arma especial, hasta coger otro
+L 0x641D una_casilla
+C 0x641D una casilla
+L 0x6421 suma_casilla
+C 0x6421 de la 16 se vuelve a la primera
+C 0x6423 la casilla encendida de la barra FIRE
+L 0x6426 enciende_casilla
+C 0x6429 la casilla
+C 0x642D encendida
+L 0x6435 premio_3
+C 0x6436 los 1 cogidos seguidos
+C 0x6439 la casilla encendida de la barra FIRE
+C 0x643C tres casillas
+L 0x6440 recibe_danio
+C 0x6440 los cuadros que le quedan a la nave de no recibir danio
+C 0x6444 protegida: nada
+C 0x6446 el sonido 8
+C 0x644B apunta: animarlo
+C 0x644F 90 cuadros de proteccion
+C 0x6451 los cuadros que le quedan a la nave de no recibir danio
+C 0x6454 lo que ha dado
+C 0x645C cuanto quita cada cosa
+C 0x6460 la barrera, de 0 a 32
+C 0x6464 sin barrera: muerta
+C 0x6466 si no llega, se queda en cero
+C 0x6469 lo que quede
+L 0x646C barrera_a_cero
+L 0x646D guarda_barrera
+C 0x646D la barrera, de 0 a 32
+L 0x6473 sigue_viva
+C 0x6473 pasa a ser del tipo 0x01
+L 0x647A sin_barrera
+C 0x647A pasa a ser del tipo 0x0C
+C 0x647E quita: ya preparado, y se puede chocar con el
+L 0x6483 coge_vida La vida escondida
+C 0x6483 pasa a ser del tipo 0x01
+D 0x648D 0x649E arma_de_casilla El arma de cada una de las 16 casillas de FIRE y, al final, la especial
+F 0x648D 16,1
+D 0x649E 0x64BE lista_premios El orden en que salen los premios: 0, el 1; 1, el 3; 2, el 5; 3, la C. Da la vuelta a los 32
+F 0x649E 16
+L 0x64BE tipo_0c_nave_muere La nave revienta en cuatro
+C 0x64BE ¿ya preparado, y se puede chocar con el?
+C 0x64C4 la vida escondida, olvidada
+C 0x64C6 el arma que da la vida escondida
+C 0x64C9 los sprites sueltos de los disparos
+C 0x64D1 fuera de la pantalla
+C 0x64D6 su altura
+C 0x64DF 96 cuadros
+C 0x64E3 su ficha
+C 0x64E9 apunta: no se borra al salirse
+C 0x64ED la nave
+C 0x64F0 y tres copias, en los huecos de los disparos
+C 0x64F8 cuatro velocidades, una por esquina
+C 0x64FB la velocidad vertical
+C 0x64FE la velocidad horizontal
+C 0x6513 las cuatro
+L 0x651A un_trozo
+C 0x651A dibujo de explosion
+C 0x651D rojo claro
+C 0x651F de ficha en ficha
+C 0x6525 sin choques
+C 0x6527 con otra cosa que cero no hay choques
+L 0x652B nave_reventando
+C 0x652B su columna
+C 0x652E fuera por un lado
+C 0x6532 su altura
+C 0x6535 o por abajo
+L 0x6539 quieta_fuera
+C 0x6539 altura 224
+L 0x653D segundo_trozo El quinto trozo, a saltos por alrededor
+C 0x6541 el sprite suelto
+C 0x6546 su dibujo
+C 0x6549 su dibujo
+C 0x654C su color
+C 0x654F su color
+C 0x6552 dos numeros al azar
+C 0x6556 de 0 a 31
+C 0x6558 menos 16
+C 0x655C y el otro
+C 0x6561 el segundo sprite de la nave
+C 0x6565 su altura
+C 0x656B cerca del borde de la izquierda
+C 0x6570 que no se salga
+C 0x6576 si se saldria, en la columna 0
+L 0x6579 suma_columna
+L 0x657A guarda_trozo
+C 0x657A su columna
+C 0x657D su cuenta
+C 0x6580 los 96 cuadros
+C 0x6581 lo que ha pasado: 0, muerto; 1, fin; 2, acabada la lista; 3, fuera la musica; 4, fase hecha; 5, contada la barrera
+C 0x6584 muerta: lo mira el bucle
+D 0x6587 0x6594 ficha_nave_muere Su ficha, desde +8
+F 0x6587 1,1,w2,1,1,1,1,1,w1
+L 0x6594 tipo_0d_revienta Un enemigo revienta: puntos, y cada veinte, un premio
+C 0x6594 ¿ya reventando?
+C 0x6598 ya esta en ello
+C 0x659A el sonido 11
+C 0x659F los cuadros que le quedan a la nave de no recibir danio
+C 0x65A2 con la nave protegida no cuentan para el premio
+C 0x65A5 los derribos desde el ultimo premio
+C 0x65A9 los derribos desde el ultimo premio
+C 0x65AC veinte
+C 0x65B1 los derribos desde el ultimo premio
+C 0x65B4 por donde va la lista de premios
+C 0x65B7 el premio siguiente de la lista
+C 0x65B8 32 en total
+C 0x65BA por donde va la lista de premios
+C 0x65C5 cual es, en +19
+C 0x65C8 en vez de reventar, el premio
+C 0x65CC aun no se puede coger
+L 0x65D1 puntos_del_muerto
+C 0x65D1 lo que era
+C 0x65D4 desde el tipo 0x10
+C 0x65D9 la clase de cada uno
+C 0x65DE a los puntos
+C 0x65E1 dibujo 0x70
+C 0x65E5 rojo
+C 0x65E9 la ficha de la explosion
+C 0x65EC apunta: ya reventando
+L 0x65F3 reventando
+C 0x65F3 el paso de la animacion
+C 0x65F6 hasta el quinto dibujo
+C 0x65F9 con quien ha chocado
+C 0x65FC los de la C y los grupos enteros
+C 0x6600 a borrar
+L 0x6605 letrero_1000 El letrero de 1000
+C 0x6605 dibujo 0x50
+C 0x6609 amarillo oscuro
+C 0x660D su cuenta: 64
+C 0x6611 pasa a ser del tipo 0x0B
+C 0x6615 quieto
+C 0x6619 apunta: es un letrero de puntos
+D 0x6620 0x662D ficha_explosion Su ficha, desde +8
+F 0x6620 1,1,w2,1,1,1,1,1,w1
+D 0x662D 0x6635 dibujos_explosion Cuatro dibujos: dibujo y color
+F 0x662D 2
+L 0x6635 tipo_0e_bala Una bala en la direccion +19
+C 0x6635 ¿ya preparado, y se puede chocar con el?
+C 0x663A dibujo 0x1C
+C 0x663E gris
+C 0x6648 su cuenta
+C 0x664B 0: al azar
+C 0x664E el bit 7 marca la direccion 0
+L 0x6652 direccion_al_azar
+C 0x6656 dieciseis direcciones
+L 0x6658 pon_direccion
+C 0x665B el nivel: 36, easy; 20, hard
+C 0x665E en easy, dos puntos por cuadro
+C 0x6663 en hard, tres
+D 0x666A 0x667B ficha_bala La ficha de las balas y sus dos dibujos
+F 0x666A 1,1,w2,1,1,1,1,1,w1,2
+L 0x667B tipo_0f_bala_apuntada Una bala hacia la nave
+C 0x667B ¿ya preparado, y se puede chocar con el?
+C 0x6680 dibujo 0x1C
+C 0x6684 gris
+C 0x668E el nivel: 36, easy; 20, hard
+C 0x6691 en easy, dos puntos por cuadro
+C 0x6696 en hard, tres
+L 0x669D altura_al_azar De 32 a 159
+C 0x66A1 de 0 a 127
+C 0x66A3 mas 32
+D 0x66A6 0x672D rompe_la_c Con un 1, los tipos que revienta la C
+F 0x66A6 16
+D 0x672D 0x67A3 clase_de_puntos La clase de puntos de cada tipo, desde el 0x10
+F 0x672D 16
+D 0x67A3 0x681B danio Lo que quita de barrera cada tipo, desde el 0x0E
+F 0x67A3 16
+L 0x681B tipo_10_premio_1 El premio 1
+C 0x681B ¿ya preparado, y se puede chocar con el?
+C 0x6820 dibujo 0x08
+C 0x6824 rojo oscuro
+C 0x6828 quita: no se borra al salirse
+C 0x682C su ficha
+D 0x6832 0x6838 ficha_premio Su ficha: a la izquierda, un punto por cuadro
+F 0x6832 1,1,w2
+L 0x6838 tipo_11_premio_3 El premio 3
+C 0x6838 ¿ya preparado, y se puede chocar con el?
+C 0x683D dibujo 0x0C
+C 0x6841 amarillo oscuro
+C 0x6845 quita: no se borra al salirse
+C 0x6849 la misma ficha
+L 0x684F tipo_12_premio_5 El premio 5
+C 0x684F ¿ya preparado, y se puede chocar con el?
+C 0x6854 dibujo 0x10
+C 0x6858 azul claro
+C 0x685C quita: no se borra al salirse
+C 0x6860 la misma ficha
+L 0x6866 tipo_13_premio_c El premio C
+C 0x6866 ¿ya preparado, y se puede chocar con el?
+C 0x686B dibujo 0x14
+C 0x686F blanco
+C 0x6873 quita: no se borra al salirse
+C 0x6877 la misma ficha
+B 0x687D ===== LOS ENEMIGOS =====
+L 0x687D tipo_14_media_arriba La mitad de arriba de una pareja: va a la izquierda hasta la columna de la nave
+C 0x687D ¿ya preparado, y se puede chocar con el?
+C 0x6883 su ficha
+C 0x6886 dibujo 0xE0
+C 0x688A verde oscuro
+L 0x6891 media_arriba_va
+C 0x6891 la columna de la nave
+C 0x6894 su columna
+C 0x6897 aun no ha llegado
+C 0x6898 y baja, a por la otra mitad
+C 0x689C se mueve: arriba y abajo
+D 0x68A1 0x68A7 ficha_media Su ficha
+F 0x68A1 1,1,w2
+L 0x68A7 tipo_15_nada Sigue como iba
+L 0x68A8 tipo_16_busca_mitad Baja hasta dar con la otra mitad
+C 0x68A8 la ficha de la otra
+C 0x68AB su segunda cuenta
+C 0x68B1 su columna
+C 0x68B4 en la misma columna
+C 0x68B7 con cuatro puntos de margen
+C 0x68BA su altura
+C 0x68BD y a la misma altura
+C 0x68C0 17 de margen
+C 0x68C3 y que este subiendo
+C 0x68C9 las dos en un solo dibujo
+C 0x68CD su altura
+C 0x68D0 al medio
+C 0x68D2 su altura
+C 0x68D5 pasa a ser del tipo 0x15
+C 0x68D9 y las dos hacia la izquierda
+C 0x68DD a borrar
+L 0x68E2 tipo_17_media_abajo La mitad de abajo
+C 0x68E2 ¿ya preparado, y se puede chocar con el?
+C 0x68E8 la misma ficha
+C 0x68EB dibujo 0xE4
+C 0x68EF verde oscuro
+C 0x68F6 velocidad vertical: -2
+L 0x68FA media_abajo_va
+C 0x68FA la columna de la nave
+C 0x68FD su columna
+C 0x6900 aun no ha llegado
+C 0x6901 pasa a ser del tipo 0x15
+C 0x6905 se mueve: arriba y abajo
+L 0x690A tipo_18 Cruza la pantalla, da la vuelta por la izquierda y vuelve en diagonal soltando una bala
+C 0x690A ¿ya preparado, y se puede chocar con el?
+C 0x6910 dibujo 0xE8
+C 0x6914 amarillo oscuro
+C 0x6918 columna 240
+C 0x691C su ficha
+C 0x6922 si la nave esta abajo, por arriba
+C 0x6929 altura 32
+C 0x692D velocidad vertical: +2
+L 0x6932 por_abajo
+C 0x6932 altura 160
+C 0x6936 velocidad vertical: -2
+L 0x693B va_18
+C 0x693B su columna
+C 0x693E hasta la columna 32
+C 0x6940 aun no ha llegado
+C 0x6941 velocidad horizontal: +2
+C 0x6945 se mueve: arriba y abajo, a los lados, animarlo
+C 0x6949 su cuenta: 48
+C 0x694D pasa a ser del tipo 0x19
+C 0x6951 apunta: soltar algo
+D 0x6956 0x696D ficha_18 Su ficha y sus cinco dibujos
+F 0x6956 1,1,w2,1,1,1,1,1,w1,2
+L 0x696D tipo_19_vuelve
+C 0x696D el paso de la animacion
+C 0x6970 en el ultimo dibujo se queda
+C 0x6974 quita: animarlo
+L 0x6978 cuenta_19
+C 0x6978 su cuenta
+C 0x697C a los 48 cuadros deja de subir o bajar
+L 0x6981 tipo_1a Va a la izquierda en ondas, alrededor de la altura 104
+C 0x6981 ¿ya preparado, y se puede chocar con el?
+C 0x6986 altura 104
+C 0x698A columna 240
+C 0x698E su ficha
+C 0x6994 su cuenta: 28
+C 0x6998 dibujo 0xCC
+C 0x699C blanco
+C 0x69A0 empieza hacia abajo o hacia arriba, al azar
+C 0x69A6 velocidad vertical: -5
+D 0x69AB 0x69BB ficha_1a Su ficha: el tiron es hacia la altura 104
+F 0x69AB 1,1,w2,1,1,1,1,1,w1,1,1,1
+L 0x69BB tipo_1b Cruza, y desde la columna 32 persigue a la nave
+C 0x69BB ¿ya preparado, y se puede chocar con el?
+C 0x69C1 altura al azar
+C 0x69C4 su altura
+C 0x69C7 columna 240
+C 0x69CB rojo claro
+C 0x69CF dibujo 0xD4
+C 0x69D3 su ficha
+L 0x69D9 va_1b
+C 0x69D9 su columna
+C 0x69DC hasta la columna 32
+C 0x69DE aun no ha llegado
+C 0x69DF pasa a ser del tipo 0x1C
+C 0x69E3 apunta: animarlo
+D 0x69E8 0x69FD ficha_1b Su ficha y sus cuatro dibujos
+F 0x69E8 1,1,w2,1,1,1,1,1,w1,2
+L 0x69FD tipo_1c_persigue
+C 0x69FD su cuenta
+C 0x6A00 durante 256 cuadros
+C 0x6A02 hacia la nave
+C 0x6A05 la altura a la que se apunta
+C 0x6A08 la columna de la nave
+C 0x6A0B la columna a la que se apunta
+C 0x6A0E a un punto por cuadro
+L 0x6A11 deja_de_perseguir
+C 0x6A11 la velocidad horizontal, fraccion
+C 0x6A15 velocidad horizontal: -3
+C 0x6A19 se mueve: a los lados, soltar algo, tira de el hacia una columna
+C 0x6A1D pasa a ser del tipo 0x36
+L 0x6A22 tipo_1d Va hasta cerca de la nave, se para y dispara
+C 0x6A22 ¿ya preparado, y se puede chocar con el?
+C 0x6A28 dibujo 0xA0
+C 0x6A2C magenta
+C 0x6A30 altura al azar
+C 0x6A33 su altura
+C 0x6A36 columna 240
+C 0x6A3A la columna de la nave
+C 0x6A3D 48, como poco
+L 0x6A43 columna_de_parada
+C 0x6A43 32 puntos antes
+C 0x6A45 su cuenta
+C 0x6A48 su segunda cuenta: 64
+C 0x6A4C su ficha
+L 0x6A52 va_1d
+C 0x6A52 su columna
+C 0x6A55 su cuenta
+C 0x6A58 aun no ha llegado
+C 0x6A59 pasa a ser del tipo 0x1E
+C 0x6A5D se mueve: animarlo
+D 0x6A62 0x6A73 ficha_1d Su ficha y sus dos dibujos
+F 0x6A62 1,1,w2,1,1,1,1,1,w1,2
+L 0x6A73 tipo_1e_parado
+C 0x6A73 su segunda cuenta
+C 0x6A76 64 cuadros
+C 0x6A77 pasa a ser del tipo 0x30
+C 0x6A7B se mueve: a los lados, animarlo, soltar algo
+L 0x6A80 tipo_1f Va a la izquierda poniendose a la altura de la nave
+C 0x6A80 ¿ya preparado, y se puede chocar con el?
+C 0x6A86 altura al azar
+C 0x6A89 su altura
+C 0x6A8C columna 240
+C 0x6A90 dibujo 0xA8
+C 0x6A94 azul
+C 0x6A98 su ficha
+L 0x6A9E va_1f
+C 0x6A9E hacia la nave
+C 0x6AA1 pero a los lados, siempre un punto a la izquierda
+C 0x6AA5 velocidad horizontal: -1
+D 0x6AAA 0x6ABB ficha_1f Su ficha y sus dos dibujos
+F 0x6AAA 1,1,w2,1,1,1,1,1,w1,2
+L 0x6ABB tipo_20 Rebota en los cuatro bordes, en diagonal, 256 cuadros
+C 0x6ABB ¿ya preparado, y se puede chocar con el?
+C 0x6AC1 su ficha
+C 0x6AC7 altura al azar
+C 0x6ACB de 48 a 111
+C 0x6ACF su altura
+C 0x6AD2 columna 240
+C 0x6AD6 al azar, hacia arriba o hacia abajo
+C 0x6ADA velocidad vertical: -3
+L 0x6ADE sigue_20
+C 0x6ADE dibujo 0xAC
+C 0x6AE2 rojo oscuro
+C 0x6AE6 su cuenta: 0
+C 0x6AEA su segunda cuenta: 4
+L 0x6AEF va_20
+C 0x6AEF su segunda cuenta
+C 0x6AF2 no mira los bordes hasta pasados cuatro cuadros
+C 0x6AF3 su segunda cuenta: 1
+C 0x6AF7 su altura
+C 0x6AFA arriba, 24
+C 0x6AFE abajo, 168
+L 0x6B02 rebota_alto
+C 0x6B02 la velocidad vertical
+C 0x6B05 al reves
+C 0x6B07 la velocidad vertical
+L 0x6B0A mira_lados_20
+C 0x6B0A su columna
+C 0x6B0D a la izquierda, 32
+C 0x6B11 a la derecha, 232
+L 0x6B15 rebota_lados
+C 0x6B15 la velocidad horizontal
+C 0x6B18 al reves
+C 0x6B1A la velocidad horizontal
+L 0x6B1D cuenta_20
+C 0x6B1D su cuenta
+C 0x6B20 aun le quedan rebotes
+C 0x6B21 pasa a ser del tipo 0x31
+D 0x6B26 0x6B37 ficha_20 Su ficha y sus dos dibujos
+F 0x6B26 1,1,w2,1,1,1,1,1,w1,2
+L 0x6B37 tipo_21 Recto a la izquierda, cuatro puntos por cuadro
+C 0x6B37 ¿ya preparado, y se puede chocar con el?
+C 0x6B3C altura al azar
+C 0x6B3F su altura
+C 0x6B42 columna 240
+C 0x6B46 rojo oscuro
+C 0x6B4A dibujo 0xDC
+C 0x6B4E su ficha
+D 0x6B54 0x6B5A ficha_21 Su ficha
+F 0x6B54 1,1,w2
+L 0x6B5A tipo_22 Desde una esquina, en diagonal, soltando balas de frente, y se vuelve
+C 0x6B5A ¿ya preparado, y se puede chocar con el?
+C 0x6B60 su ficha
+C 0x6B66 altura 176
+C 0x6B6A columna 240
+C 0x6B6E desde abajo o desde arriba, al azar
+C 0x6B75 altura 16
+C 0x6B79 velocidad vertical: +2
+L 0x6B7D sigue_22
+C 0x6B7D su cuenta: 5
+C 0x6B82 el primer disparo, al azar
+C 0x6B85 su segunda cuenta
+L 0x6B89 va_22
+C 0x6B89 su segunda cuenta
+C 0x6B8C aun no toca
+C 0x6B8D a la izquierda
+C 0x6B92 su segunda cuenta: 16
+C 0x6B96 su cuenta
+C 0x6B99 cinco balas
+C 0x6B9A la velocidad vertical
+C 0x6B9D y media vuelta
+C 0x6B9F la velocidad vertical
+C 0x6BA2 la velocidad horizontal
+C 0x6BA5 en los dos sentidos
+C 0x6BA7 la velocidad horizontal
+C 0x6BAA su segunda cuenta: 0
+D 0x6BAF 0x6BC2 ficha_22 Su ficha y sus tres dibujos
+F 0x6BAF 1,1,w2,1,1,1,1,1,w1,2
+L 0x6BC2 tipo_23 Avanza despacio, se abre y suelta cuatro balas en diagonal; aguanta ocho disparos
+C 0x6BC2 ¿ya preparado, y se puede chocar con el?
+C 0x6BC8 su cuenta: 8
+C 0x6BCC su segunda cuenta: 48
+C 0x6BD0 altura al azar
+C 0x6BD3 dibujo 0x84
+C 0x6BD7 amarillo claro
+C 0x6BDB su altura
+C 0x6BDE columna 240
+C 0x6BE2 su ficha
+L 0x6BE8 va_23
+C 0x6BE8 el paso de la animacion
+C 0x6BEF quita: animarlo
+L 0x6BF3 cuenta_23
+C 0x6BF3 su segunda cuenta
+C 0x6BF6 aun no toca
+C 0x6BF7 apunta: animarlo
+C 0x6BFB apunta: volver al primer dibujo
+C 0x6BFF su segunda cuenta: 48
+C 0x6C03 arriba a la izquierda
+C 0x6C08 abajo a la izquierda
+C 0x6C0D abajo a la derecha
+C 0x6C12 y arriba a la derecha
+D 0x6C18 0x6C29 ficha_23 Su ficha y sus dos dibujos
+F 0x6C18 1,1,w2,1,1,1,1,1,w1,2
+L 0x6C29 tipo_24 Como el 23, con las balas en cruz
+C 0x6C29 ¿ya preparado, y se puede chocar con el?
+C 0x6C2F su cuenta: 8
+C 0x6C33 su segunda cuenta: 48
+C 0x6C37 altura al azar
+C 0x6C3A dibujo 0x8C
+C 0x6C3E rojo claro
+C 0x6C42 su altura
+C 0x6C45 columna 240
+C 0x6C49 la misma ficha
+C 0x6C4F y sus propios dibujos
+C 0x6C52 la lista de dibujos, byte bajo
+C 0x6C55 la lista de dibujos, byte alto
+L 0x6C59 va_24
+C 0x6C59 el paso de la animacion
+C 0x6C60 quita: animarlo
+L 0x6C64 cuenta_24
+C 0x6C64 su segunda cuenta
+C 0x6C67 aun no toca
+C 0x6C68 apunta: animarlo
+C 0x6C6C apunta: volver al primer dibujo
+C 0x6C70 su segunda cuenta: 48
+C 0x6C74 a la izquierda
+C 0x6C79 arriba
+C 0x6C7E abajo
+C 0x6C83 y a la derecha
+D 0x6C89 0x6C8D dibujos_24 Sus dos dibujos
+F 0x6C89 2
+L 0x6C8D tipo_25_encaja Encaja un disparo de los que aguanta
+C 0x6C8D el sonido 10
+C 0x6C92 su cuenta
+C 0x6C95 era el ultimo
+C 0x6C97 con quien ha chocado
+C 0x6C9A vuelve a ser lo que era
+C 0x6C9D y hace lo suyo en este mismo cuadro
+L 0x6CA1 ultimo_disparo
+C 0x6CA1 pasa a ser del tipo 0x0D
+L 0x6CA8 tipo_26_disparo_da Un disparo que ha dado en algo: libra su hueco
+C 0x6CA8 los huecos de disparo ocupados, un bit cada uno
+C 0x6CAB su cuenta
+C 0x6CAE los huecos de disparo ocupados, un bit cada uno
+C 0x6CB1 a borrar
+C 0x6CB5 su segunda cuenta
+C 0x6CB8 las armas 0 a 5, un solo sprite
+C 0x6CBB la 6, el muro
+C 0x6CBD la 8, el grande
+C 0x6CBF la que queda es la 7
+C 0x6CC1 los otros dos de la cuna
+C 0x6CCA altura 224
+L 0x6CD3 quita_muro
+C 0x6CD3 los otros seis del muro
+C 0x6CD7 altura 224
+L 0x6CF0 quita_grande
+C 0x6CF0 los otros tres del grande
+C 0x6CF4 altura 224
+L 0x6D01 tipo_27_desaparece
+C 0x6D01 a borrar
+L 0x6D06 tipo_28 Va por un borde hasta la columna de la nave, se para y suelta un abanico de nueve balas
+C 0x6D06 ¿ya preparado, y se puede chocar con el?
+C 0x6D0C columna 240
+C 0x6D10 dibujo 0x94
+C 0x6D14 gris
+C 0x6D18 altura 16
+C 0x6D1C su cuenta: 9
+C 0x6D20 su segunda cuenta: 8
+C 0x6D24 si la nave esta abajo, por arriba
+C 0x6D2B altura 176
+L 0x6D2F pone_28
+C 0x6D2F su ficha
+L 0x6D35 va_28
+C 0x6D35 el paso de la animacion
+C 0x6D38 un color distinto en cada cuadro
+C 0x6D3B el paso de la animacion
+C 0x6D41 la lista de colores
+C 0x6D46 su color
+C 0x6D49 la columna de la nave
+C 0x6D4C su columna
+C 0x6D4F aun no ha llegado
+C 0x6D50 quieto
+C 0x6D54 pasa a ser del tipo 0x29
+C 0x6D58 dibujo 0x98
+C 0x6D5C blanco
+D 0x6D61 0x6D6F ficha_28 Su ficha y los ocho colores
+F 0x6D61 1,1,w2,8
+L 0x6D6F tipo_29_abanico
+C 0x6D6F su segunda cuenta
+C 0x6D72 el bit 7: que la 0 no salga al azar
+C 0x6D74 una bala
+C 0x6D77 si esta abajo
+C 0x6D7B el abanico gira al reves
+C 0x6D7D su segunda cuenta
+L 0x6D82 gira_abanico
+C 0x6D82 su segunda cuenta
+L 0x6D85 cuenta_balas
+C 0x6D85 su cuenta
+C 0x6D88 hasta nueve
+C 0x6D89 dibujo 0x94
+C 0x6D8D velocidad horizontal: +3
+C 0x6D91 se mueve: a los lados
+C 0x6D95 pasa a ser del tipo 0x32
+L 0x6D9A tipo_2a_nave_grande La nave grande azul: cuatro sprites; sube y baja, y suelta cinco bolas
+C 0x6D9A las otras tres piezas
+C 0x6D9D sin sitio, no sale
+C 0x6D9E pasa a ser del tipo 0x2B
+C 0x6DA2 columna 239
+C 0x6DA6 altura 48
+C 0x6DAA al azar
+C 0x6DAD por arriba o por abajo
+C 0x6DB1 altura 160
+L 0x6DB5 dibujos_2a
+C 0x6DB5 la nave grande 0
+C 0x6DBA dibujo 0x68
+C 0x6DBE azul claro
+C 0x6DC2 se mueve: arriba y abajo, a los lados, tira de el hacia una altura
+C 0x6DC6 velocidad por 2
+C 0x6DCA velocidad horizontal: -1
+C 0x6DCE la velocidad horizontal, fraccion
+C 0x6DD2 la altura a la que tira: 104
+C 0x6DD6 el tiron vertical: 16
+C 0x6DDA las otras tres piezas, tipo 0x2D
+C 0x6DDC la pieza de arriba a la izquierda
+C 0x6DDF su byte alto
+C 0x6DE8 cada pieza sabe cual es la principal
+C 0x6DEB su byte alto
+C 0x6DEE dibujo 0x60
+C 0x6DF2 azul claro
+C 0x6DF6 su tipo
+C 0x6DF9 la pieza de arriba a la derecha
+C 0x6DFC su byte alto
+C 0x6E05 la pieza de arriba a la izquierda
+C 0x6E08 su byte alto
+C 0x6E0B dibujo 0x64
+C 0x6E0F azul claro
+C 0x6E13 su tipo
+C 0x6E16 la pieza de abajo a la derecha
+C 0x6E19 su byte alto
+C 0x6E22 la pieza de arriba a la izquierda
+C 0x6E25 su byte alto
+C 0x6E28 dibujo 0x6C
+C 0x6E2C azul claro
+C 0x6E30 su tipo
+C 0x6E33 su cuenta: 48
+C 0x6E37 su segunda cuenta: 15
+L 0x6E3B tipo_2b Cada 48 cuadros, cinco bolas
+C 0x6E3B su cuenta
+C 0x6E40 su cuenta: 48
+C 0x6E44 abajo a la izquierda
+C 0x6E49 algo menos abajo
+C 0x6E4E de frente
+C 0x6E53 algo hacia arriba
+C 0x6E58 y arriba a la izquierda
+L 0x6E5D mueve_2b
+C 0x6E5D se mueve: arriba y abajo, a los lados, tira de el hacia una altura
+C 0x6E61 la mueve aqui mismo
+C 0x6E64 y que no se mueva otra vez
+L 0x6E68 junta_piezas Pone las otras tres piezas en su sitio
+C 0x6E68 su altura
+C 0x6E6C 16 puntos mas arriba
+C 0x6E6F su columna
+C 0x6E73 16 puntos a la derecha
+C 0x6E76 la pieza de arriba a la izquierda
+C 0x6E79 su byte alto
+C 0x6E7F su altura
+C 0x6E82 su columna
+C 0x6E85 la pieza de arriba a la derecha
+C 0x6E88 su byte alto
+C 0x6E8E su altura
+C 0x6E91 su columna
+C 0x6E94 la pieza de abajo a la derecha
+C 0x6E97 su byte alto
+C 0x6E9D su altura
+C 0x6EA0 su columna
+L 0x6EA3 mira_nave_grande Si ha llegado a la izquierda o ya no aguanta, revienta
+C 0x6EA3 su columna
+C 0x6EA6 la columna 32
+C 0x6EAA su segunda cuenta
+C 0x6EAD los disparos que aguanta, por debajo de cero
+C 0x6EB0 los puntos del letrero de 1000
+L 0x6EB4 se_ha_escapado
+C 0x6EB4 sin puntos
+L 0x6EB6 revienta_grande
+C 0x6EB6 las otras tres, sin puntos
+C 0x6EB8 pasa a ser del tipo 0x0D
+C 0x6EBC con quien ha chocado
+C 0x6EBF la pieza de arriba a la izquierda
+C 0x6EC2 su byte alto
+C 0x6EC8 pasa a ser del tipo 0x0D
+C 0x6ECC con quien ha chocado
+C 0x6ECF quita: no se borra al salirse
+C 0x6ED3 la pieza de arriba a la derecha
+C 0x6ED6 su byte alto
+C 0x6EDC pasa a ser del tipo 0x0D
+C 0x6EE0 con quien ha chocado
+C 0x6EE3 quita: no se borra al salirse
+C 0x6EE7 la pieza de abajo a la derecha
+C 0x6EEA su byte alto
+C 0x6EF0 pasa a ser del tipo 0x0D
+C 0x6EF4 con quien ha chocado
+C 0x6EF7 quita: no se borra al salirse
+L 0x6EFC tipo_2c_bola Una bola en la direccion +19; los disparos no la rompen
+C 0x6EFC ¿ya preparado, y se puede chocar con el?
+C 0x6F01 su ficha
+C 0x6F07 su cuenta
+C 0x6F0C su cuenta: 0
+C 0x6F10 la direccion
+D 0x6F13 0x6F24 ficha_2c Su ficha y sus dos dibujos
+F 0x6F13 1,1,w2,1,1,1,1,1,w1,2
+L 0x6F24 tipo_2d_pieza Una pieza de la nave grande azul
+C 0x6F24 sus avisos
+L 0x6F29 tipo_2e_caja Un premio sin abrir
+C 0x6F29 ¿ya preparado, y se puede chocar con el?
+C 0x6F2F su segunda cuenta: 0
+C 0x6F33 amarillo claro
+C 0x6F37 dibujo 0x5C
+C 0x6F3B su ficha
+L 0x6F41 caja_quieta
+C 0x6F41 su segunda cuenta
+C 0x6F44 256 cuadros quieta
+C 0x6F45 el arma que da la vida, que sale de los puntos
+C 0x6F49 el arma
+C 0x6F4C si es la que se lleva
+C 0x6F4F la barrera, de 0 a 32
+C 0x6F52 y la barrera esta a cero
+C 0x6F55 en vez de irse, da una vida
+C 0x6F59 se mueve: a los lados, animarlo, volver al primer dibujo
+C 0x6F5D velocidad horizontal: +1
+C 0x6F61 sus dibujos, la cara que rie
+C 0x6F64 la lista de dibujos, byte bajo
+C 0x6F67 la lista de dibujos, byte alto
+C 0x6F6A los cuadros por dibujo: 8
+C 0x6F6E y no sale mas en esta fase
+C 0x6F70 el arma que da la vida escondida
+L 0x6F74 caja_se_va
+C 0x6F74 a borrar
+D 0x6F79 0x6F8A ficha_2e Su ficha y sus dos dibujos
+F 0x6F79 1,1,w2,1,1,1,1,1,w1,2
+L 0x6F8A tipo_2f_caja_abierta Un disparo o la nave la abren: sale el premio que toca
+C 0x6F8A quita: ya preparado, y se puede chocar con el
+C 0x6F8E su cuenta
+C 0x6F91 los premios, tipos 0x10 a 0x13
+C 0x6F93 su tipo
+L 0x6F97 tres_piezas Reserva tres fichas y apunta donde estan; acarreo si no caben
+C 0x6F9B ocupada
+C 0x6FA1 la pieza de arriba a la izquierda
+C 0x6FA4 su byte alto
+C 0x6FAB ocupada
+C 0x6FB1 la pieza de arriba a la derecha
+C 0x6FB4 su byte alto
+C 0x6FBF la pieza de abajo a la derecha
+C 0x6FC2 su byte alto
+L 0x6FC7 tipo_30_nada Sigue como iba
+L 0x6FC8 tipo_33_premio_cogido El letrero de 2000
+C 0x6FC8 dibujo 0x18
+C 0x6FCC blanco
+C 0x6FD0 su cuenta: 64
+C 0x6FD4 pasa a ser del tipo 0x0B
+C 0x6FD8 quieto
+C 0x6FDC apunta: es un letrero de puntos
+C 0x6FE0 clase 11: 2.000
+C 0x6FE5 el sonido 21
+L 0x6FED tipo_34_grande_encaja La nave grande encaja un disparo
+C 0x6FED el sonido 10
+C 0x6FF2 su segunda cuenta
+C 0x6FF5 con quien ha chocado
+C 0x6FF8 su tipo
+C 0x6FFB y hace lo suyo en este mismo cuadro
+L 0x6FFF tipo_35_pieza_encaja Lo mismo en una de sus piezas
+C 0x6FFF el sonido 10
+C 0x7004 la pieza de arriba a la izquierda
+C 0x7007 su byte alto
+C 0x700D los que aguanta los lleva la principal
+C 0x7010 con quien ha chocado
+C 0x7013 su tipo
+C 0x7016 y hace lo suyo en este mismo cuadro
+L 0x701A tipo_37 Da una vuelta entera a la pantalla
+C 0x701A ¿ya preparado, y se puede chocar con el?
+C 0x7020 altura 16
+C 0x7024 columna 240
+C 0x7028 dibujo 0xC0
+C 0x702C magenta
+C 0x7030 su cuenta: 0
+C 0x7034 su segunda cuenta: 7
+C 0x7038 su ficha
+L 0x703E va_37
+C 0x703E su segunda cuenta
+C 0x7041 siete cuadros por direccion
+C 0x7043 su segunda cuenta: 7
+C 0x7047 su cuenta
+L 0x704A direccion_37
+C 0x704A su cuenta
+C 0x7053 cuarenta pasos
+C 0x7058 a los doce empieza a girar el dibujo
+C 0x705C apunta: animarlo
+C 0x7060 a la instruccion siguiente
+L 0x7062 mira_dibujo_37
+C 0x7063 el paso de la animacion
+C 0x706B quita: animarlo
+L 0x706F aplica_37
+L 0x7072 acaba_37
+C 0x7072 se mueve: arriba y abajo, a los lados, soltar algo
+C 0x7076 pasa a ser del tipo 0x38
+D 0x707B 0x708E ficha_37 Su ficha y sus tres dibujos
+F 0x707B 1,1,w2,1,1,1,1,1,w1,2
+D 0x708E 0x70B6 ruta_37 Las cuarenta direcciones de su vuelta
+F 0x708E 16
+L 0x70B6 tipo_39_nave_grande La nave grande amarilla, a media altura: suelta cuatro cosas cada 96 cuadros
+C 0x70B6 las otras tres piezas
+C 0x70B9 sin sitio, no sale
+C 0x70BA pasa a ser del tipo 0x3A
+C 0x70BE altura 96
+C 0x70C2 columna 239
+C 0x70C6 la nave grande 1
+C 0x70CB dibujo 0x68
+C 0x70CF amarillo oscuro
+C 0x70D3 se mueve: a los lados
+C 0x70D7 velocidad horizontal: -1
+C 0x70DB la velocidad horizontal, fraccion
+C 0x70DF las otras tres piezas, tipo 0x3B
+C 0x70E1 la pieza de arriba a la izquierda
+C 0x70E4 su byte alto
+C 0x70ED la pieza de arriba a la izquierda
+C 0x70F0 su byte alto
+C 0x70F3 dibujo 0x60
+C 0x70F7 amarillo oscuro
+C 0x70FB su tipo
+C 0x70FE la pieza de arriba a la derecha
+C 0x7101 su byte alto
+C 0x710A la pieza de arriba a la izquierda
+C 0x710D su byte alto
+C 0x7110 dibujo 0x64
+C 0x7114 amarillo oscuro
+C 0x7118 su tipo
+C 0x711B la pieza de abajo a la derecha
+C 0x711E su byte alto
+C 0x7127 la pieza de arriba a la izquierda
+C 0x712A su byte alto
+C 0x712D dibujo 0x6C
+C 0x7131 amarillo oscuro
+C 0x7135 su tipo
+C 0x7138 su cuenta: 96
+C 0x713C su segunda cuenta: 15
+L 0x7140 tipo_3a Dos cohetes y dos bolas, cada 96 cuadros
+C 0x7140 su cuenta
+C 0x7145 su cuenta: 96
+C 0x7149 un hueco
+C 0x7151 un cohete, a la altura de abajo
+C 0x7155 su altura
+C 0x715B su columna
+C 0x7161 otro hueco
+C 0x7169 altura 60
+C 0x716D su altura
+C 0x7170 y otro, 16 puntos mas arriba
+C 0x7175 su columna
+C 0x7185 una bola que sale hacia arriba
+C 0x7189 su altura
+C 0x718F su columna
+C 0x7195 la altura a la que tira: 1
+C 0x71A1 y otra que sale hacia abajo
+C 0x71A5 su altura
+C 0x71AB su columna
+L 0x71B1 mueve_3a
+C 0x71B1 se mueve: a los lados
+C 0x71B5 la mueve aqui mismo
+C 0x71B8 quieto
+L 0x71BF tipo_3b_pieza Una pieza de la nave grande amarilla
+C 0x71BF sus avisos
+L 0x71C4 tipo_3c_cohete Recto a la izquierda, tres puntos por cuadro; los disparos no lo rompen
+C 0x71C4 ¿ya preparado, y se puede chocar con el?
+C 0x71C9 se mueve: a los lados
+C 0x71CD dibujo 0x24
+C 0x71D1 magenta
+C 0x71D5 velocidad horizontal: -3
+C 0x71D9 su cuenta: 4
+C 0x71DD apunta: ya preparado, y se puede chocar con el
+L 0x71E2 tipo_3d_bola Una bola que da una vuelta casi entera; los disparos no la rompen
+C 0x71E2 ¿ya preparado, y se puede chocar con el?
+C 0x71E8 dibujo 0x54
+C 0x71EC blanco
+C 0x71F0 su ficha
+C 0x71F6 su segunda cuenta: 0
+C 0x71FA suelta el tipo 0x06
+L 0x71FF va_3d
+C 0x71FF el tipo que suelta
+C 0x7202 seis cuadros por direccion
+C 0x7204 suelta el tipo 0x06
+C 0x7208 su segunda cuenta
+L 0x720B direccion_3d
+C 0x720B su cuenta
+C 0x720E que lista
+C 0x7211 empieza hacia arriba
+L 0x7216 la_otra_ruta
+C 0x7216 empieza hacia abajo
+L 0x7219 aplica_3d
+C 0x7219 su segunda cuenta
+C 0x7223 su segunda cuenta
+C 0x7226 17 pasos
+C 0x7229 a borrar
+D 0x722E 0x723B ficha_3d Su ficha
+F 0x722E 1,1,w2,1,1,1,1,1,w1
+D 0x723B 0x725F rutas_3d Las direcciones de las dos bolas, 18 cada una
+F 0x723B 18
+L 0x725F tipo_3e_no_se_rompe Para el disparo y sigue como si nada
+C 0x725F el sonido 10
+C 0x7264 con quien ha chocado
+C 0x7267 su tipo
+C 0x726A y hace lo suyo en este mismo cuadro
+L 0x726E tipo_3f_de_grupo Uno de un grupo: espera su turno y va recto a la izquierda
+C 0x726E ¿ya preparado, y se puede chocar con el?
+C 0x7273 su cuenta
+C 0x7277 aun espera
+C 0x7279 su cuenta
+L 0x727D sale_del_grupo
+C 0x727D columna 239
+C 0x7281 se mueve: a los lados
+C 0x7285 dibujo 0x5C
+C 0x7289 gris
+C 0x728D velocidad horizontal: -1
+C 0x7291 y ya cuenta para los choques
+C 0x7295 su cuenta: 2
+L 0x729A pon_grupo Los de la lista de DE: cuantos y, de cada uno, altura y espera
+C 0x729A cuantos
+L 0x729E uno_del_grupo
+C 0x72A5 ya no cabe nadie mas
+C 0x72AD el tipo
+C 0x72B1 su altura
+C 0x72B6 y su espera
+C 0x72B7 la altura a la que tira
+C 0x72BA los cuadros por dibujo
+C 0x72BD el paso de la animacion
+L 0x72C3 cabeza_del_grupo
+C 0x72C3 cuantos quedan vivos
+C 0x72C6 pasa a ser del tipo 0x49
+C 0x72CA suelta el tipo 0x01
+L 0x72CF tipo_40_grupo Siete en columna, a la vez
+L 0x72D4 tipo_41_grupo Siete en punta, con la del medio la ultima
+L 0x72D9 tipo_42_grupo Siete, de dos en dos
+L 0x72DE tipo_43_grupo Ocho en zigzag
+L 0x72E3 tipo_44_grupo Seis en escalera
+L 0x72E8 tipo_45_grupo Seis en rombo
+L 0x72ED tipo_46_grupo Seis en dos columnas
+L 0x72F2 tipo_47_grupo Nueve, de tres en tres
+D 0x72F7 0x736F grupos Los ocho grupos: cuantos y, de cada uno, altura y cuadros de espera
+F 0x72F7 15,15,15,17,13,13,13,19
+L 0x736F tipo_48_grupo_encaja Aguanta dos disparos
+C 0x736F el sonido 10
+C 0x7374 su cuenta
+C 0x7377 era el ultimo
+C 0x7379 con quien ha chocado
+C 0x737C su tipo
+C 0x737F y hace lo suyo en este mismo cuadro
+L 0x7383 cae_uno
+C 0x7383 la lista de dibujos, byte bajo
+C 0x7386 la lista de dibujos, byte alto
+C 0x738A la cabeza del grupo
+C 0x738C uno menos
+C 0x738F pasa a ser del tipo 0x0D
+C 0x7393 aun quedan: vale lo suyo
+C 0x7396 el ultimo del grupo entero: 1.000 puntos
+C 0x739A y la cabeza ya no hace falta
+L 0x73A1 tipo_49_cabeza Cuenta el tiempo del grupo; cuando se acaba, desaparece
+C 0x73A1 su cuenta
+C 0x73A4 aun no
+C 0x73A5 el tipo que suelta
+C 0x73A8 aun no
+C 0x73A9 a borrar
+L 0x73AE tipo_4a_vida La vida escondida: a la derecha, con su cara que rie
+D 0x73AF 0x73B3 dibujos_4a Sus dos dibujos
+F 0x73AF 2
+L 0x73B3 tipo_4b_nave_grande La nave grande roja: se pone a la altura de la nave
+C 0x73B3 un hueco para cada pieza
+C 0x73B7 ocupada
+C 0x73BD la pieza de arriba a la izquierda
+C 0x73C0 su byte alto
+C 0x73C7 ocupada
+C 0x73CD la pieza de arriba a la derecha
+C 0x73D0 su byte alto
+C 0x73D7 ocupada
+C 0x73DD la pieza de abajo a la derecha
+C 0x73E0 su byte alto
+C 0x73E3 pasa a ser del tipo 0x4C
+C 0x73E7 columna 239
+C 0x73EB altura 191
+C 0x73EF la nave grande 3
+C 0x73F4 dibujo 0x68
+C 0x73F8 rojo oscuro
+C 0x73FC se mueve: arriba y abajo, a los lados
+C 0x7400 velocidad horizontal: -3
+C 0x7404 la velocidad horizontal, fraccion
+C 0x7408 las otras tres piezas, tipo 0x4D
+C 0x740A la pieza de arriba a la izquierda
+C 0x740D su byte alto
+C 0x7416 la pieza de arriba a la izquierda
+C 0x7419 su byte alto
+C 0x741C dibujo 0x60
+C 0x7420 rojo oscuro
+C 0x7424 su tipo
+C 0x7427 la pieza de arriba a la derecha
+C 0x742A su byte alto
+C 0x7433 la pieza de arriba a la izquierda
+C 0x7436 su byte alto
+C 0x7439 dibujo 0x64
+C 0x743D rojo oscuro
+C 0x7441 su tipo
+C 0x7444 la pieza de abajo a la derecha
+C 0x7447 su byte alto
+C 0x7450 la pieza de arriba a la izquierda
+C 0x7453 su byte alto
+C 0x7456 dibujo 0x6C
+C 0x745A rojo oscuro
+C 0x745E su tipo
+C 0x7461 su cuenta: 32
+C 0x7465 su segunda cuenta: 15
+L 0x7469 tipo_4c A los 32 cuadros, y una sola vez, suelta dos proyectiles que se cierran
+C 0x7469 su cuenta
+C 0x746D ya los ha soltado
+C 0x746F su cuenta
+C 0x7472 aun no
+C 0x7474 un hueco
+L 0x747C sin_sitio_4c
+C 0x747D lo intenta en el cuadro siguiente
+L 0x7482 dos_huecos
+C 0x7482 y otro
+C 0x748A el de delante
+C 0x748E su columna
+C 0x7491 22 puntos a la izquierda
+C 0x7496 la altura a la que tira: 4
+C 0x749A su altura
+C 0x749D ocho puntos por encima
+C 0x74A5 a quien siguen
+C 0x74A8 su byte alto
+C 0x74AD la pieza de abajo a la derecha
+C 0x74B0 su byte alto
+C 0x74B6 altura 78
+C 0x74BA su columna
+C 0x74BD y el otro, 38 a la derecha
+C 0x74C2 la altura a la que tira: 12
+C 0x74C6 la velocidad horizontal, fraccion
+C 0x74CA velocidad horizontal: -1
+L 0x74CE sigue_altura
+C 0x74CE la altura de la nave
+C 0x74D1 a la altura de la nave, ocho puntos mas abajo
+C 0x74D3 su altura
+C 0x74DA su altura
+C 0x74DD no baja de 152
+C 0x74E1 velocidad vertical: +1
+C 0x74E5 velocidad por 1
+L 0x74EB quieta_4c
+C 0x74EB velocidad vertical: +0
+C 0x74EF velocidad por 0
+L 0x74F5 sube_4c
+C 0x74F5 su altura
+C 0x74F8 no sube de 40
+C 0x74FC velocidad vertical: -1
+C 0x7500 velocidad por 255
+L 0x7504 mueve_4c
+C 0x7504 se mueve: arriba y abajo, a los lados
+C 0x7508 la mueve aqui mismo
+C 0x750B quieto
+L 0x7512 tipo_4d_pieza Una pieza de la nave grande roja
+C 0x7512 sus avisos
+L 0x7517 tipo_4e_proyectil Gira medio circulo y acelera hacia la izquierda; los disparos no lo rompen
+C 0x7517 ¿ya preparado, y se puede chocar con el?
+C 0x751D guarda de quien es
+C 0x7520 el tiron horizontal
+C 0x7524 su ficha
+C 0x752B el tiron vertical
+C 0x752E el tiron horizontal
+C 0x7531 suelta el tipo 0x02
+C 0x7535 velocidad por 3
+L 0x753A va_4e
+C 0x753A el tipo que suelta
+C 0x753D dos cuadros en la primera direccion y cuatro en las demas
+C 0x753F suelta el tipo 0x04
+C 0x7543 gira una mas
+L 0x7546 direccion_4e
+C 0x7546 su cuenta
+C 0x7549 de las dieciseis
+C 0x7551 la velocidad horizontal
+C 0x7554 la velocidad horizontal, fraccion
+C 0x7557 un cuarto de punto por cuadro, a la izquierda
+C 0x755B la velocidad horizontal
+C 0x755E la velocidad horizontal, fraccion
+C 0x7561 el tiron vertical
+C 0x7564 el tiron horizontal
+C 0x7567 la nave grande
+C 0x756A la velocidad vertical
+C 0x756D la velocidad vertical, fraccion
+C 0x7570 sube o baja con ella
+C 0x7576 la velocidad vertical
+C 0x7579 la velocidad vertical, fraccion
+L 0x757D tipo_4f_pareja Pone las dos mitades de una pareja, una arriba y otra abajo
+C 0x7582 sin sitio, no sale
+L 0x7587 pone_pareja
+C 0x758E la de abajo
+C 0x7592 la de arriba
+C 0x7598 su columna
+C 0x759B su columna
+C 0x759E altura 16
+C 0x75A2 altura 176
+C 0x75A6 la de arriba sabe cual es la otra
+C 0x75A9 su segunda cuenta
+L 0x75AD tipo_50_nave_grande La nave grande verde: se abre en dos y vuelve a cerrarse
+C 0x75AD un hueco para cada pieza
+C 0x75B1 ocupada
+C 0x75B7 la pieza de arriba a la izquierda
+C 0x75BA su byte alto
+C 0x75C1 ocupada
+C 0x75C7 la pieza de arriba a la derecha
+C 0x75CA su byte alto
+C 0x75D1 ocupada
+C 0x75D7 la pieza de abajo a la derecha
+C 0x75DA su byte alto
+C 0x75DD pasa a ser del tipo 0x51
+C 0x75E1 columna 239
+C 0x75E5 altura 112
+C 0x75E9 la nave grande 2
+C 0x75EE dibujo 0x68
+C 0x75F2 verde oscuro
+C 0x75F6 se mueve: arriba y abajo, a los lados
+C 0x75FA velocidad por 2
+C 0x75FE velocidad horizontal: -3
+C 0x7602 las otras tres piezas, tipo 0x52
+C 0x7604 la pieza de arriba a la izquierda
+C 0x7607 su byte alto
+C 0x7610 velocidad por 2
+C 0x7614 la pieza de arriba a la izquierda
+C 0x7617 su byte alto
+C 0x761A dibujo 0x60
+C 0x761E verde oscuro
+C 0x7622 su tipo
+C 0x7625 la pieza de arriba a la derecha
+C 0x7628 su byte alto
+C 0x7631 la pieza de arriba a la izquierda
+C 0x7634 su byte alto
+C 0x7637 dibujo 0x64
+C 0x763B verde oscuro
+C 0x763F su tipo
+C 0x7648 la pieza de arriba a la derecha
+C 0x764B su byte alto
+C 0x764E la pieza de abajo a la derecha
+C 0x7651 su byte alto
+C 0x765A la pieza de arriba a la izquierda
+C 0x765D su byte alto
+C 0x7660 dibujo 0x6C
+C 0x7664 verde oscuro
+C 0x7668 su tipo
+C 0x766B su segunda cuenta: 15
+C 0x766F su cuenta: 32
+L 0x7673 tipo_51_cerrada Cerrada; a los 32 cuadros se abre
+C 0x7673 su cuenta
+C 0x7678 abierta 83 cuadros
+C 0x767C un hueco
+C 0x7684 una bola de frente, por debajo
+C 0x7688 la altura a la que tira: 8
+C 0x768C su columna
+C 0x7692 su altura
+C 0x769A otro hueco
+C 0x76A2 y otra, por encima
+C 0x76A6 la altura a la que tira: 8
+C 0x76AA su columna
+C 0x76B0 su altura
+L 0x76B8 se_abre
+C 0x76B8 la pieza de arriba a la izquierda
+C 0x76BB su byte alto
+C 0x76C1 la mitad de arriba
+C 0x76C5 el tiron vertical: 4
+C 0x76C9 el tiron horizontal: 0
+C 0x76CD su cuenta: 83
+C 0x76D1 y la de abajo
+C 0x76D5 el tiron vertical: 4
+C 0x76D9 el tiron horizontal: 0
+L 0x76DE mueve_51
+C 0x76DE se mueve: a los lados
+C 0x76E2 la mueve aqui mismo
+C 0x76E5 quieto
+L 0x76EC tipo_52_pieza Una pieza de la nave grande verde
+C 0x76EC sus avisos
+L 0x76F1 mitad_por_su_ruta Cada mitad sigue su lista de direcciones, cuatro cuadros cada una
+C 0x76F2 el tiron vertical
+C 0x76F5 aun no cambia
+C 0x76F7 el tiron vertical: 4
+C 0x76FB el tiron horizontal
+C 0x76FE el tiron horizontal
+C 0x7701 a mitad de camino
+C 0x7705 suelta una bola de frente
+L 0x770A mismo_paso
+C 0x770A el tiron horizontal
+L 0x770D direccion_mitad
+C 0x7716 se mueve: arriba y abajo, a los lados
+C 0x771A la mueve aqui mismo
+C 0x771D quieto
+L 0x7722 tipo_53_mitad_arriba
+C 0x7728 la pieza de arriba a la derecha
+C 0x772B su byte alto
+C 0x7731 su altura
+C 0x7734 su altura
+C 0x7737 su columna
+C 0x773A su otra pieza, 16 puntos a la derecha
+C 0x773C su columna
+C 0x773F su cuenta
+C 0x7742 los 83 cuadros
+C 0x7743 su cuenta: 24
+C 0x7747 pasa a ser del tipo 0x52
+C 0x774B la velocidad horizontal, fraccion
+C 0x774F velocidad horizontal: -1
+C 0x7753 quieto
+L 0x7758 tipo_54_mitad_abajo
+C 0x775E la pieza de abajo a la derecha
+C 0x7761 su byte alto
+C 0x7767 su altura
+C 0x776A su altura
+C 0x776D su columna
+C 0x7770 su otra pieza, 16 puntos a la derecha
+C 0x7772 su columna
+C 0x7775 su cuenta
+C 0x777B su cuenta: 24
+C 0x777F pasa a ser del tipo 0x51
+C 0x7783 la velocidad horizontal, fraccion
+C 0x7787 velocidad horizontal: -1
+C 0x778B quieto
+C 0x778F mira si revienta
+D 0x7792 0x77BE rutas_mitades Las direcciones de las dos mitades, 22 cada una
+F 0x7792 22
+L 0x77BE tipo_55 Hacia donde estaba la nave al salir, a tres puntos por cuadro; no se rompe a tiros
+C 0x77BE ¿ya preparado, y se puede chocar con el?
+C 0x77C3 altura al azar
+C 0x77C6 su altura
+C 0x77C9 columna 240
+C 0x77CD su ficha
+C 0x77D3 apunta a la nave
+C 0x77D6 velocidad por 3
+D 0x77DB 0x77F0 ficha_55 Su ficha y sus cuatro dibujos
+F 0x77DB 1,1,w2,1,1,1,1,1,w1,2
+L 0x77F0 tipo_56_enfadado Rojo, despues de que le den
+C 0x77F0 los dibujos en rojo
+C 0x77F3 la lista de dibujos, byte bajo
+C 0x77F6 la lista de dibujos, byte alto
+C 0x77F9 su cuenta
+C 0x77FC 256 cuadros
+C 0x77FD pasa a ser del tipo 0x57
+D 0x7802 0x780A dibujos_56 Los cuatro dibujos en rojo
+F 0x7802 2
+L 0x780A tipo_57_se_va Sigue como iba
+L 0x780B tipo_58_encaja Cada tiro lo pone rojo y lo hace apuntar otra vez a la nave
+C 0x780B pasa a ser del tipo 0x56
+C 0x780F la direccion que se esta apretando
+C 0x7812 su segunda cuenta
+C 0x7816 toca con la palanca hacia un lado
+C 0x7818 izquierda o abajo
+C 0x781C su segunda cuenta
+C 0x781F un cambio mas
+L 0x7821 toca_el_otro
+C 0x7821 o hacia el otro: arriba o derecha
+C 0x7825 su segunda cuenta
+L 0x7828 cuenta_cambios
+C 0x7828 su segunda cuenta
+C 0x782B seis cambios de palanca, tiro a tiro
+C 0x782D y deja de apuntar
+C 0x782F pasa a ser del tipo 0x57
+L 0x7834 apunta_otra_vez
+C 0x7837 sigue en el 0x56
+L 0x7839 tipo_59 Suelta balas hacia la nave; solo se rompe con el primer dibujo
+C 0x7839 ¿ya preparado, y se puede chocar con el?
+C 0x783F altura al azar
+C 0x7842 su altura
+C 0x7845 columna 240
+C 0x7849 su cuenta: 16
+C 0x784D su ficha
+L 0x7853 va_59
+C 0x7853 su cuenta
+C 0x7856 una bala cada 16 cuadros
+C 0x7857 su columna
+C 0x785A hasta la columna 80
+C 0x785D apunta: soltar algo
+C 0x7861 su cuenta: 16
+D 0x7866 0x787B ficha_59 Su ficha y sus cuatro dibujos
+F 0x7866 1,1,w2,1,1,1,1,1,w1,2
+L 0x787B tipo_5a_encaja
+C 0x787B su dibujo
+C 0x787E el primer dibujo
+C 0x7882 en los demas, el sonido 10 y nada mas
+C 0x7887 pasa a ser del tipo 0x59
+C 0x788B sigue en el 0x59
+L 0x788D revienta_59
+C 0x788D pasa a ser del tipo 0x0D
+L 0x7892 tipo_5b Por abajo hacia la izquierda, una bala hacia la nave cada 16 cuadros
+C 0x7892 ¿ya preparado, y se puede chocar con el?
+C 0x7898 altura 176
+C 0x789C columna 240
+C 0x78A0 dibujo 0x8C
+C 0x78A4 gris
+C 0x78A8 su cuenta: 16
+C 0x78AC su ficha
+C 0x78B2 suelta el tipo 0x0F
+L 0x78B7 va_5b
+C 0x78B7 su cuenta
+C 0x78BA aun no toca
+C 0x78BB su cuenta: 16
+C 0x78BF apunta: soltar algo
+D 0x78C4 0x78CA ficha_5b Su ficha
+F 0x78C4 1,1,w2
+L 0x78CA tipo_5c Sale por arriba o por abajo en la columna de la nave
+C 0x78CA ¿ya preparado, y se puede chocar con el?
+C 0x78D0 la altura de la nave
+C 0x78D3 la nave, arriba del todo: por abajo
+C 0x78D7 abajo del todo: por arriba
+C 0x78DB si no, al azar
+L 0x78E2 desde_arriba
+C 0x78E2 altura 0
+C 0x78E6 velocidad vertical: +1
+L 0x78EC desde_abajo
+C 0x78EC altura 191
+C 0x78F0 velocidad vertical: -1
+L 0x78F4 sigue_5c
+C 0x78F4 dibujo 0x84
+C 0x78F8 magenta
+C 0x78FC se mueve: arriba y abajo
+C 0x7900 la columna de la nave
+C 0x7903 su columna
+C 0x7906 apunta: ya preparado, y se puede chocar con el
+L 0x790B va_5c
+C 0x790B su color
+C 0x790E parpadea entre magenta y negro
+C 0x7910 su color
+L 0x7914 tipo_5d Entra por la izquierda, por detras
+C 0x7914 ¿ya preparado, y se puede chocar con el?
+C 0x791A altura al azar
+C 0x791D hacia el centro
+C 0x7921 velocidad vertical: -1
+L 0x7927 abajo_5d
+C 0x7927 velocidad vertical: +1
+L 0x792B sigue_5d
+C 0x792B su altura
+C 0x792E columna 0
+C 0x7932 velocidad horizontal: +1
+C 0x7936 se mueve: a los lados
+C 0x793A verde oscuro
+C 0x793E dibujo 0x90
+C 0x7942 su cuenta: 64
+C 0x7946 apunta: ya preparado, y se puede chocar con el
+L 0x794B va_5d
+C 0x794B su cuenta
+C 0x794E aun no toca
+C 0x794F pasa a ser del tipo 0x5E
+C 0x7953 suelta el tipo 0x0F
+C 0x7957 su cuenta: 80
+C 0x795B se mueve: arriba y abajo, a los lados
+L 0x7960 tipo_5e Un tramo en diagonal, con una bala cada 16 cuadros
+C 0x7960 su cuenta
+C 0x7963 cada 16
+C 0x7967 apunta: soltar algo
+L 0x796B cuenta_5e
+C 0x796B su cuenta
+C 0x796E 80 cuadros
+C 0x796F pasa a ser del tipo 0x5D
+C 0x7973 se mueve: a los lados
+L 0x7978 tipo_5f Persigue a la nave con inercia
+C 0x7978 ¿ya preparado, y se puede chocar con el?
+C 0x797E altura al azar
+C 0x7981 su altura
+C 0x7984 columna 240
+L 0x7988 sigue_5f Tambien desde el tipo 0x7E
+C 0x7988 dibujo 0x98
+C 0x798C amarillo claro
+C 0x7990 su ficha
+L 0x7996 va_5f
+C 0x7996 tira de el hacia la altura de la nave
+C 0x7999 la altura a la que tira
+C 0x799C y hacia su columna
+C 0x799F la columna a la que tira
+C 0x79A2 su cuenta
+D 0x79A7 0x79B8 ficha_5f Su ficha: los tirones
+F 0x79A7 1,1,w2,1,1,1,1,1,w1,1,1,1,1
+L 0x79B8 tipo_60 Dos sprites, uno encima de otro; se acerca, se para y lanza una bola
+C 0x79B8 ¿ya preparado, y se puede chocar con el?
+C 0x79BE el de abajo
+C 0x79C1 sin sitio, no sale
+C 0x79C2 se mueve: arriba y abajo, a los lados
+C 0x79C6 velocidad por 2
+C 0x79CA suelta el tipo 0x62
+C 0x79CE la lista de dibujos, byte bajo
+C 0x79D1 la lista de dibujos, byte alto
+C 0x79D4 el de abajo, tipo 0x63
+C 0x79D9 columna 240
+C 0x79DD altura al azar
+C 0x79E0 su altura
+C 0x79E3 dibujo 0xE8
+C 0x79E7 magenta
+C 0x79EB su segunda cuenta: 32
+C 0x79EF su cuenta: 3
+C 0x79FB apunta: ya preparado, y se puede chocar con el
+C 0x79FF apunta a la nave
+L 0x7A04 va_60
+C 0x7A04 la lista de dibujos, byte bajo
+C 0x7A07 la lista de dibujos, byte alto
+C 0x7A0D su segunda cuenta
+C 0x7A10 aun camina
+C 0x7A12 pasa a ser del tipo 0x61
+C 0x7A16 su segunda cuenta: 10
+C 0x7A1A quieto
+C 0x7A1E dibujo 0xF0
+L 0x7A28 mueve_60
+C 0x7A28 se mueve: arriba y abajo, a los lados
+C 0x7A2C lo mueve aqui mismo
+L 0x7A2F junta_60 El de abajo, 16 puntos por debajo
+C 0x7A2F su tipo
+C 0x7A33 se ha borrado
+C 0x7A34 la lista de dibujos, byte bajo
+C 0x7A37 la lista de dibujos, byte alto
+C 0x7A3D su altura
+C 0x7A45 su columna
+C 0x7A4B quieto
+C 0x7A4F la columna a la que tira: 4
+L 0x7A54 tipo_61_se_para
+C 0x7A54 la lista de dibujos, byte bajo
+C 0x7A57 la lista de dibujos, byte alto
+C 0x7A5D la columna a la que tira: 4
+C 0x7A61 su segunda cuenta
+C 0x7A64 diez cuadros
+C 0x7A65 pasa a ser del tipo 0x64
+C 0x7A69 direccion 0, a la derecha
+C 0x7A6F se mueve: a los lados, soltar algo
+C 0x7A73 su segunda cuenta: 10
+C 0x7A77 dibujo 0xF8
+L 0x7A81 tipo_62_bola La bola: tres puntos por cuadro a la izquierda
+C 0x7A81 ¿ya preparado, y se puede chocar con el?
+C 0x7A86 velocidad horizontal: -3
+C 0x7A8A se mueve: a los lados
+C 0x7A8E dibujo 0x9C
+C 0x7A92 rojo claro
+C 0x7A96 apunta: ya preparado, y se puede chocar con el
+L 0x7A9B tipo_63_parte_de_abajo Se borra sola si la de arriba deja de renovarle la cuenta
+C 0x7A9B apunta: ya preparado, y se puede chocar con el
+C 0x7A9F su segunda cuenta
+C 0x7AA3 a borrar
+L 0x7AA8 tipo_64_lanza
+C 0x7AA8 la lista de dibujos, byte bajo
+C 0x7AAB la lista de dibujos, byte alto
+C 0x7AB1 su segunda cuenta
+C 0x7AB4 aun retrocede
+C 0x7AB6 dibujo 0xE8
+C 0x7ABE pasa a ser del tipo 0x60
+C 0x7AC2 y vuelve a caminar un rato al azar
+C 0x7AC7 de ocho en adelante
+C 0x7AC9 su segunda cuenta
+C 0x7ACC apunta a la nave
+L 0x7AD2 retrocede
+C 0x7AD2 se mueve: a los lados
+L 0x7AD6 mueve_64
+C 0x7AD6 lo mueve aqui mismo
+C 0x7AD9 su tipo
+C 0x7ADD se ha borrado
+C 0x7ADE la lista de dibujos, byte bajo
+C 0x7AE1 la lista de dibujos, byte alto
+C 0x7AE7 su altura
+C 0x7AEF su columna
+C 0x7AF2 el de abajo, cuatro puntos mas a la izquierda
+C 0x7AF7 quieto
+C 0x7AFB la columna a la que tira: 4
+L 0x7B00 tipo_65_nave_se_va Fase hecha: la nave vuelve a su sitio de salida
+C 0x7B00 su columna
+C 0x7B03 entre las columnas 14 y 18
+L 0x7B0B va_a_salida
+C 0x7B0D velocidad por 3
+C 0x7B11 a la columna 16
+C 0x7B13 la columna a la que se apunta
+C 0x7B16 y a la altura 96
+C 0x7B18 la altura a la que se apunta
+C 0x7B1B a tres puntos por cuadro
+L 0x7B20 llega_a_salida
+C 0x7B20 pasa a ser del tipo 0x66
+C 0x7B24 los dibujos de la llama
+C 0x7B27 en los 0x60 y 0x64
+C 0x7B2A 64 bytes
+C 0x7B30 A sale a cero de la copia
+C 0x7B33 la velocidad vertical, fraccion
+C 0x7B36 la velocidad vertical
+C 0x7B39 velocidad horizontal: +3
+C 0x7B3D la llama, tipo 0x67
+C 0x7B3F el tipo del segundo hueco de los enemigos
+C 0x7B46 el tipo del primer hueco de los enemigos
+C 0x7B49 sin choques
+C 0x7B4B con otra cosa que cero no hay choques
+L 0x7B4E tipo_66_nave_acelera
+C 0x7B4E se mueve: arriba y abajo, a los lados
+C 0x7B52 la mueve aqui mismo
+C 0x7B55 se mueve: animarlo
+C 0x7B59 y su punta
+L 0x7B5C tipo_67_llama La llama que empuja a la nave
+C 0x7B5C ¿ya preparado, y se puede chocar con el?
+C 0x7B60 ya va
+C 0x7B62 la altura de la nave
+C 0x7B65 su altura
+C 0x7B68 columna 0
+C 0x7B6C su ficha
+D 0x7B72 0x7B83 ficha_67 Su ficha y sus dos dibujos
+F 0x7B72 1,1,w2,1,1,1,1,1,w1,2
+L 0x7B83 va_67
+C 0x7B83 su columna
+C 0x7B86 hasta la columna 237
+C 0x7B89 lo que ha pasado: 0, muerto; 1, fin; 2, acabada la lista; 3, fuera la musica; 4, fase hecha; 5, contada la barrera
+C 0x7B8C fase hecha: lo mira el bucle
+C 0x7B8F con otra cosa que cero, ni fondo ni oleadas
+C 0x7B92 las dos ultimas cifras de los puntos
+C 0x7B95 deciden cual de las dos cajas vale (0x8494)
+C 0x7B98 y la ultima
+C 0x7B9A que arma da la vida escondida en la fase siguiente
+L 0x7B9E tipo_68 Va a saltos por el suelo
+C 0x7B9E ¿ya preparado, y se puede chocar con el?
+C 0x7BA4 dibujo 0xE4
+C 0x7BA8 verde oscuro
+C 0x7BAC altura 176
+C 0x7BB0 columna 240
+C 0x7BB4 su ficha
+L 0x7BBA va_68
+C 0x7BBA la velocidad vertical
+C 0x7BBE subiendo o bajando
+C 0x7BC0 dibujo 0xE0
+L 0x7BC6 sube_68
+C 0x7BC6 dibujo 0xE4
+L 0x7BCA mira_suelo
+C 0x7BCA su altura
+C 0x7BCD el suelo
+C 0x7BD0 otro salto
+C 0x7BD4 velocidad vertical: -4
+D 0x7BD9 0x7BE9 ficha_68 Su ficha
+F 0x7BD9 1,1,w2,1,1,1,1,1,w1,1,1,1
+L 0x7BE9 tipo_69 Da una vuelta grande soltando balas
+C 0x7BE9 ¿ya preparado, y se puede chocar con el?
+C 0x7BEF altura 112
+C 0x7BF3 columna 240
+C 0x7BF7 su cuenta: 14
+C 0x7BFB su ficha
+L 0x7C01 va_69
+C 0x7C01 su cuenta
+C 0x7C04 catorce cuadros por direccion
+C 0x7C05 apunta: soltar algo
+C 0x7C09 su cuenta: 14
+C 0x7C0D su segunda cuenta
+C 0x7C10 su segunda cuenta
+C 0x7C13 la lista de direcciones
+D 0x7C1F 0x7C30 ficha_69 Su ficha y sus dos dibujos
+F 0x7C1F 1,1,w2,1,1,1,1,1,w1,2
+D 0x7C30 0x7C4B ruta_69 Sus 27 direcciones
+F 0x7C30 16
+L 0x7C4B tipo_6a Aparece en medio de la pantalla en tres pasos
+C 0x7C4B ¿ya empezado?
+C 0x7C51 su cuenta: 32
+C 0x7C55 altura al azar
+C 0x7C58 su altura
+C 0x7C5C la mitad de la derecha
+C 0x7C60 su columna
+C 0x7C63 dibujo 0xD0
+C 0x7C67 azul
+C 0x7C6B se mueve: arriba y abajo, a los lados
+C 0x7C6F velocidad por 1
+C 0x7C73 apunta: ya empezado
+C 0x7C77 apunta a la nave
+L 0x7C7A va_6a
+C 0x7C7A su cuenta
+C 0x7C7F su cuenta
+C 0x7C82 a los 16 cuadros
+C 0x7C85 dibujo 0xD4
+C 0x7C89 celeste
+L 0x7C8E aparece_del_todo
+C 0x7C8E dibujo 0xD8
+C 0x7C92 blanco
+C 0x7C96 y ahora ya se puede chocar con el
+L 0x7C9B tipo_6b Entra por una esquina, va hacia dentro y se vuelve, soltando bolas
+C 0x7C9B ¿ya preparado, y se puede chocar con el?
+C 0x7CA1 su ficha
+C 0x7CA7 dibujo 0x94
+C 0x7CAB amarillo claro
+C 0x7CAF por arriba o por abajo, al azar
+C 0x7CB6 altura 16
+L 0x7CBC por_abajo_6b
+C 0x7CBC altura 176
+C 0x7CC0 velocidad vertical: -2
+L 0x7CC4 sigue_6b
+C 0x7CC4 columna 240
+C 0x7CC8 su cuenta: 16
+L 0x7CCD va_6b
+C 0x7CCD su cuenta
+C 0x7CD0 una bola cada 16 cuadros
+C 0x7CD1 su cuenta: 16
+C 0x7CD5 apunta: soltar algo
+D 0x7CDA 0x7CEB ficha_6b Su ficha: el tiron es hacia la derecha
+F 0x7CDA 1,1,w2,1,1,1,1,1,w1,1,1,1,1
+L 0x7CEB tipo_6c Se parte en cuatro
+C 0x7CEB ¿ya preparado, y se puede chocar con el?
+C 0x7CF1 las otras tres piezas
+C 0x7CF4 sin sitio, no sale
+C 0x7CF5 dibujo 0xC0
+C 0x7CF9 celeste
+C 0x7CFD se mueve: arriba y abajo, a los lados
+C 0x7D01 altura al azar
+C 0x7D04 su altura
+C 0x7D07 columna 240
+C 0x7D0B velocidad por 2
+C 0x7D0F apunta a la nave
+C 0x7D12 su cuenta: 64
+C 0x7D16 la pieza de arriba a la izquierda
+C 0x7D19 su byte alto
+C 0x7D23 las piezas esperan, tipo 0x6D
+C 0x7D25 la pieza de arriba a la derecha
+C 0x7D28 su byte alto
+C 0x7D33 la pieza de abajo a la derecha
+C 0x7D36 su byte alto
+C 0x7D41 apunta: ya preparado, y se puede chocar con el
+L 0x7D46 va_6c
+C 0x7D46 su cuenta
+C 0x7D49 64 cuadros entero
+C 0x7D4A dibujo 0xC4
+C 0x7D4E se mueve: a los lados
+C 0x7D52 velocidad horizontal: -2
+C 0x7D56 su cuenta: 20
+C 0x7D5A pasa a ser del tipo 0x6F
+C 0x7D5E suelta el tipo 0x0F
+C 0x7D62 su altura
+C 0x7D65 su columna
+C 0x7D68 la que va a la derecha
+C 0x7D6B su byte alto
+C 0x7D71 apunta: ya preparado, y se puede chocar con el
+C 0x7D75 dibujo 0xC4
+C 0x7D79 celeste
+C 0x7D7D se mueve: a los lados
+C 0x7D81 velocidad horizontal: +2
+C 0x7D85 su cuenta: 20
+C 0x7D89 pasa a ser del tipo 0x6F
+C 0x7D8D suelta el tipo 0x0F
+C 0x7D91 su altura
+C 0x7D94 su columna
+C 0x7D97 la que va abajo
+C 0x7D9A su byte alto
+C 0x7DA0 apunta: ya preparado, y se puede chocar con el
+C 0x7DA4 dibujo 0xC4
+C 0x7DA8 celeste
+C 0x7DAC se mueve: arriba y abajo
+C 0x7DB0 velocidad vertical: +2
+C 0x7DB4 su cuenta: 20
+C 0x7DB8 pasa a ser del tipo 0x6F
+C 0x7DBC suelta el tipo 0x0F
+C 0x7DC0 su altura
+C 0x7DC3 su columna
+C 0x7DC6 y la que va arriba
+C 0x7DC9 su byte alto
+C 0x7DCF apunta: ya preparado, y se puede chocar con el
+C 0x7DD3 dibujo 0xC4
+C 0x7DD7 celeste
+C 0x7DDB se mueve: arriba y abajo
+C 0x7DDF velocidad vertical: -2
+C 0x7DE3 su cuenta: 20
+C 0x7DE7 pasa a ser del tipo 0x6F
+C 0x7DEB suelta el tipo 0x0F
+C 0x7DEF su altura
+C 0x7DF2 su columna
+L 0x7DF5 tipo_6d_espera
+L 0x7DF6 tipo_6e_entero_cae Si le dan antes de partirse, caen las cuatro
+C 0x7DF6 pasa a ser del tipo 0x0D
+C 0x7DFA la pieza de arriba a la izquierda
+C 0x7DFD su byte alto
+C 0x7E03 a borrar
+C 0x7E07 la pieza de arriba a la derecha
+C 0x7E0A su byte alto
+C 0x7E10 a borrar
+C 0x7E14 la pieza de abajo a la derecha
+C 0x7E17 su byte alto
+C 0x7E1D a borrar
+L 0x7E24 tipo_6f_trozo Un trozo: a los 20 cuadros suelta una bala
+C 0x7E24 su cuenta
+C 0x7E27 aun no toca
+C 0x7E28 apunta: soltar algo
+L 0x7E2D tipo_70 La pareja ya cerrada, a la altura de la nave
+C 0x7E2D ¿ya preparado, y se puede chocar con el?
+C 0x7E32 velocidad horizontal: -3
+C 0x7E36 dibujo 0xFC
+C 0x7E3A verde oscuro
+C 0x7E3E la altura de la nave
+C 0x7E41 su altura
+C 0x7E44 columna 240
+C 0x7E48 apunta: ya preparado, y se puede chocar con el
+C 0x7E4C se mueve: a los lados
+L 0x7E51 tipo_71_columna Siete del tipo 0x55 en columna
+C 0x7E51 un hueco para cada uno
+C 0x7E54 ya no cabe nadie mas
+C 0x7E56 y sus alturas, de 24 en 24
+L 0x7E8D el_mismo El propio, el ultimo
+C 0x7E8F al campo del tipo
+L 0x7E96 pon_uno_55
+C 0x7E99 altura 85
+C 0x7E9D su color
+C 0x7EA8 pasa a ser del tipo 0x07
+C 0x7EAE la fraccion de la altura
+C 0x7EB1 velocidad por 254
+C 0x7EB5 la velocidad vertical, fraccion
+C 0x7EB8 la velocidad vertical
+C 0x7EBB velocidad horizontal: +4
+C 0x7EBF sus dibujos, los de la ficha 0x77DB
+C 0x7EC2 los cuadros por dibujo
+C 0x7EC5 el paso de la animacion
+B 0x7EC9 ===== LOS FUERTES =====
+L 0x7EC9 tipo_72_casco El casco del fuerte entra por la derecha
+C 0x7EC9 la espera antes del fuerte
+C 0x7ECD ya puede entrar
+C 0x7ED1 cuando faltan 90 cuadros
+C 0x7ED3 borra el campo
+L 0x7ED7 casco_entra
+C 0x7ED7 ¿ya empezado?
+C 0x7EDE su altura
+C 0x7EE1 su columna
+C 0x7EE4 apunta: ya empezado
+C 0x7EE8 su segunda cuenta: 4
+C 0x7EEC la fase, desde cero
+C 0x7EEF en la fase 32
+C 0x7EF3 en las demas, el acoso empieza a los 1.536 cuadros
+L 0x7EF8 ultimo_fuerte
+C 0x7EF8 en la ultima, desde el primero
+L 0x7EFB pon_reloj_fuerte
+C 0x7EFB la cuenta larga
+L 0x7F00 acoso Pasado un rato, salen enemigos del tipo 0x7F
+C 0x7F00 la cuenta larga
+C 0x7F06 la cuenta larga
+C 0x7F0A 1.536 cuadros
+C 0x7F0E uno cada 128
+C 0x7F11 si el segundo hueco esta libre
+C 0x7F17 lo ocupa
+C 0x7F19 el tipo del segundo hueco de los enemigos
+L 0x7F1C un_acosador
+C 0x7F20 el tipo 0x7F
+L 0x7F23 pinta_casco Una columna mas cada cuatro cuadros
+C 0x7F23 su cuenta
+C 0x7F26 ya estan las once
+C 0x7F2A su segunda cuenta
+C 0x7F2D aun no toca
+C 0x7F2E su segunda cuenta: 4
+C 0x7F32 su cuenta
+C 0x7F35 su cuenta
+C 0x7F38 ocho puntos por columna
+C 0x7F3D la columna del fuerte: las bocas la siguen
+C 0x7F3E su columna
+C 0x7F41 su cuenta
+C 0x7F48 la fila 3, por la derecha
+C 0x7F4D el casco en la memoria
+C 0x7F51 21 filas
+L 0x7F53 una_fila_casco
+C 0x7F5A la fila siguiente de la pantalla
+C 0x7F61 y la del casco
+L 0x7F6B tipo_73_boca Boca de la clase 0: no dispara; aguanta 20
+C 0x7F6B ¿ya preparado, y se puede chocar con el?
+C 0x7F71 la columna del fuerte
+C 0x7F74 la fraccion de la columna
+C 0x7F77 aun no ha entrado
+C 0x7F7A la altura estaba en +5
+C 0x7F7D su altura
+C 0x7F80 apunta: ya preparado, y se puede chocar con el
+C 0x7F84 apunta: no se borra al salirse
+C 0x7F88 dibujo 0x8C
+C 0x7F8C magenta
+C 0x7F90 su cuenta: 20
+L 0x7F94 boca_en_su_sitio
+C 0x7F94 la columna del fuerte
+C 0x7F97 la fraccion de la columna
+C 0x7F9A su columna
+L 0x7F9E tipo_74_boca Boca de la clase 1: una bala hacia la nave cada 32 cuadros; aguanta 8
+C 0x7F9E ¿ya preparado, y se puede chocar con el?
+C 0x7FA4 la columna del fuerte
+C 0x7FA7 la fraccion de la columna
+C 0x7FAA aun no ha entrado
+C 0x7FAD la fraccion de la altura
+C 0x7FB0 su altura
+C 0x7FB3 apunta: ya preparado, y se puede chocar con el
+C 0x7FB7 apunta: no se borra al salirse
+C 0x7FBB dibujo 0x88
+C 0x7FBF blanco
+C 0x7FC3 su cuenta: 8
+C 0x7FC7 suelta el tipo 0x0F
+C 0x7FCB su segunda cuenta: 32
+L 0x7FCF va_74
+C 0x7FCF la columna del fuerte
+C 0x7FD2 la fraccion de la columna
+C 0x7FD5 su columna
+C 0x7FD8 su segunda cuenta
+C 0x7FDB 32 cuadros
+C 0x7FDC su segunda cuenta: 32
+C 0x7FE0 apunta: soltar algo
+L 0x7FE5 tipo_75_boca Boca de la clase 2: tres balas en abanico hacia la nave cada 32 cuadros; aguanta 10
+C 0x7FE5 ¿ya preparado, y se puede chocar con el?
+C 0x7FEB la columna del fuerte
+C 0x7FEE la fraccion de la columna
+C 0x7FF1 aun no ha entrado
+C 0x7FF4 la fraccion de la altura
+C 0x7FF7 su altura
+C 0x7FFA apunta: ya preparado, y se puede chocar con el
+C 0x7FFE aqui el cartucho original lleva DD CB 07 DE, set 3,(ix+7): el volcado trae F0 donde va CB
+C 0x7FFF con el F0 se leen otras instrucciones: ret p no vuelve, porque el bit 7 de A esta a uno
+C 0x8001 estropea A, que ya no hacia falta
+C 0x8003 HL es 0x7FE5, la propia rutina: escribe en la ROM y no pasa nada
+C 0x8005 y se pierde ld (ix+2),90h: la boca sale con el dibujo 0
+C 0x8006 verde claro
+C 0x800A su cuenta: 10
+C 0x800E su segunda cuenta: 32
+L 0x8012 va_75
+C 0x8012 la columna del fuerte
+C 0x8015 la fraccion de la columna
+C 0x8018 su columna
+C 0x801B su segunda cuenta
+C 0x801E 32 cuadros
+C 0x801F su segunda cuenta: 32
+C 0x8023 que solo le digan hacia donde esta
+C 0x802C que la 0 no salga al azar
+C 0x802E una hacia la nave
+C 0x8034 otra, un paso a un lado
+C 0x803E y otra, al otro
+L 0x8048 tipo_76_boca Boca de la clase 3: dos balas fijas en diagonal; aguanta 16
+C 0x8048 ¿ya preparado, y se puede chocar con el?
+C 0x804E la columna del fuerte
+C 0x8051 la fraccion de la columna
+C 0x8054 aun no ha entrado
+C 0x8057 la fraccion de la altura
+C 0x805A su altura
+C 0x805D apunta: ya preparado, y se puede chocar con el
+C 0x8061 apunta: no se borra al salirse
+C 0x8065 dibujo 0x80
+C 0x8069 amarillo claro
+C 0x806D su cuenta: 16
+C 0x8071 su segunda cuenta: 32
+L 0x8075 va_76
+C 0x8075 la columna del fuerte
+C 0x8078 la fraccion de la columna
+C 0x807B su columna
+C 0x807E su segunda cuenta
+C 0x8081 32 cuadros
+C 0x8082 su segunda cuenta: 32
+C 0x8086 arriba a la izquierda
+C 0x808B y abajo a la izquierda
+L 0x8090 tipo_77_boca Boca de la clase 4: tres balas fijas; aguanta 12
+C 0x8090 ¿ya preparado, y se puede chocar con el?
+C 0x8096 la columna del fuerte
+C 0x8099 la fraccion de la columna
+C 0x809C aun no ha entrado
+C 0x809F la fraccion de la altura
+C 0x80A2 su altura
+C 0x80A5 apunta: ya preparado, y se puede chocar con el
+C 0x80A9 apunta: no se borra al salirse
+C 0x80AD dibujo 0x84
+C 0x80B1 rojo claro
+C 0x80B5 su cuenta: 12
+C 0x80B9 su segunda cuenta: 32
+L 0x80BD va_77
+C 0x80BD la columna del fuerte
+C 0x80C0 la fraccion de la columna
+C 0x80C3 su columna
+C 0x80C6 su segunda cuenta
+C 0x80C9 32 cuadros
+C 0x80CA su segunda cuenta: 32
+C 0x80CE de frente
+C 0x80D3 algo hacia arriba
+C 0x80D8 y algo hacia abajo
+L 0x80DD tipo_78_boca_encaja
+C 0x80DD el sonido 10
+C 0x80E2 su cuenta
+C 0x80E5 era el ultimo
+C 0x80E7 con quien ha chocado
+C 0x80EA su tipo
+C 0x80ED y hace lo suyo en este mismo cuadro
+L 0x80F1 cae_boca
+C 0x80F1 pasa a ser del tipo 0x0D
+C 0x80F5 su altura
+C 0x80F8 de puntos a letras
+C 0x80FC la fila
+C 0x80FE su columna
+C 0x8105 la columna
+C 0x8107 una fila por debajo de la primera
+L 0x810D baja_una_fila
+C 0x8111 las cuatro letras de la boca rota
+C 0x812B las bocas del fuerte que quedan
+C 0x812E una menos
+L 0x8132 tipo_79_muro Muy despacio, un punto cada ocho cuadros
+C 0x8132 ¿ya preparado, y se puede chocar con el?
+C 0x8137 altura al azar
+C 0x813A su altura
+C 0x813D columna 240
+C 0x8141 dibujo 0x80
+C 0x8145 gris
+C 0x8149 se mueve: a los lados
+C 0x814D la velocidad horizontal, fraccion
+C 0x8151 velocidad horizontal: -1
+C 0x8155 apunta: ya preparado, y se puede chocar con el
+L 0x815A tipo_7a_muro_encaja Aguanta 256, y da 10 puntos cada vez
+C 0x815A el sonido 10
+C 0x815F clase 15: 10
+C 0x8164 su cuenta
+C 0x8167 era el ultimo
+C 0x8169 con quien ha chocado
+C 0x816C su tipo
+C 0x816F y hace lo suyo en este mismo cuadro
+L 0x8173 cae_muro
+C 0x8173 pasa a ser del tipo 0x0D
+L 0x817A tipo_7b Entra deprisa y se vuelve por donde vino
+C 0x817A ¿ya preparado, y se puede chocar con el?
+C 0x817F altura al azar
+C 0x8182 su altura
+C 0x8185 columna 240
+C 0x8189 dibujo 0x9C
+C 0x818D amarillo claro
+C 0x8191 su ficha
+D 0x8197 0x81A8 ficha_7b Su ficha: el tiron es hacia la columna 223
+F 0x8197 1,1,w2,1,1,1,1,1,w1,1,1,1,1
+L 0x81A8 tipo_7c Una bola hacia la nave; los disparos no la rompen
+C 0x81A8 ¿ya preparado, y se puede chocar con el?
+C 0x81AD su ficha
+C 0x81B3 altura al azar
+C 0x81B6 su altura
+C 0x81B9 columna 240
+C 0x81BD apunta a la nave
+D 0x81C0 0x81CD ficha_7c Su ficha
+F 0x81C0 1,1,w2,1,1,1,1,1,w1
+L 0x81CD tipo_7d_bola La bola del 0x60, suelta
+C 0x81CD altura al azar
+C 0x81D0 su altura
+C 0x81D3 columna 240
+C 0x81D7 pasa a ser del tipo 0x62
+L 0x81DE tipo_7e El 0x5F, pero entra por la izquierda
+C 0x81DE altura al azar
+C 0x81E1 su altura
+C 0x81E4 columna 0
+C 0x81E8 pasa a ser del tipo 0x5F
+L 0x81EF tipo_7f Cambia de rumbo y de color a cada paso; aguanta 3
+C 0x81EF ¿ya preparado, y se puede chocar con el?
+C 0x81F5 altura al azar
+C 0x81F8 su altura
+C 0x81FB columna 240
+C 0x81FF dibujo 0xCC
+C 0x8203 velocidad por 3
+C 0x8207 su cuenta: 3
+C 0x820B apunta: ya preparado, y se puede chocar con el
+C 0x820F siempre salta: el ultimo add, el de la altura, no puede dar cero
+L 0x8211 va_7f
+C 0x8211 dos bytes al azar
+C 0x8215 un color de los claros
+C 0x8219 su color
+C 0x821C su segunda cuenta
+C 0x821F aun no toca
+L 0x8220 nuevo_rumbo
+C 0x8221 de 1 a 32 cuadros
+C 0x8224 su segunda cuenta
+C 0x8228 solo en vertical o solo a los lados
+C 0x822B lo que se le mueve
+C 0x822E hacia la nave
+L 0x8231 tipo_80_convoy Un remolcador con una pieza de dos sprites debajo: baja, la suelta y se va por la esquina de arriba a la derecha
+C 0x8231 ¿ya preparado, y se puede chocar con el?
+C 0x8235 ya va
+C 0x8238 un hueco
+C 0x823D ocupado
+C 0x823F la pieza de arriba a la izquierda
+C 0x8242 su byte alto
+C 0x8245 otro
+C 0x824A ocupado
+C 0x824C la pieza de arriba a la derecha
+C 0x824F su byte alto
+C 0x8255 altura 130
+C 0x8261 su byte alto
+C 0x8265 la pieza de arriba a la izquierda
+C 0x8268 su byte alto
+C 0x826E altura 130
+C 0x827A su byte alto
+C 0x827E la pieza de arriba a la izquierda: 15
+C 0x8282 se mueve: arriba y abajo, a los lados, tira de el hacia una altura, tira de el hacia una columna
+C 0x8286 velocidad por 2
+C 0x828A el tiron vertical: 16
+C 0x828E el tiron horizontal: 16
+C 0x8292 apunta: ya preparado, y se puede chocar con el
+C 0x8296 altura 15
+C 0x829A columna 240
+C 0x829E hacia donde tira, al azar
+C 0x82A2 32 columnas de margen
+C 0x82A4 desde la 192
+C 0x82A6 la columna a la que tira
+C 0x82AA y la altura
+C 0x82AC desde la 32
+C 0x82AE la altura a la que tira
+C 0x82B1 dibujo 0xAC
+C 0x82B5 verde claro
+L 0x82BA convoy_sin_sitio
+C 0x82BA a borrar
+L 0x82BF va_80
+C 0x82BF la velocidad horizontal
+C 0x82C2 mientras vaya hacia un lado
+C 0x82C5 quita: tira de el hacia una columna
+C 0x82C9 quita: moverlo a los lados
+L 0x82CD mira_convoy
+C 0x82CD la velocidad vertical
+C 0x82D0 cuando empieza a subir, se separan
+C 0x82D4 la pieza de arriba a la izquierda
+C 0x82D7 su byte alto
+C 0x82DD la ficha empieza cuatro bytes antes: es su +8
+C 0x82E1 la fraccion de la altura
+C 0x82E5 la altura a la que tira: 16
+C 0x82E9 su color
+C 0x82ED la pieza de arriba a la derecha
+C 0x82F0 su byte alto
+C 0x82F6 pasa a ser del tipo 0x42
+C 0x82FA la fraccion de la altura
+C 0x82FE su color
+C 0x8302 pasa a ser del tipo 0x81
+C 0x8306 la altura a la que tira: 0
+C 0x830A la columna a la que tira: 255
+C 0x830E se mueve: arriba y abajo, a los lados, tira de el hacia una altura, tira de el hacia una columna
+L 0x8313 junta_convoy
+C 0x8313 su altura
+C 0x8316 los otros dos, 16 puntos mas abajo
+C 0x8319 su columna
+C 0x831C la pieza de arriba a la derecha
+C 0x831F su byte alto
+C 0x8325 IY apunta al tipo: es la altura
+C 0x832B la pieza de arriba a la izquierda
+C 0x832E su byte alto
+C 0x8337 y uno de ellos, 16 a la izquierda
+L 0x833C tipo_82_convoy_suelta Una bala hacia la nave cada 16 cuadros
+C 0x833C apunta: ya preparado, y se puede chocar con el
+C 0x8340 su cuenta
+C 0x8343 aun no toca
+C 0x8344 apunta: soltar algo
+C 0x8348 su cuenta: 16
+L 0x834C tipo_81_convoy_suelto Sigue como iba
+L 0x834D tipo_83_convoy_cae Caen los tres
+C 0x834D pasa a ser del tipo 0x0D
+C 0x8351 la pieza de arriba a la izquierda
+C 0x8354 su byte alto
+C 0x835A los otros dos revientan sin puntos
+C 0x835E el tiron vertical: 80
+C 0x8362 la pieza de arriba a la derecha
+C 0x8365 su byte alto
+C 0x836B altura 13
+C 0x836F el tiron vertical: 80
+L 0x8376 tipo_84_otros_dibujos No es un enemigo: a mitad de la fase 24 carga el segundo juego de dibujos
+C 0x8376 a borrar
+C 0x837C el juego de dibujos de los enemigos
+C 0x837F los dibujos y sus cajas
+L 0x8382 tipo_85_entrada La nave entra, con el aviso DESTROY THE 8 FORTRESSES; solo al empezar en la fase 1
+C 0x8382 altura 96
+C 0x8386 columna 15
+C 0x838A blanco (y 32 puntos a la izquierda)
+C 0x838E dibujo 0x05
+C 0x8392 el aviso
+C 0x8395 en la fila 7
+C 0x839B el sonido 1
+L 0x83A0 entra_nave Un punto por cuadro
+C 0x83A0 su columna
+C 0x83A3 hasta la columna 64
+C 0x83A7 su columna
+C 0x83AA el segundo sprite de la nave
+C 0x83AD la altura de la nave
+C 0x83B5 la punta, cuatro columnas mas alla
+C 0x83BF un cuadro
+C 0x83C2 el fondo se mueve
+C 0x83C5 la pausa vale tambien aqui
+L 0x83CB entrada_quieta
+C 0x83CB 100 cuadros
+L 0x83CD espera_entrada
+C 0x83DA y ya es la nave
+C 0x83DC el tipo de la nave
+C 0x83DF borra el aviso
+C 0x83E1 27 letras
+D 0x83E7 0x8400 texto_entrada "DESTROY THE 8 FORTRESSES"
+F 0x83E7 25
+L 0x8400 tipo_86_encaja El 0x7F encaja un tiro
+C 0x8400 el sonido 10
+C 0x8405 su cuenta
+C 0x8408 era el ultimo
+C 0x840A con quien ha chocado
+C 0x840D su tipo
+C 0x8410 y hace lo suyo en este mismo cuadro
+L 0x8414 cae_7f Desaparece sin reventar y sin puntos
+C 0x8414 a borrar
+L 0x8419 tipo_87_todos_al_21 No es un enemigo: los 19 huecos pasan a ser del tipo 0x21
+C 0x8419 el tipo del primer hueco
+C 0x841C los 19
+L 0x8421 uno_al_21
+L 0x8427 tipo_88_todos_al_6a No es un enemigo: los 19 huecos pasan a ser del tipo 0x6A
+C 0x8427 el tipo del primer hueco
+C 0x842A los 19
+L 0x842F uno_al_6a
+L 0x8435 tipo_89_disparo Arma especial: la esfera
+C 0x8435 ¿ya preparado, y se puede chocar con el?
+C 0x8439 ya va
+C 0x843C su dibujo, en el sitio del de la bola
+C 0x843F en el 0x44
+C 0x8449 los 1 cogidos seguidos
+C 0x844C el sonido 18
+C 0x8451 dibujo 0x44
+C 0x8455 rojo claro
+C 0x8459 apunta: ya preparado, y se puede chocar con el
+C 0x845D la fraccion de la columna
+C 0x8460 su columna
+C 0x8463 dieciseis puntos de salida
+C 0x8467 la fraccion de la columna
+C 0x846A su columna
+C 0x846E hasta la columna 232
+C 0x8471 los huecos
+C 0x8474 libra el suyo
+C 0x8477 los huecos de disparo ocupados, un bit cada uno
+C 0x847A a borrar
+L 0x847F tipo_8a_dos_cajas Dos cajas iguales, una arriba y otra abajo; solo una vale
+C 0x8484 sin sitio, no salen
+L 0x8489 pone_dos_cajas
+C 0x848C altura 16
+C 0x8494 las dos cifras de los puntos que se guardaron al acabar la fase anterior
+C 0x8498 la de la derecha
+C 0x849B y la de su izquierda
+C 0x849D si la de la izquierda es menor, vale la de abajo
+C 0x84A0 si no, la de arriba
+C 0x84A4 altura 140
+L 0x84AA vale_la_de_abajo
+C 0x84AA altura 139
+C 0x84AE pasa a ser del tipo 0x8C
+L 0x84B2 tipo_8b_caja Aguanta ocho disparos la que vale; la otra, todos
+C 0x84B2 ¿ya preparado, y se puede chocar con el?
+C 0x84B7 columna 240
+C 0x84BB su cuenta: 8
+C 0x84BF su ficha
+D 0x84C5 0x84DA ficha_8b Su ficha y sus cuatro dibujos
+F 0x84C5 1,1,w2,1,1,1,1,1,w1,2
+L 0x84DA tipo_8d_caja_encaja
+C 0x84DA el sonido 10
+C 0x84DF su cuenta
+C 0x84E2 era el octavo
+C 0x84E4 con quien ha chocado
+C 0x84E7 su tipo
+C 0x84EA y hace lo suyo en este mismo cuadro
+L 0x84EE caja_buena_abierta El letrero dice 5000, pero la clase 17 son 50.000 puntos
+C 0x84EE dibujo 0x58
+C 0x84F2 celeste
+C 0x84F6 su cuenta: 64
+C 0x84FA pasa a ser del tipo 0x0B
+C 0x84FE quieto
+C 0x8502 apunta: es un letrero de puntos
+C 0x8506 clase 17: 50.000
+C 0x850B el sonido 21
+B 0x8513 ===== EL FONDO =====
+L 0x8513 avanza_fondo Un paso del fondo del escenario. Cada cuadro se mueve una capa: una vuelta completa son cuatro
+C 0x8513 el escenario
+C 0x8516 las siete rutinas
+L 0x851C avanza_2 Escenario 2: la llanura con estrellas
+C 0x851C que capa del fondo toca
+C 0x8521 cual de las cuatro
+C 0x8525 cuanto ha avanzado el fondo
+C 0x8528 la primera solo avanza la cuenta
+L 0x852A capa_2_1
+C 0x852E a dos puntos por paso
+L 0x8534 capa_2_2
+C 0x8538 a cuatro
+L 0x853E capa_2_3 Tambien la del escenario 6
+C 0x853E a ocho, y dos filas
+L 0x8544 avanza_3 Escenario 3: el corredor azul
+C 0x8544 que capa del fondo toca
+C 0x8549 cual de las cuatro
+C 0x854D cuanto ha avanzado el fondo
+C 0x8551 dos puntos, arriba
+L 0x8557 capa_3_1
+C 0x855B dos puntos, abajo
+L 0x8561 capa_3_2
+C 0x8565 cuanto ha avanzado el fondo
+C 0x8568 32 pasos
+C 0x856A los letreros de colores, de letra en letra
+C 0x8571 arriba
+L 0x8577 capa_3_3
+C 0x8577 cuanto ha avanzado el fondo
+C 0x857A 32 pasos
+C 0x8583 y abajo
+L 0x8589 avanza_0 Escenario 0: los tubos
+C 0x8589 que capa del fondo toca
+C 0x858E cual de las cuatro
+C 0x8592 cuanto ha avanzado el fondo
+C 0x8595 la primera solo avanza la cuenta
+L 0x8597 capa_0_1
+C 0x859B a dos puntos por paso
+L 0x85A1 capa_0_2
+C 0x85A5 a cuatro
+L 0x85AB capa_0_3
+C 0x85AB a ocho, y dos filas
+L 0x85B1 avanza_1 Escenario 1: las lineas
+C 0x85B1 que capa del fondo toca
+C 0x85B6 cual de las cuatro
+C 0x85BA cuanto ha avanzado el fondo
+C 0x85BE dos puntos, arriba
+L 0x85C4 capa_1_1
+C 0x85C8 dos puntos, abajo
+L 0x85CE capa_1_2
+C 0x85D2 el borde de arriba
+L 0x85D8 capa_1_3
+C 0x85D8 cuanto ha avanzado el fondo
+C 0x85DB cuatro pasos
+C 0x85E0 el borde de abajo
+L 0x85EA avanza_5 Escenario 5: la banda del centro
+C 0x85EA que capa del fondo toca
+C 0x85EF cual de las cuatro
+C 0x85F3 cuanto ha avanzado el fondo
+C 0x85F7 a dos puntos por paso
+L 0x85FD capa_5_1
+C 0x8601 a cuatro
+L 0x8607 capa_5_2
+C 0x860B a ocho
+L 0x8611 capa_5_3
+C 0x8611 a ocho
+L 0x8617 avanza_6 Escenario 6: el suelo rojo
+C 0x8617 que capa del fondo toca
+C 0x861C cual de las cuatro
+C 0x8620 cuanto ha avanzado el fondo
+C 0x8623 la primera solo avanza la cuenta
+L 0x8625 capa_6_1
+C 0x8629 a dos puntos por paso
+L 0x862F capa_6_2
+C 0x8631 la misma que en el 2
+C 0x8634 a cuatro
+L 0x863A fila_a_vram Las 32 letras de HL
+C 0x863A una fila
+L 0x8640 fila_de_dos Una fila de losetas con sus tres pasos intermedios: dos puntos por paso, 128 pasos la vuelta
+C 0x8641 cuanto ha avanzado el fondo
+C 0x8644 el paso dentro de la loseta
+C 0x8649 64 bytes por paso
+C 0x8653 cuanto ha avanzado el fondo
+C 0x8656 cuatro pasos por loseta
+C 0x865A 32 losetas y vuelta a empezar
+L 0x8663 fila_de_cuatro Con un paso intermedio: cuatro puntos por paso, 64 la vuelta
+C 0x8664 cuanto ha avanzado el fondo
+C 0x8667 el paso dentro de la loseta
+C 0x866C 64 bytes por paso
+C 0x8676 cuanto ha avanzado el fondo
+C 0x8679 dos pasos por loseta
+C 0x867B 32 losetas y vuelta a empezar
+L 0x8685 dos_filas_de_ocho Dos filas, de loseta en loseta: ocho puntos por paso, 32 la vuelta
+C 0x8689 cuanto ha avanzado el fondo
+C 0x868C 32 losetas y vuelta a empezar
+C 0x8699 la fila de debajo
+C 0x869F y sus letras, 64 bytes mas alla
+L 0x86A6 fila_corta Una fila que se repite cada cuatro losetas
+C 0x86A7 cuanto ha avanzado el fondo
+C 0x86AA cuatro pasos
+L 0x86B7 prepara_2
+C 0x86B7 50 estrellas
+C 0x86BA la fila 19
+C 0x86C5 y la 22
+L 0x86D0 arranca_fondo Las cuatro capas, y la musica
+C 0x86D0 cuatro
+L 0x86D2 arranca_capa
+C 0x86D3 el escenario
+C 0x86DF el escenario
+C 0x86E5 una musica para cada escenario
+D 0x86ED 0x86F4 musica_de_escenario El sonido de cada escenario: 4, 5 o 6
+F 0x86ED 7
+L 0x86F4 prepara_3
+C 0x86F4 las filas 2 a 4
+C 0x86FF las 20 a 22
+C 0x870A la 5
+C 0x8712 la 19
+C 0x871A la 7
+C 0x8722 la 8
+C 0x872A la 17
+C 0x8732 la 16
+C 0x873A y a mover las capas
+L 0x873C llena_fila
+C 0x873C 32 letras
+L 0x8742 llena_b6
+L 0x8746 llena_88
+L 0x874A llena_8b
+L 0x874E prepara_4 El vacio: solo la musica
+L 0x8754 prepara_0
+C 0x8754 la fila 2
+C 0x875A la 5
+C 0x8760 la 7
+C 0x8766 la 22
+L 0x876F prepara_1
+C 0x876F la fila 2
+C 0x8775 la 6
+C 0x877B la 8
+C 0x8781 la 22
+C 0x8787 la 18
+C 0x878D la 16
+L 0x8796 prepara_5
+C 0x8796 la fila 12
+C 0x879E la 10
+C 0x87A6 la 14
+L 0x87AF prepara_6
+C 0x87AF la fila 22
+D 0x87B8 0x88B8 filas_de_dos Las losetas de las capas a dos puntos por paso: cuatro pasos de 64
+F 0x87B8 32
+D 0x88B8 0x8938 filas_de_cuatro Las de las capas a cuatro puntos: dos pasos de 64
+F 0x88B8 32
+D 0x8938 0x89B8 filas_de_ocho Las de las capas a ocho puntos, en dos filas
+F 0x8938 32
+D 0x89B8 0x89F8 fila_letreros Los letreros de colores del escenario 3
+F 0x89B8 32
+D 0x89F8 0x8A1C fila_corta_1 Una fila de cuatro en cuatro
+F 0x89F8 32
+D 0x8A1C 0x8A40 fila_corta_2 Otra
+F 0x8A1C 32
+B 0x8A40 ===== MENU Y DEMOSTRACION =====
+L 0x8A40 menu_principal Titulo, clasificacion y demostracion, en rueda; vuelve al empezar una partida
+C 0x8A40 la fase, desde cero
+C 0x8A43 pasada la 32
+C 0x8A47 no se puede seguir: desde la primera
+C 0x8A48 la fase, desde cero
+L 0x8A4B muestra_titulo
+C 0x8A4B en silencio
+C 0x8A4E a oscuras
+C 0x8A51 el letrero GULKAVE
+L 0x8A54 repinta_titulo
+C 0x8A57 fuera los objetos
+C 0x8A5A y sus sprites
+C 0x8A60 menos el marcador
+C 0x8A64 la casilla encendida de la barra FIRE
+C 0x8A67 los puntos de los dos
+C 0x8A6A "ORIGINAL GAME (C) SEGA 1986"
+C 0x8A73 el letrero, en cinco filas
+C 0x8AA0 "GAME START"
+C 0x8AA9 "CONTINUE"
+C 0x8AB2 "1play push 1 key"
+C 0x8ABB "or"
+C 0x8AC4 "2play push 2 key"
+C 0x8ACD espera un cuadro a oscuras
+C 0x8AD0 512 cuadros
+C 0x8AD3 la cuenta larga
+L 0x8AD7 cuadro_menu
+C 0x8ADA los botones
+C 0x8ADD la clave del modo de prueba
+C 0x8AE0 1, 2 o disparo
+C 0x8AE3 a jugar
+C 0x8AE4 la direccion apretada: 4, ninguna
+C 0x8AE7 a la izquierda, a la clasificacion
+C 0x8AEB y a la derecha
+C 0x8AEF abajo
+C 0x8AF3 la opcion del menu: 0, GAME START; 1, CONTINUE
+C 0x8AF6 CONTINUE
+C 0x8AF8 borra la flecha de arriba
+L 0x8AFD mira_arriba_menu
+C 0x8AFD arriba
+C 0x8B01 la opcion del menu: 0, GAME START; 1, CONTINUE
+C 0x8B04 GAME START
+C 0x8B06 borra la de abajo
+L 0x8B09 borra_flecha
+C 0x8B12 la cuenta larga
+C 0x8B16 mientras se mueva, no corre el tiempo
+C 0x8B17 la cuenta larga
+L 0x8B1B pinta_flecha
+C 0x8B1B la opcion del menu: 0, GAME START; 1, CONTINUE
+C 0x8B1E la opcion
+C 0x8B20 por 64: dos filas
+C 0x8B29 delante de GAME START
+C 0x8B2D la flecha son dos letras, como las naves de reserva
+C 0x8B38 la cuenta larga
+C 0x8B3C un cuadro menos
+C 0x8B3D la cuenta larga
+L 0x8B45 muestra_clasificacion
+C 0x8B48 256 cuadros
+C 0x8B4B la cuenta larga
+L 0x8B4F cuadro_clasificacion
+C 0x8B52 los botones
+C 0x8B55 la clave del modo de prueba
+C 0x8B58 1, 2 o disparo
+C 0x8B5B un boton: al titulo
+C 0x8B5E la direccion apretada: 4, ninguna
+C 0x8B61 abajo: al titulo
+C 0x8B66 arriba: tambien
+C 0x8B6B a los lados se queda, sin que corra el tiempo
+C 0x8B73 la cuenta larga
+C 0x8B77 un cuadro menos
+C 0x8B78 la cuenta larga
+L 0x8B80 empieza_demo
+C 0x8B80 borra el campo
+C 0x8B83 los marcadores
+C 0x8B86 fuera los objetos
+C 0x8B8A juega el primero
+C 0x8B8D la lista de pulsaciones
+C 0x8B90 por donde va la demostracion
+C 0x8B95 los cuadros que le quedan a esa pulsacion de la demostracion
+C 0x8B98 la fase 33, que solo sale aqui
+C 0x8B9E "game over"
+L 0x8BA4 bucle_demo
+C 0x8BA7 con otra cosa que cero, ni fondo ni oleadas
+C 0x8BAB el fondo
+C 0x8BAE con otra cosa que cero no hay choques
+C 0x8BB2 los choques
+C 0x8BB5 las oleadas
+C 0x8BB8 el mando sale de la lista
+C 0x8BBB los objetos
+C 0x8BC4 los botones de verdad
+C 0x8BC7 la clave del modo de prueba
+C 0x8BCA los botones: a cero, apretado
+C 0x8BCD apretado es cero
+C 0x8BCE cualquiera
+C 0x8BD0 al titulo
+C 0x8BD3 lo que ha pasado: 0, muerto; 1, fin; 2, acabada la lista; 3, fuera la musica; 4, fase hecha; 5, contada la barrera
+C 0x8BD6 ha muerto
+C 0x8BDB o ha acabado la fase
+L 0x8BE0 acaba_demo
+C 0x8BE0 fuera los objetos
+C 0x8BE3 y sus sprites
+C 0x8BE9 el emblema de SEGA
+C 0x8BEC y otra vez el titulo
+L 0x8BEF mando_de_la_demo Parejas: botones y cuadros
+C 0x8BEF por donde va la demostracion
+C 0x8BF2 los botones
+C 0x8BF3 los cuadros que le quedan a esa pulsacion de la demostracion
+C 0x8BF6 un cuadro menos
+C 0x8BF9 los cuadros que le quedan a esa pulsacion de la demostracion
+L 0x8BFE pulsacion_siguiente
+C 0x8C00 por donde va la demostracion
+C 0x8C05 el final de la lista
+C 0x8C09 desde el principio
+C 0x8C0C por donde va la demostracion
+L 0x8C11 guarda_cuadros
+C 0x8C11 los cuadros que le quedan a esa pulsacion de la demostracion
+L 0x8C14 pone_pulsacion
+C 0x8C14 los botones: a cero, apretado
+C 0x8C18 y de ahi sale la direccion
+L 0x8C1B prepara_demo
+C 0x8C1B a cero lo de la fase
+C 0x8C1C los cuadros que faltan para la proxima oleada
+C 0x8C1F por donde va la lista de premios
+C 0x8C22 lo que ha pasado: 0, muerto; 1, fin; 2, acabada la lista; 3, fuera la musica; 4, fase hecha; 5, contada la barrera
+C 0x8C25 los derribos desde el ultimo premio
+C 0x8C28 el arma
+C 0x8C2B la casilla encendida de la barra FIRE
+C 0x8C2E cuantos objetos hay (en el modo de prueba, el sonido elegido)
+C 0x8C31 con otra cosa que cero, ni fondo ni oleadas
+C 0x8C34 los huecos de disparo ocupados, un bit cada uno
+C 0x8C37 con otra cosa que cero no hay choques
+C 0x8C3A y a uno lo que cuenta hacia atras
+C 0x8C3B las veces que le quedan al grupo
+C 0x8C3E los que le quedan al grupo
+C 0x8C41 las veces que se repite cada grupo
+C 0x8C44 cuantos lleva cada grupo
+C 0x8C47 los cuadros que faltan para la proxima oleada
+C 0x8C4A la nave, tipo 1
+C 0x8C4D la fase 33
+C 0x8C55 sus dibujos de enemigos
+C 0x8C58 la barrera llena
+C 0x8C5A la barrera, de 0 a 32
+C 0x8C60 el escenario 2
+C 0x8C62 el escenario
+C 0x8C70 vacia la cola: la musica del escenario no llega a empezar
+D 0x8C75 0x8D3D textos_menu "GAME START", "CONTINUE", la linea de SEGA (con su columna delante), las cinco filas del letrero y "1play push 1 key", "2play push 2 key" y "or"
+L 0x8D3D mira_clave La clave del modo de prueba: diez direcciones, soltando o cambiando entre una y otra
+C 0x8D3D cuantas direcciones de la clave van bien
+C 0x8D40 bit 7: la ultima sigue apretada
+C 0x8D47 la clave
+C 0x8D4B la direccion apretada: 4, ninguna
+C 0x8D4E quieto no estropea nada
+C 0x8D51 es la que toca
+C 0x8D54 una mala: desde el principio
+C 0x8D55 cuantas direcciones de la clave van bien
+L 0x8D59 una_bien
+C 0x8D59 cuantas direcciones de la clave van bien
+C 0x8D5C a la decima
+C 0x8D5F el modo de prueba; no vuelve
+C 0x8D62 hasta que se suelte
+C 0x8D64 cuantas direcciones de la clave van bien
+L 0x8D68 espera_soltar_clave
+C 0x8D6A la que se acaba de dar
+C 0x8D72 la direccion apretada: 4, ninguna
+C 0x8D75 sigue apretada
+C 0x8D77 cuantas direcciones de la clave van bien
+C 0x8D7A ya se ha soltado
+C 0x8D7C cuantas direcciones de la clave van bien
+D 0x8D80 0x8D8A clave Derecha, derecha, izquierda, izquierda, arriba, abajo, izquierda, abajo, abajo, abajo (7, derecha; 1, izquierda; 5, arriba; 3, abajo)
+F 0x8D80 10
+L 0x8D8A mira_empezar Z a uno si se empieza: 1 o disparo del primero, un jugador; 2 o disparo del segundo, dos
+C 0x8D8A los botones: a cero, apretado
+C 0x8D8D el disparo del primero
+C 0x8D91 el del segundo
+C 0x8D95 la fila 0 del teclado
+C 0x8D99 el 1
+C 0x8D9D el 2
+C 0x8DA1 suelto: ya vale otra vez
+C 0x8DA2 para que un boton apretado valga una vez
+C 0x8DA5 no
+L 0x8DA8 empieza_uno
+C 0x8DA8 para que un boton apretado valga una vez
+C 0x8DAC el boton no se ha soltado desde la ultima vez
+C 0x8DAD un jugador
+C 0x8DB1 para que un boton apretado valga una vez
+C 0x8DB4 si
+L 0x8DB6 empieza_dos
+C 0x8DBA empieza el primero, y son dos
+C 0x8DBC bit 0, juega el segundo; bit 1, son dos jugadores
+D 0x8DC0 0x8DCA texto_demo "game over"
+F 0x8DC0 10
+D 0x8DCA 0x8FD8 pulsaciones_demo La partida de la demostracion: botones (a cero, apretado) y cuadros; un 0xFF donde irian los cuadros acaba
+F 0x8DCA 16
+B 0x8FD8 ===== INTERRUPCION =====
+L 0x8FD8 interrupcion El gancho H.KEYI: la musica, y vuelve sin pasar por el resto de la BIOS
+C 0x8FD8 la direccion de vuelta a la BIOS, fuera
+C 0x8FD9 lee el estado del VDP: atendida
+C 0x8FDC la musica
+C 0x8FDF los registros que ha guardado la BIOS
+L 0x8FEF pinta_sprites Las 28 fichas a la tabla de sprites, desde el quinto; en un cuadro por delante y en el siguiente por detras, para que no se pierdan siempre los mismos
+C 0x8FEF el quinto sprite: los cuatro primeros tapan el marcador
+C 0x8FF2 hacia delante
+C 0x8FF5 desde la nave
+C 0x8FF8 un cuadro si y otro no
+C 0x8FFC cuenta los cuadros, para ver en que orden van los sprites
+C 0x8FFF los impares
+C 0x9004 hacia atras
+C 0x9007 desde la punta de la nave
+L 0x900A manda_sprites
+C 0x900B 28
+L 0x900D un_sprite
+C 0x900D altura, columna, dibujo y color
+C 0x9023 el siguiente
+C 0x9027 el puerto del VDP, de la BIOS
+C 0x902B 208 detras del ultimo: no hay mas sprites
+L 0x902F parpadeo
+C 0x902F los cuadros que faltan para el parpadeo
+C 0x9033 cada ocho cuadros
+C 0x9034 el parpadeo: 0 o 0x20
+C 0x9037 cambia
+C 0x9039 el parpadeo: 0 o 0x20
+C 0x903C otros ocho
+B 0x903F ===== DIRECCIONES =====
+L 0x903F apunta_a_la_nave La velocidad para ir de IX a la nave
+C 0x903F la altura de la nave
+C 0x9042 la altura a la que se apunta
+C 0x9045 la columna de la nave
+C 0x9048 la columna a la que se apunta
+L 0x904B apunta_a La velocidad para ir de IX al punto que se diga: dieciseis direcciones
+C 0x904B hacia que cuadrante se apunta
+C 0x904F ningun cuadrante
+C 0x9053 la altura a la que se apunta
+C 0x9056 cuanto le falta en alto
+C 0x905C hacia arriba
+C 0x905E su altura
+L 0x9062 alto_no_cero
+C 0x9065 que no sea cero
+L 0x9066 distancia_a_lo_ancho
+C 0x9067 la columna a la que se apunta
+C 0x906A cuanto le falta a lo ancho
+C 0x9070 hacia la izquierda
+C 0x9072 su altura
+L 0x9076 ancho_no_cero
+C 0x9079 que no sea cero
+L 0x907A cual_es_mayor
+C 0x907E el menor, a dividir
+C 0x9081 mas a lo ancho que en alto... o al reves
+L 0x9085 cociente
+C 0x9085 el menor por 256
+C 0x9088 entre el mayor
+C 0x908D tres limites
+C 0x9090 cuatro tramos por octante
+L 0x9092 busca_tramo
+L 0x9098 tramo
+C 0x9099 y el octante
+C 0x909F la direccion
+C 0x90A4 ¿al apuntar, que solo le digan la direccion?
+C 0x90A8 solo querian saberla
+L 0x90A9 velocidad_de_direccion La velocidad de la direccion E, tantas veces como diga +9
+C 0x90A9 cuatro bytes por direccion
+C 0x90B7 la horizontal
+C 0x90BF el multiplicador
+L 0x90C2 suma_velocidad
+C 0x90C2 la horizontal
+C 0x90C4 y la vertical
+C 0x90C9 a lo ancho
+C 0x90CC la velocidad horizontal
+C 0x90D1 y en alto
+C 0x90D4 la velocidad vertical
+D 0x90D9 0x90DC limites_direccion Los tres cocientes que separan una direccion de otra
+F 0x90D9 3
+D 0x90DC 0x90FC direccion_por_octante La direccion, de 0 a 15, segun el tramo y el octante
+F 0x90DC 4
+D 0x90FC 0x913C velocidades Las dieciseis direcciones: velocidad vertical y horizontal, 256 es un punto por cuadro. La 0 es a la derecha y giran como las agujas del reloj
+F 0x90FC w2
+L 0x913C tira_vertical Acerca la velocidad vertical hacia la altura +15, a tirones de +17
+C 0x913C tantos tirones como el multiplicador
+L 0x913F un_tiron
+C 0x913F la altura a la que tira
+C 0x9142 la velocidad vertical, fraccion
+C 0x9145 la velocidad vertical
+C 0x914B el tiron vertical
+C 0x914E ya esta a esa altura
+C 0x9153 esta por debajo: hacia arriba
+C 0x9155 esta por encima: hacia abajo
+L 0x9156 guarda_tiron
+C 0x9157 la velocidad vertical, fraccion
+C 0x915A la velocidad vertical
+L 0x915D otro_tiron
+L 0x9160 tira_arriba
+L 0x9165 tira_horizontal Lo mismo hacia la columna +16, a tirones de +18
+C 0x9165 tantos tirones como el multiplicador
+L 0x9168 un_tiron_h
+C 0x9168 la columna a la que tira
+C 0x916B la velocidad horizontal
+C 0x916E la velocidad horizontal, fraccion
+C 0x9174 el tiron horizontal
+C 0x9177 ya esta en esa columna
+C 0x917C esta mas a la derecha
+C 0x917E esta mas a la izquierda
+L 0x917F guarda_tiron_h
+C 0x9180 la velocidad horizontal
+C 0x9183 la velocidad horizontal, fraccion
+L 0x9188 tira_izquierda
+L 0x918D otro_tiron_h
+B 0x9190 ===== ACABAR LA FASE Y ACABAR LA PARTIDA =====
+L 0x9190 mira_fin_de_fase Acabada la lista de oleadas: el fuerte, o el recuento
+C 0x9190 lo que ha pasado: 0, muerto; 1, fin; 2, acabada la lista; 3, fuera la musica; 4, fase hecha; 5, contada la barrera
+C 0x9193 ya se ha contado la barrera
+C 0x9196 ya esta la musica fuera
+C 0x919A aun quedan oleadas
+C 0x919F la musica se apaga poco a poco
+C 0x91A4 128 cuadros, y el fondo se para
+C 0x91A6 con otra cosa que cero, ni fondo ni oleadas
+L 0x91A9 espera_vacio
+C 0x91A9 con otra cosa que cero, ni fondo ni oleadas
+C 0x91AD aun no
+C 0x91AE se queda a uno: se mira en cada cuadro
+C 0x91AF las bocas del fuerte que quedan
+C 0x91B2 ninguna boca en pie: 0x91D8
+C 0x91B5 cuantos objetos hay (en el modo de prueba, el sonido elegido)
+C 0x91B8 aun hay enemigos
+C 0x91BA la fase, desde cero
+C 0x91BE cada cuatro fases
+C 0x91C1 las demas, al recuento: 0x91D8
+C 0x91C4 fase entre cuatro: el fuerte
+C 0x91CB 200 cuadros antes de que entre
+C 0x91CD la espera antes del fuerte
+C 0x91D0 el sonido 7
+L 0x91D5 resto_de_mira Dos instrucciones a las que no llega nadie
+L 0x91D8 recuento Los puntos de la barrera, y la nave se va
+C 0x91D8 los puntos
+C 0x91DB tipo 0x65, la nave que se va
+C 0x91DD el tipo de la nave
+C 0x91E0 lo que ha pasado: 0, muerto; 1, fin; 2, acabada la lista; 3, fuera la musica; 4, fase hecha; 5, contada la barrera
+C 0x91E5 a uno lo que cuenta hacia atras
+C 0x91E7 las veces que le quedan al grupo
+C 0x91EA los que le quedan al grupo
+C 0x91ED las veces que se repite cada grupo
+C 0x91F0 cuantos lleva cada grupo
+L 0x91F4 mira_muerte
+C 0x91F4 lo que ha pasado: 0, muerto; 1, fin; 2, acabada la lista; 3, fuera la musica; 4, fase hecha; 5, contada la barrera
+C 0x91F9 sigue viva
+C 0x91FD 150 cuadros
+L 0x91FF espera_muerte
+C 0x9206 fuera los objetos
+C 0x920F la fase, desde cero
+C 0x9212 en la fase 32
+C 0x9214 en las demas se sigue por donde iba la lista
+C 0x9216 las vidas
+C 0x9219 y quedando vidas
+C 0x921F "ZAP TO START OF ACT32!!"
+C 0x9225 20 esperas
+C 0x922A la lista, desde el principio
+C 0x9230 sus dibujos de enemigos
+C 0x9233 solo queda apuntado que ha muerto
+C 0x9235 lo que ha pasado: 0, muerto; 1, fin; 2, acabada la lista; 3, fuera la musica; 4, fase hecha; 5, contada la barrera
+C 0x9239 con otra cosa que cero, ni fondo ni oleadas
+L 0x923C record_nuevo
+C 0x9241 los puntos, al record
+C 0x9244 el record
+L 0x924C quita_vida
+C 0x924C las vidas
+C 0x9250 quedan vidas
+L 0x9251 fin_de_partida GAME OVER, y a la clasificacion si se entra
+C 0x9253 lo que ha pasado: 0, muerto; 1, fin; 2, acabada la lista; 3, fuera la musica; 4, fase hecha; 5, contada la barrera
+C 0x9257 los colores de las letras E0 a E6
+C 0x925A siete letras
+C 0x9260 "GAME OVER"
+C 0x926C bit 0, juega el segundo; bit 1, son dos jugadores
+C 0x9271 un jugador
+C 0x9273 cual de los dos
+C 0x9277 "player=1"
+L 0x927C fin_del_segundo
+C 0x927C "player=2"
+L 0x927F pinta_quien_acaba
+L 0x9285 letras_fin
+C 0x9285 el sonido 2
+C 0x928A seis colores
+L 0x9292 un_color
+C 0x9293 ocho cuadros cada uno
+L 0x9295 cuadro_color
+C 0x92AB 500 cuadros, o hasta que se dispare
+C 0x92B4 que calle ya
+C 0x92B7 la clasificacion
+C 0x92C0 100 cuadros
+D 0x92C6 0x92D0 texto_fin "GAME OVER" con sus propias letras
+F 0x92C6 10
+D 0x92D0 0x92D6 colores_fin Los seis colores por los que pasa
+F 0x92D0 6
+D 0x92D6 0x92EE texto_repetir "ZAP TO START OF ACT32!!"
+F 0x92D6 24
+L 0x92EE clasifica Mira si los puntos entran entre los cinco y pide las tres letras
+C 0x92F1 la guardada en la VRAM
+C 0x92F4 la clasificacion, desde la fase del primero
+C 0x92FA a la memoria
+C 0x92FD los puntos, por la cifra alta
+C 0x9300 los del quinto
+C 0x9303 cinco puestos
+L 0x9305 mira_puesto
+C 0x9307 tres bytes
+C 0x930E mejor que este: a por el de encima
+C 0x9311 no llega ni al quinto
+C 0x9316 la ensena, y ya
+L 0x931F mejor_que_este
+C 0x9320 el quinto se pierde
+C 0x9329 el de abajo
+C 0x932D ocho bytes
+C 0x9331 baja un puesto
+L 0x9336 sube_de_puesto
+C 0x9338 el de encima
+L 0x9345 compara_puntos Acarreo si HL gana o empata a DE
+L 0x934F entra_en_puesto
+C 0x934F el puesto, de 0 a 4
+C 0x9354 ocho bytes por puesto
+C 0x9356 la clasificacion
+C 0x935B los puntos
+C 0x9365 la fase
+C 0x936E tres letras que se ven como huecos: 0x61
+C 0x9376 dos filas de pantalla por puesto
+C 0x937E la columna de las letras
+C 0x9383 pinta la tabla
+C 0x9389 el sonido 19
+C 0x938E la A
+C 0x9390 la letra elegida
+C 0x9393 50 cuadros antes de mirar el mando
+C 0x9395 la espera entre letra y letra
+C 0x9398 500 cuadros para cada letra
+C 0x939B la cuenta larga
+C 0x939F tres letras
+L 0x93A3 mira_letra
+C 0x93A4 los botones
+C 0x93A8 los botones: a cero, apretado
+C 0x93AB a la izquierda, la anterior
+C 0x93AF a la derecha, la siguiente
+C 0x93B3 el disparo la da por buena
+L 0x93B9 letra_anterior
+C 0x93B9 la letra elegida
+C 0x93BF de la A a la 28
+L 0x93C3 letra_siguiente
+C 0x93C3 la letra elegida
+C 0x93C7 28 letras
+C 0x93CB y vuelta a la A
+L 0x93CD nueva_letra
+C 0x93CD la letra elegida
+C 0x93D0 diez cuadros entre letra y letra
+C 0x93D2 la espera entre letra y letra
+C 0x93D6 y otros 500 para pensar
+C 0x93D9 la cuenta larga
+L 0x93DE espera_letra
+C 0x93DE la espera entre letra y letra
+C 0x93E4 la espera entre letra y letra
+L 0x93E7 parpadea_letra
+C 0x93EF la letra elegida
+C 0x93F2 el codigo de la letra
+C 0x93F5 el parpadeo: 0 o 0x20
+C 0x93F8 en mayuscula o en minuscula: dos colores
+C 0x9400 la cuenta larga
+C 0x9404 un cuadro menos
+C 0x9405 la cuenta larga
+C 0x940E se acabo el tiempo: es la ultima
+L 0x9410 letra_buena
+C 0x9410 la letra elegida
+C 0x9413 el codigo de la letra
+C 0x9416 en la pantalla, del otro color
+C 0x9421 la siguiente
+C 0x9424 las tres, a su color
+C 0x942F y la tabla, otra vez a la VRAM
+C 0x9432 la clasificacion, desde la fase del primero
+L 0x943B ensena_clasificacion La trae de la VRAM y la pinta
+C 0x9441 la clasificacion, desde la fase del primero
+L 0x944A pinta_clasificacion
+C 0x944D "the best players of"
+C 0x9456 "GULKAVE"
+C 0x945F "rank score name act"
+C 0x9468 los cinco puestos: "1ST" a "5TH"
+L 0x9470 un_puesto
+C 0x947D dos filas mas abajo
+C 0x9485 la cifra alta de los puntos
+L 0x948D una_marca
+C 0x9490 los puntos
+C 0x9498 con su cero detras
+C 0x94A0 trece columnas a la derecha
+C 0x94A8 la fase
+C 0x94AE y cuatro a la izquierda
+C 0x94B6 las tres letras
+C 0x94BB y al siguiente
+D 0x94C9 0x9513 textos_clasificacion "the best players of", "GULKAVE", "rank score name act" y "1ST" a "5TH"
+F 0x94C9 20,8,22,4
+D 0x9513 0x9789 letras Los dibujos de las 256 losetas (comprimidos; 0x4378). Siguen en 0x9789: la primera carga lee las dos partes de un tiron
+B 0x9513 ===== DIBUJOS =====
+D 0x9789 0x9A85 letrero La segunda mitad, las losetas 0x80 a 0xFF, que tambien se descomprime sola: el letrero GULKAVE, las flechas, la barra FIRE y la barrera
+D 0x9A85 0x9A9F filo_letrero Las dos ultimas lineas de trece losetas del letrero
+F 0x9A85 2
+D 0x9A9F 0x9AC7 colores_letrero Cinco juegos de ocho colores para el letrero
+F 0x9A9F 8
+D 0x9AC7 0x9B61 colores_letras_todas Los colores de las 256 losetas (comprimidos)
+D 0x9B61 0x9C71 fondo_2 Losetas y colores del escenario 2, la llanura
+F 0x9B61 8
+D 0x9C71 0x9D09 fondo_3 Los del 3, el corredor
+F 0x9C71 8
+D 0x9D09 0x9D89 fondo_0 Los del 0, los tubos
+F 0x9D09 8
+D 0x9D89 0x9DD1 fondo_1 Los del 1, las lineas
+F 0x9D89 8
+D 0x9DD1 0x9E39 fondo_5 Los del 5, la banda del centro
+F 0x9DD1 8
+D 0x9E39 0x9EF1 fondo_6 Los del 6, el suelo rojo
+F 0x9E39 8
+D 0x9EF1 0xA2F1 sprites_comunes Los dibujos de sprite 0x00 a 0x7F: la nave, los premios, los letreros, los disparos, las caras y las explosiones. 32 bytes cada uno
+F 0x9EF1 16
+D 0xA2F1 0xA6F1 sprites_enemigos_0 Los 0x80 a 0xFF del primer juego de enemigos
+F 0xA2F1 16
+D 0xA6F1 0xAAF1 sprites_enemigos_1 Los del segundo
+F 0xA6F1 16
+D 0xAAF1 0xAB91 sprites_bocas Las cinco bocas de los fuertes
+F 0xAAF1 16
+D 0xAB91 0xAD91 sprites_naves_grandes Las cuatro naves grandes, cuatro sprites cada una: azul, amarilla, verde y roja
+F 0xAB91 16
+D 0xAD91 0xADD1 sprites_llama La llama de la nave al irse
+F 0xAD91 16
+D 0xADD1 0xADF1 sprite_esfera La esfera del arma especial
+F 0xADD1 16
+B 0xADF1 ===== LAS OLEADAS =====
+L 0xADF1 lista_de_la_fase La lista de la fase en la que se esta
+C 0xADF1 la fase, desde cero
+L 0xADF4 lista_de_la_fase_a La de la fase A
+C 0xADF4 dos bytes por fase
+C 0xADF8 las 33 listas
+C 0xADFF el primer byte: que juego de dibujos
+C 0xAE00 el juego de dibujos de los enemigos
+C 0xAE03 y detras, la lista
+C 0xAE04 por donde va la lista de la fase
+D 0xAE09 0xAE4B tabla_fases Las listas de las 32 fases y la de la demostracion
+F 0xAE09 w8
+L 0xAE4B saca_oleada Cada 36 cuadros (20 en hard), el siguiente de la lista
+C 0xAE4B con otra cosa que cero, ni fondo ni oleadas
+C 0xAE4F el fondo parado: ya no salen mas
+C 0xAE50 los cuadros que faltan para la proxima oleada
+C 0xAE54 aun no
+C 0xAE55 el nivel: 36, easy; 20, hard
+C 0xAE59 por donde va la lista de la fase
+L 0xAE5C lee_lista
+C 0xAE5D 0xFF: se acabo la lista
+C 0xAE61 lo que ha pasado: 0, muerto; 1, fin; 2, acabada la lista; 3, fuera la musica; 4, fase hecha; 5, contada la barrera
+C 0xAE64 y lo que pase despues lo decide 0x9190
+L 0xAE67 no_es_el_final
+C 0xAE68 los dos bits altos a uno: una orden
+C 0xAE6D un tipo de objeto
+C 0xAE6F por donde va la lista de la fase
+C 0xAE72 a guardarlo
+C 0xAE73 un hueco
+C 0xAE76 no cabe: se pierde
+C 0xAE78 el tipo; el 0 es que no sale nadie
+L 0xAE7C orden_de_lista
+C 0xAE7F de cuantos es el grupo
+C 0xAE81 0xE0 a 0xFF: cuantas veces se repite cada grupo
+C 0xAE83 las veces que se repite cada grupo
+C 0xAE86 las veces que le quedan al grupo
+L 0xAE8B largo_del_grupo
+C 0xAE8B 0xC0 a 0xDF: cuantos lleva cada grupo
+C 0xAE8D cuantos lleva cada grupo
+C 0xAE90 los que le quedan al grupo
+L 0xAE93 orden_hecha
+L 0xAE96 cuenta_grupo
+C 0xAE96 los que le quedan al grupo
+C 0xAE9A faltan del grupo
+C 0xAE9B cuantos lleva cada grupo
+C 0xAE9F las veces que le quedan al grupo
+C 0xAEA3 ya se ha repetido bastante
+C 0xAEA5 por donde va la lista de la fase
+C 0xAEA8 si no, al principio del grupo
+C 0xAEAE por donde va la lista de la fase
+L 0xAEB2 grupo_nuevo
+C 0xAEB2 las veces que se repite cada grupo
+D 0xAEB7 0xB3C9 fases Las 33 listas: el juego de dibujos y, detras, ordenes (0xC0 + cuantos, 0xE0 + veces) y tipos de objeto; 0xFF acaba
+B 0xB3C9 ===== SONIDO =====
+L 0xB3C9 musica Una vuelta del sonido, en cada interrupcion: cinco voces para tres canales
+C 0xB3C9 el freno del sonido: bit 0, callar; bit 1, parado
+C 0xB3CC hay que callar
+C 0xB3CE una sola vez
+C 0xB3D3 parado: por la tecla STOP
+C 0xB3D6 la cola de sonidos
+C 0xB3D9 los cuatro huecos de la cola
+L 0xB3DB mira_cola
+C 0xB3DD vacio
+C 0xB3E2 empieza ese sonido
+C 0xB3E7 y deja el hueco libre
+L 0xB3E9 siguiente_cola
+C 0xB3EC los tres tonos si, ruido no
+C 0xB3EE el mezclador
+C 0xB3F1 los tres volumenes, a cero
+C 0xB3F2 el volumen del canal A
+C 0xB3F5 el volumen del canal B
+C 0xB3F8 el volumen del canal C
+C 0xB3FB la primera voz
+C 0xB3FF cinco
+L 0xB401 una_voz
+C 0xB401 su altura
+C 0xB404 los avisos de la voz
+C 0xB406 parada
+C 0xB409 al otro juego de registros
+C 0xB40A la velocidad horizontal
+C 0xB40D aun dura este paso
+C 0xB40F la fraccion de la columna
+C 0xB412 la velocidad horizontal
+C 0xB415 la velocidad vertical, fraccion
+C 0xB418 la velocidad vertical, fraccion
+C 0xB41B hasta que acabe la nota
+C 0xB41E la nota siguiente
+L 0xB421 voz_sigue
+C 0xB421 el volumen
+C 0xB424 el tono, con su adorno
+L 0xB427 voz_al_psg
+C 0xB427 y a la copia de los registros
+C 0xB42B se esta apagando
+C 0xB430 un dieciseisavo de volumen por cuadro
+C 0xB432 su columna
+C 0xB435 su columna
+C 0xB43A su dibujo
+C 0xB441 su dibujo
+L 0xB444 siguiente_voz
+C 0xB444 24 bytes por voz
+C 0xB44D los once registros
+L 0xB451 manda_psg
+C 0xB457 del 0 al 10
+L 0xB45D lee_partitura Notas (de 0 a 0x7F), duraciones (0xDF en adelante) y ordenes (0x80 a 0x8C)
+C 0xB45D lo que se le mueve
+C 0xB460 el multiplicador de la velocidad
+L 0xB464 byte_siguiente
+C 0xB466 una nota
+C 0xB46D una duracion: repite la nota
+C 0xB471 una orden
+C 0xB473 al volver, a por el byte siguiente
+C 0xB477 las trece
+C 0xB47E a ella
+D 0xB47F 0xB499 tabla_partitura Las trece ordenes de la partitura
+F 0xB47F w7
+L 0xB499 nota_saltar 0x80: sigue en otra direccion
+L 0xB4A0 nota_repetir 0x81: resta uno a un contador y salta si no es cero
+C 0xB4A5 el contador
+C 0xB4A6 a la direccion
+C 0xB4A8 o la pasa de largo
+L 0xB4AA nota_acabar_voz 0x82: se calla la voz
+C 0xB4AA altura 0
+C 0xB4AE no vuelve
+L 0xB4B3 nota_adorno 0x83: el adorno del tono; nadie la usa
+C 0xB4B3 su tipo
+L 0xB4B7 nota_envolvente 0x85: la forma del volumen; nadie la usa
+C 0xB4B7 su color
+L 0xB4BB nota_transportar 0x86: sube o baja las notas; un 0, a su altura
+C 0xB4BF la fraccion de la altura
+L 0xB4C2 pon_transporte
+C 0xB4C2 la fraccion de la altura
+L 0xB4C6 nota_poner 0x89: un valor en un byte de la voz
+L 0xB4CD byte_de_la_voz
+L 0xB4D5 nota_avisos 0x8A: los avisos de la voz; nadie la usa
+C 0xB4D5 su altura
+L 0xB4D9 nota_volumen 0x87: sube o baja el volumen; nadie la usa
+C 0xB4D9 su dibujo
+C 0xB4DC un numero negativo
+C 0xB4E1 no baja de cero
+L 0xB4E6 sube_volumen
+C 0xB4E7 ni pasa de quince
+L 0xB4ED pon_volumen 0x84: el volumen; nadie la usa
+C 0xB4ED su dibujo
+L 0xB4F1 nota_leer 0x8B: a un byte de la voz, el de una direccion; nadie la usa
+L 0xB4FD nota_escribir 0x8C: escribe en una direccion; nadie la usa
+L 0xB505 una_nota
+C 0xB508 los cuadros por dibujo
+C 0xB50B los cuadros que le quedan al dibujo
+C 0xB50F detras de la nota, la duracion
+C 0xB514 o la misma de antes
+L 0xB51A duracion
+C 0xB51C 0xDF: la duracion viene en el byte siguiente
+L 0xB523 duracion_de_tabla
+C 0xB523 0xE0 en adelante: de la tabla
+L 0xB52A pasa_duracion
+L 0xB52B empieza_nota
+C 0xB52B el multiplicador de la velocidad
+C 0xB52E lo que se le mueve
+C 0xB531 la velocidad vertical
+C 0xB535 la lista de dibujos, byte alto
+C 0xB538 el paso
+C 0xB53B la velocidad horizontal
+C 0xB53E desde cero
+C 0xB53F la velocidad vertical, fraccion
+C 0xB542 el tipo que suelta
+C 0xB545 la lista de dibujos, byte bajo
+C 0xB549 su altura
+L 0xB54E nota_a_tono
+C 0xB550 la nota 0 es un silencio
+C 0xB554 mas lo transportado
+C 0xB558 las notas, calculadas al arrancar (0xB642)
+L 0xB561 mueve_volumen
+C 0xB561 su color
+C 0xB564 sin el bit 7
+C 0xB567 volumen fijo
+C 0xB56B las formas
+C 0xB575 el tipo que suelta
+C 0xB57C el tipo que suelta
+C 0xB57F lo que le quita al volumen
+C 0xB583 su dibujo
+C 0xB586 y si no llega
+C 0xB589 cero
+L 0xB58A guarda_volumen
+C 0xB58A la altura a la que tira
+L 0xB58E volumen_fijo
+C 0xB58E su dibujo
+L 0xB594 paso_de_forma Un paso de la lista: 0x80, se queda en el ultimo; 0x82, vuelve a empezar
+L 0xB5A5 mira_vuelta
+L 0xB5AC mueve_tono
+C 0xB5AC los cuadros que le quedan al dibujo
+C 0xB5AF el paso de la animacion
+C 0xB5B2 los cuadros por dibujo
+C 0xB5B5 los pasos de la animacion
+C 0xB5B8 su tipo
+C 0xB5BC sin el bit 7
+C 0xB5BE sin adorno
+C 0xB5C0 los adornos
+C 0xB5CA la lista de dibujos, byte bajo
+C 0xB5D1 la lista de dibujos, byte bajo
+C 0xB5D4 el bit 7, al reves
+L 0xB5DB suma_adorno
+L 0xB5E4 aplica_adorno
+C 0xB5E4 el paso de la animacion
+C 0xB5E7 los pasos de la animacion
+C 0xB5EB silencio
+C 0xB5F0 el paso de la animacion
+C 0xB5F3 los pasos de la animacion
+L 0xB5F7 voz_a_registros
+C 0xB5F7 su altura
+C 0xB5FB si la voz usa la envolvente del PSG... ninguna lo hace
+C 0xB600 el mezclador de siempre
+C 0xB602 el mezclador
+C 0xB605 y los tres volumenes, a cero
+C 0xB606 el volumen del canal A
+C 0xB609 el volumen del canal B
+C 0xB60C el volumen del canal C
+L 0xB60F mira_canal
+C 0xB610 no suena
+C 0xB613 el paso de la animacion
+C 0xB616 el tono
+C 0xB61B silencio
+C 0xB61D la altura a la que tira
+L 0xB620 que_canal
+C 0xB620 canal A, B o C
+C 0xB625 el volumen del canal A
+C 0xB629 su volumen
+C 0xB62D dos registros de tono por canal
+C 0xB62F la copia de los registros del PSG
+L 0xB637 vacia_cola
+C 0xB637 la cola de sonidos
+C 0xB63A cuatro huecos
+L 0xB63C vacia_hueco
+L 0xB642 prepara_sonido Calcula las notas: doce de la tabla y nueve octavas a mitades
+C 0xB642 las notas, octava a octava
+C 0xB645 doce notas
+L 0xB647 una_nota_tabla
+C 0xB64A la mas grave
+C 0xB651 diez octavas
+L 0xB653 una_octava
+C 0xB656 24 bytes mas alla, la octava siguiente
+C 0xB65A la mitad
+C 0xB66B sin frenos
+C 0xB66C el freno del sonido: bit 0, callar; bit 1, parado
+L 0xB66F silencio Vacia la cola, para las cinco voces y calla el PSG
+C 0xB672 la primera voz
+C 0xB679 cinco
+L 0xB67C para_voz
+C 0xB67C su altura
+L 0xB683 calla_psg
+C 0xB683 registro 7, el mezclador
+C 0xB685 nada suena
+L 0xB68A pide_sonido A: 1 a 22, un sonido; 0, todo a cero; 0xF0 en adelante, una orden. Es tambien la orden 0x88 de la partitura: asi la entrada pide la musica 4 al acabar
+C 0xB68D a cero
+C 0xB68F las ordenes
+C 0xB693 cuatro huecos en la cola
+C 0xB696 la cola de sonidos
+L 0xB699 busca_hueco_cola
+C 0xB69B libre
+L 0xB6A0 hueco_ocupado
+L 0xB6A3 sonido_pedido
+L 0xB6A6 sonido_a_cero
+L 0xB6AB orden_de_sonido
+C 0xB6AB adonde volver
+C 0xB6AF las seis ordenes
+C 0xB6B7 a ella
+L 0xB6B8 empieza_sonido
+C 0xB6BA el 0 no es ninguno
+C 0xB6BB un sonido, dos bytes
+C 0xB6C1 cuantas voces
+L 0xB6C3 empieza_voz
+C 0xB6C3 que voz
+C 0xB6C6 por 24
+C 0xB6CF las cinco voces
+C 0xB6D9 un 0: solo parar esa voz
+C 0xB6DD una voz con el bit 6 no se deja quitar el sitio...
+C 0xB6DF ...ni sigue con las demas
+C 0xB6E0 diez bytes
+L 0xB6E2 copia_voz
+C 0xB6EB el paso
+C 0xB6EE y que empiece en la proxima vuelta
+C 0xB6EF la velocidad horizontal
+C 0xB6F2 la velocidad vertical
+C 0xB6F5 la lista de dibujos, byte alto
+L 0xB6FC para_esa_voz
+L 0xB6FE siguiente_voz_sonido
+L 0xB701 dato_de_tabla HL, la palabra A de la tabla BC
+L 0xB702 dato_de_tabla_2
+D 0xB70B 0xB723 tabla_notas Las doce notas mas graves, en periodos del PSG
+F 0xB70B w12
+D 0xB723 0xB72F tabla_ordenes_sonido 0xF0, silencio; 0xF1, vaciar la cola; 0xF2, parar; 0xF3, seguir; 0xF4, callar el PSG; 0xF5, apagarse poco a poco
+F 0xB723 w6
+L 0xB72F orden_parar 0xF2, la tecla STOP: calla una vez y no sigue
+L 0xB731 pon_freno
+C 0xB731 el freno del sonido: bit 0, callar; bit 1, parado
+L 0xB735 orden_seguir 0xF3
+L 0xB738 orden_apagar 0xF5: las dos primeras voces, un poco menos en cada cuadro
+C 0xB738 la primera voz
+C 0xB73D la segunda voz
+D 0xB743 0xB76F tabla_sonidos Los 22 sonidos. El 0 no existe: caeria dos bytes antes, en el codigo
+F 0xB743 w8
+D 0xB76F 0xB77F duraciones Las dieciseis duraciones, de 0xE0 a 0xEF
+F 0xB76F 16
+D 0xB77F 0xB78E forma_suelta Una direccion (la de detras) y trece valores que acaban como las listas de abajo; no los lee nadie
+F 0xB77F w1,13
+D 0xB78E 0xB792 tabla_adornos Los dos adornos del tono
+F 0xB78E w2
+D 0xB792 0xB798 adornos Sus listas: 0x82, vuelve a empezar
+F 0xB792 3
+D 0xB798 0xB79C tabla_formas Las dos formas del volumen
+F 0xB798 w2
+D 0xB79C 0xB7A8 formas Sus listas, lo que queda del volumen; 0x80, se queda en el ultimo
+F 0xB79C 7,5
+D 0xB7A8 0xBE10 partituras Los 22 sonidos: cuantas voces y, de cada una, a cual va, avisos, paso, volumen, forma, adorno, transporte, duracion, canal y partitura
+D 0xBE10 0xBFFE resto_de_zanac Restos de otro programa: son, byte a byte, los que lleva Zanac (Pony Canyon, 1986) en estas mismas direcciones. Aqui no los lee nadie
+D 0xBFFE 0xC000 relleno Los dos ultimos bytes
